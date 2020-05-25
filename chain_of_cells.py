@@ -1,0 +1,326 @@
+# -*- coding: utf-8 -*-
+from sys import argv
+from scipy import fftpack
+import numpy as np
+from snow_cells import SnowCell
+import parameter_space as ps
+from collections import deque
+
+
+
+
+class Chain():
+
+	def __init__(self, chain_length = 10, porosity = .3 , size_distribution = ['uniform',1.0], alpha_distribution = ['uniform', 1e-1,1e-2] ):
+
+		
+		self.porosity = porosity 
+		self.chain_length  = chain_length
+		self.list_of_indices = np.arange(chain_length) 
+		self.size_distribution_type = size_distribution[0]
+		self.alpha_distribution_type = alpha_distribution[0]
+		self.cell_size = size_distribution[1]
+		print(self.cell_size)
+		self.index_list = np.array([*range(chain_length)]) #* unpacks a range object
+
+
+
+
+
+
+		"generating size distrbutions, for now they have the same distribution"
+		#this must move to another module
+		if self.size_distribution_type == 'uniform':
+			self.grain_size_distribution = np.random.random(self.chain_length)*(1-self.porosity)*self.cell_size
+			self.pore_size_distribution = np.random.random(self.chain_length)*(self.porosity)*self.cell_size
+
+		else: 
+			self.size_distribution_type = 'flat'
+			self.grain_size_distribution = (np.zeros(self.chain_length)+(1-self.porosity))*self.cell_size
+			self.pore_size_distribution = (np.zeros(self.chain_length) + (self.porosity))*self.cell_size
+
+		if self.alpha_distribution_type == 'binary':
+			
+			alpha_1 = alpha_distribution[1]
+			alpha_2 = alpha_distribution[2]
+			self.alpha_av = .5*alpha_1+.5*alpha_2
+
+			random_zeros_ones = np.random.randint(0, 2, self.chain_length)
+			self.alpha_distribution = alpha_1*random_zeros_ones + alpha_2*(1-random_zeros_ones)
+		
+		else:
+			self.alpha_distribution_type = 'flat'
+			self.alpha_av = alpha_distribution[1]
+
+			self.alpha_distribution = np.zeros(self.chain_length) + self.alpha_av
+
+
+
+
+		"initiate snowcell positions "
+		position_x0 = [0]
+		position_x1 = [.5*self.pore_size_distribution[0]]
+		position_x2 = [self.pore_size_distribution[0]+.5*self.grain_size_distribution[0]]
+
+		for i in self.index_list[1:]:
+			cell_size = self.pore_size_distribution[i-1]+self.grain_size_distribution[i-1]
+			position_x0.append(position_x0[i-1] + cell_size)
+			position_x1.append(position_x0[i-1] + cell_size + .5*self.pore_size_distribution[i])
+			position_x2.append(position_x0[i-1] + cell_size + self.pore_size_distribution[i]+.5*self.grain_size_distribution[i])
+		
+		self.cell_positions = position_x0
+		self.pore_positions = position_x1
+		self.grain_positions = position_x2
+
+		self.total_size = sum(self.pore_size_distribution)+sum(self.grain_size_distribution)
+		
+		"initiate snow cells neighbors "
+
+		neighbor_1 = (self.index_list+1)%self.chain_length
+		neighbor_2 = (self.index_list-1)%self.chain_length
+		neighbor_3 = (self.index_list-2)%self.chain_length
+
+		self.neighbors = []
+
+		for i in self.index_list:
+			self.neighbors.append([neighbor_1[i],neighbor_2[i],neighbor_3[i]])
+
+		"initiate snow cells neighbors "
+
+		self.snow_cells = []
+		for i in self.index_list:
+			self.snow_cells.append(\
+				SnowCell(index = i, cell_position = self.cell_positions[i],\
+					pore_size = self.pore_size_distribution[i],\
+					grain_size = self.grain_size_distribution[i],\
+					attach_coef = self.alpha_distribution[i],\
+					neighbors = self.neighbors[i],\
+					))
+
+
+		self.compute_velocities()
+		self.compute_growth_rates()
+		self.compute_survival_times()
+
+
+
+
+	"methods that belong to the initiation, but can be used for testing too"
+
+	def some_random_function(self):
+		print("I don't get it i'm stupid")	
+
+	def compute_velocities( self ):
+
+		for i in self.snow_cells:
+            #important! velocity is defined by the attachement coefficient from nb 2
+			nb2 = i.neighbors[1]
+			alpha_i_min_1 = self.snow_cells[nb2].attach_coef
+			i.update_velocity( alpha_i_min_1 )
+
+
+	def compute_growth_rates( self ):
+
+		for i in self.snow_cells:
+			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
+			nb1 = i.neighbors[2]
+			v_nb1 = self.snow_cells[nb1].velocity
+
+			i.update_growth_rate( v_nb1 )
+
+	def compute_survival_times( self ):
+
+		for i in self.snow_cells:
+
+			i.update_survival_time()
+
+	def update_cell_position( self ):
+
+		position_cells = []
+
+
+		for i in self.snow_cells:
+
+			
+			i.pore_position = i.cell_position + i.pore_size/2
+			i.grain_position = i.cell_position + i.pore_size + i.grain_size/2
+
+
+
+			position_cells.append(i.cell_position)
+
+		#update chain attribute 
+		self.cell_positions = position_cells
+
+
+
+
+	"methods that belong to forward integration"
+
+	def integration( self ):
+
+		"Step:0 find the smallest survival time"
+
+		list_survival_times = []
+
+
+		for i in self.snow_cells:
+
+			list_survival_times.append(i.survival_time)
+
+
+		# print(list_survival_times)
+
+		list_survival_times = np.array(list_survival_times)
+		dt = abs(np.max(list_survival_times[list_survival_times < 0.0]))
+
+		# print("dt dt ", dt) 
+
+
+		indices_of_death = np.where(list_survival_times == -dt)[0]
+
+		# print("Number of deaths",len(indices_of_death),", Indices = ", indices_of_death ," dt = ", dt)
+
+		"Step:1 integration over time dt = smallest survival time"
+
+		for i in self.snow_cells:
+
+			# print("test", i.index)
+			# position moves forward in time modulus the total lenght of the chain, 
+			i.cell_position = (i.cell_position + i.velocity*dt)%self.total_size
+			# grainsizes grow or schrink with the growth rate. The choice of dt ensures death for that grain
+			i.grain_size = i.grain_size + i.growth_rate*dt
+
+
+
+		
+		"Step:2 For each grain that shrinks to zero lenght, merging, and reindexing for all indices above k, deletion of cell k+1"
+
+		#if we have more then one cell to kill, the idex of death must decreased as well
+		counter = 0
+
+		for k in indices_of_death:
+
+
+			#if more than 1 cell is killed at one integration step, the index of the next cell to be 
+			#killed is decremented by the number of cells already killed.
+			k_actual = k - counter
+
+			
+
+			"Step 2.I a : non-trivial: Increase pore size k with neighboring pore k+1"
+			
+			self.snow_cells[k_actual].pore_size = self.snow_cells[k_actual].pore_size \
+			+ self.snow_cells[(k_actual+1)%self.chain_length].pore_size 
+
+			
+			
+			"Step 2.I b : non-trivial: Increase average position of pore k with half of th pore size k+1  "
+			# self.snow_cells[k_actual].cell_position = \
+			# (self.snow_cells[k_actual].cell_position + self.snow_cells[(k_actual+1)%self.chain_length].pore_size/2.0)%self.total_size
+
+
+			"Step 2.I c : Inherit grain attributes from grain k+1 "
+
+			self.snow_cells[k_actual].grain_size = self.snow_cells[(k_actual+1)%self.chain_length].grain_size
+			self.snow_cells[k_actual].attach_coef = self.snow_cells[(k_actual+1)%self.chain_length].attach_coef 
+
+
+
+			"Step 2.II : Kill snow-cell k+1 "
+			
+
+			# print("let's kill", (k_actual+1)%self.chain_length, self.snow_cells[(k_actual+1)%self.chain_length].index)
+
+			#================================killing====================================
+
+			del self.snow_cells[(k_actual+1)%self.chain_length]
+
+			"step 2.III  : decrement all indices above k + 1 from i to i - 1" #why i-1? 
+
+			for i in range((k_actual + 1)%self.chain_length, self.chain_length - 1):
+				# print("before", i, self.snow_cells[i].index)
+
+				self.snow_cells[i].index = (self.snow_cells[i].index -1)%self.chain_length
+
+
+
+			self.chain_length = self.chain_length -1
+				
+
+			self.list_of_indices = np.arange(self.chain_length) 
+			self.update_cell_position()
+
+			"step 2.IV : assign new neighbors" #why i-1? 
+
+			for i in self.snow_cells :
+				j = i.index 
+				i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
+
+
+
+
+
+			"step 2.V : Update velocity, growth rate, and survival time of k "
+
+			for i in self.snow_cells :
+				nb2_i = int(i.neighbors[1])
+
+				v2 = self.snow_cells[nb2_i].attach_coef
+				i.update_velocity(v2)
+
+				nb1_i = int(i.neighbors[0])
+				v1 = self.snow_cells[nb1_i].velocity
+
+				i.update_growth_rate(v1)
+
+				i.update_survival_time()
+
+
+
+
+			counter = counter + 1
+
+
+		return dt
+
+
+
+	def save_time_step(self, N0, time, dt ,path_to_file ):
+
+
+		file_name = "snow_cell_attributes_N_%s-g_dist_%s-a_dist_%s_a_av_ "%(str(N), self.size_distribution_type,self.alpha_distribution_type ,str(self.alpha_av))
+		#save time, Nt, density ,average grain size, average pore size, average velocity, average growth rate,  
+
+
+		with open('test.txt', 'a') as f:
+			time = time
+			Nt = self.chain_length
+			phi = self.density
+			dt = dt
+			dg = np.mean(self.snow_cells[:].grain_size)
+			dp =np.mean(self.snow_cells[:].pore_size)
+			v_av = np.mean(self.snow_cells[:].velocity)
+			u_av = np.mean(self.snow_cells[:].growth_rate)
+
+			f.write( time, Nt, phi, dt, dg, dp, v_av, u_av )
+
+
+
+
+
+
+
+
+
+
+
+	def __del__(self):
+
+		""" DESTRUCKTOR!!! """
+		pass
+
+
+
+
+
