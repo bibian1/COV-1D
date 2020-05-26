@@ -8,14 +8,24 @@ import numpy as np
 T_av = 263 #K
 "average water vapor concentration"
 rho_v_av = 1.34 #kg/m^3
+rho_i = 917 #kg/m^3
+drho_dT = 1e-3 # kg/m^3/K probably not correct... 
 "kinetic velocity"
 v_kin = 3.3e-3 #m/s 
 "conductivity"
-k_ice = 2.3 #W/m/K
+k_i = 2.3 #W/m/K
 k_v = 2.4e-2 
 k_B = 1.38e-23 #m^2/s^2 kg/K
 D_v = 2.0e-5 # m^2/s
 d_0 = 9.7e-10 #m
+G = 50 #K/m
+phi = .3
+
+
+
+k_eff1D = k_v*k_i/(k_v*(1-phi)+k_i*phi)
+
+v_D = k_eff1D/k_v*G*D_v/rho_i*drho_dT 
 
 
 def set_T_av( a ):
@@ -32,5 +42,10 @@ def set_T_av( a ):
 #here we would like to implement the Kelvin equation as function of average temperature
 def set_k_v(a):
 	k_v = a
+
+def set_density(a):
+	phi = a
+
+
 
 

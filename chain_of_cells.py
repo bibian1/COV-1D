@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from sys import argv
 from scipy import fftpack
+from scipy.stats import gamma, expon, poisson, lognorm 
 import numpy as np
 from snow_cells import SnowCell
 import parameter_space as ps
@@ -11,18 +12,21 @@ from collections import deque
 
 class Chain():
 
-	def __init__(self, chain_length = 10, porosity = .3 , size_distribution = ['uniform',1.0], alpha_distribution = ['uniform', 1e-1,1e-2] ):
+	def __init__(self, chain_length = 10, system_size = 2e-2, porosity = .3 , size_distribution = ['uniform',1.0], alpha_distribution = ['uniform', 1e-1,1e-2] ):
 
 		
 		self.porosity = porosity 
 		self.chain_length  = chain_length
+		self.system_size = system_size
+		
 		self.list_of_indices = np.arange(chain_length) 
 		self.size_distribution_type = size_distribution[0]
 		self.alpha_distribution_type = alpha_distribution[0]
 		self.cell_size = size_distribution[1]
-		print(self.cell_size)
 		self.index_list = np.array([*range(chain_length)]) #* unpacks a range object
-
+		self.lg_av = self.porosity*self.system_size/self.chain_length
+		self.lp_av = (1-self.porosity)*self.system_size/self.chain_length
+		self.dt = 0
 
 
 
@@ -53,6 +57,13 @@ class Chain():
 			self.alpha_av = alpha_distribution[1]
 
 			self.alpha_distribution = np.zeros(self.chain_length) + self.alpha_av
+
+
+		# self.system_size = system_size
+		self.size_distribution_type = 'exponential'
+
+		if self.size_distribution_type == 'exponential':
+			self.initiate_size_distribution()
 
 
 
@@ -173,6 +184,8 @@ class Chain():
 
 		list_survival_times = np.array(list_survival_times)
 		dt = abs(np.max(list_survival_times[list_survival_times < 0.0]))
+
+		self.dt = dt
 
 		# print("dt dt ", dt) 
 
@@ -304,6 +317,37 @@ class Chain():
 			u_av = np.mean(self.snow_cells[:].growth_rate)
 
 			f.write( time, Nt, phi, dt, dg, dp, v_av, u_av )
+
+
+	def initiate_size_distribution(self):
+
+		self.lg_av = self.porosity*self.system_size/self.chain_length
+
+		if self.size_distribution_type == 'uniform':
+			self.grain_size_distribution = np.random.uniform(0,2.0*self.lg_av, self.chain_length )
+			self.pore_size_distribution = np.random.uniform(0,2.0*self.lp_av, self.chain_length)
+			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
+			#not working yet
+
+		if self.size_distribution_type == 'lognormal':
+			self.grain_size_distribution = np.random.lognormal(0, abs(np.log(self.lg_av)), self.chain_length )
+			self.pore_size_distribution = np.random.lognormal(0, abs(np.log(self.lg_av)), self.chain_length)
+			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
+		if self.size_distribution_type == 'exponential':
+			self.grain_size_distribution = np.random.exponential(self.lg_av, self.chain_length )
+			self.pore_size_distribution = np.random.exponential(self.lp_av, self.chain_length)
+			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
+
+
+
+		print(self.system_size)
+
+
+
+
 
 
 

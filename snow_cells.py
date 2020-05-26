@@ -32,11 +32,11 @@ class SnowCell():
 	"update velocity due to change in poresize and attachment coef. due to annihilation of a neighboring grain."
 	def update_velocity( self, attach_coef_nb2 ):
 
-		v_D = 1e-9
+		# v_D = 1e-9 # update when going to 2D since local TG 	
 
-		factor = 1e-5/3.3e-3*(self.attach_coef + float(attach_coef_nb2))/(self.attach_coef*float(attach_coef_nb2))/self.pore_size
+		factor = ps.D_v/ps.v_kin*(self.attach_coef + float(attach_coef_nb2))/(self.attach_coef*float(attach_coef_nb2))/self.pore_size
 
-		self.velocity =v_D/(1+factor)
+		self.velocity =ps.v_D/(1+factor)
 
 	"Update growth rate, due to change in velocity of this cell, or the first neighbor"
 	def update_growth_rate(self, velocity_nb1):
