@@ -12,7 +12,7 @@ from collections import deque
 
 class Chain():
 
-	def __init__(self, chain_length = 10, system_size = 2e-2, porosity = .3 , size_distribution = ['uniform',1.0], alpha_distribution = ['uniform', 1e-1,1e-2] ):
+	def __init__(self, chain_length = 10, system_size = 2e-2, porosity = .3  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2] ):
 
 		
 		self.porosity = porosity 
@@ -20,28 +20,23 @@ class Chain():
 		self.system_size = system_size
 		
 		self.list_of_indices = np.arange(chain_length) 
-		self.size_distribution_type = size_distribution[0]
+		self.size_distribution_type = size_distribution_type
+
 		self.alpha_distribution_type = alpha_distribution[0]
-		self.cell_size = size_distribution[1]
+		
 		self.index_list = np.array([*range(chain_length)]) #* unpacks a range object
 		self.lg_av = self.porosity*self.system_size/self.chain_length
 		self.lp_av = (1-self.porosity)*self.system_size/self.chain_length
 		self.dt = 0
+
+		self.cell_size = self.lg_av+self.lp_av
 
 
 
 
 
 		"generating size distrbutions, for now they have the same distribution"
-		#this must move to another module
-		if self.size_distribution_type == 'uniform':
-			self.grain_size_distribution = np.random.random(self.chain_length)*(1-self.porosity)*self.cell_size
-			self.pore_size_distribution = np.random.random(self.chain_length)*(self.porosity)*self.cell_size
 
-		else: 
-			self.size_distribution_type = 'flat'
-			self.grain_size_distribution = (np.zeros(self.chain_length)+(1-self.porosity))*self.cell_size
-			self.pore_size_distribution = (np.zeros(self.chain_length) + (self.porosity))*self.cell_size
 
 		if self.alpha_distribution_type == 'binary':
 			
@@ -60,10 +55,9 @@ class Chain():
 
 
 		# self.system_size = system_size
-		self.size_distribution_type = 'exponential'
+		print(self.size_distribution_type)
 
-		if self.size_distribution_type == 'exponential':
-			self.initiate_size_distribution()
+		self.initiate_size_distribution()
 
 
 
@@ -321,6 +315,8 @@ class Chain():
 
 	def initiate_size_distribution(self):
 
+		print(self.size_distribution_type)
+
 		self.lg_av = self.porosity*self.system_size/self.chain_length
 
 		if self.size_distribution_type == 'uniform':
@@ -331,13 +327,18 @@ class Chain():
 			#not working yet
 
 		if self.size_distribution_type == 'lognormal':
-			self.grain_size_distribution = np.random.lognormal(0, abs(np.log(self.lg_av)), self.chain_length )
-			self.pore_size_distribution = np.random.lognormal(0, abs(np.log(self.lg_av)), self.chain_length)
+			self.grain_size_distribution = np.random.lognormal(0, .25 , self.chain_length )*self.lg_av
+			self.pore_size_distribution = np.random.lognormal(0, .25, self.chain_length)*self.lp_av
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
 		if self.size_distribution_type == 'exponential':
 			self.grain_size_distribution = np.random.exponential(self.lg_av, self.chain_length )
 			self.pore_size_distribution = np.random.exponential(self.lp_av, self.chain_length)
+			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
+		if self.size_distribution_type == 'gamma':
+			self.grain_size_distribution = np.random.gamma(5,1, self.chain_length)*self.lg_av/5
+			self.pore_size_distribution = np.random.gamma(5,1, self.chain_length)*self.lp_av/5
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
 
