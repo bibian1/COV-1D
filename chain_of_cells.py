@@ -271,17 +271,19 @@ class Chain():
 			"step 2.V : Update velocity, growth rate, and survival time of k "
 
 			for i in self.snow_cells :
-				nb2_i = int(i.neighbors[1])
 
-				v2 = self.snow_cells[nb2_i].attach_coef
-				i.update_velocity(v2)
+				if i.index == (k_actual-1)%self.chain_length or (k_actual)%self.chain_length or (k_actual-1)%self.chain_length:
+					nb2_i = int(i.neighbors[1])
 
-				nb1_i = int(i.neighbors[0])
-				v1 = self.snow_cells[nb1_i].velocity
+					v2 = self.snow_cells[nb2_i].attach_coef
+					i.update_velocity(v2)
 
-				i.update_growth_rate(v1)
+					nb1_i = int(i.neighbors[0])
+					v1 = self.snow_cells[nb1_i].velocity
 
-				i.update_survival_time()
+					i.update_growth_rate(v1)
+
+					i.update_survival_time()
 
 
 
@@ -327,8 +329,8 @@ class Chain():
 			#not working yet
 
 		if self.size_distribution_type == 'lognormal':
-			self.grain_size_distribution = np.random.lognormal(0, .25 , self.chain_length )*self.lg_av
-			self.pore_size_distribution = np.random.lognormal(0, .25, self.chain_length)*self.lp_av
+			self.grain_size_distribution = np.random.lognormal(0, 1 , self.chain_length )*self.lg_av
+			self.pore_size_distribution = np.random.lognormal(0, 1, self.chain_length)*self.lp_av
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
 		if self.size_distribution_type == 'exponential':
@@ -339,6 +341,14 @@ class Chain():
 		if self.size_distribution_type == 'gamma':
 			self.grain_size_distribution = np.random.gamma(5,1, self.chain_length)*self.lg_av/5
 			self.pore_size_distribution = np.random.gamma(5,1, self.chain_length)*self.lp_av/5
+			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
+		#not working yet
+
+		if self.size_distribution_type == 'poisson':
+			print("be aware of the snake")
+			self.grain_size_distribution = np.random.poisson(self.lg_av, self.chain_length)
+			self.pore_size_distribution = np.random.poisson(self.lp_av,self.chain_length)
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
 

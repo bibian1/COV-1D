@@ -6,9 +6,14 @@ import seaborn as sns
 import parameter_space as ps
 
 
-
+import chain_of_cells
 from chain_of_cells import Chain
 from snow_cells import SnowCell
+
+
+
+import imp
+imp.reload(chain_of_cells)
 
 # plt.close("all")
 # 
@@ -23,8 +28,8 @@ cell_size = 1e-5
 size_distribution = ['uniform']
 # size_distribution = ['flat', cell_size]
 
-N =12000
-density = .4
+N =1200
+density = .3
 
 average_grain_size = 1e-5
 system_size = N/density*average_grain_size
@@ -35,11 +40,16 @@ system_size = N/density*average_grain_size
 
 list_of_distributions= ['uniform', 'lognormal', 'exponential', 'gamma']
 
+list_of_grain_sizes = [1e-5,2e-5,3e-5,4e-5,5e-5]
 
-for i in range(4):
-	print(i,list_of_distributions[i])
 
-	my_chain = Chain(N, system_size ,density, list_of_distributions[i] , alpha_distribution)
+for i in range(5):
+	sizedist = 'lognormal'
+	average_grain_size = list_of_grain_sizes[i]
+	system_size = N/density*average_grain_size
+
+
+	my_chain = Chain(N, system_size ,density, sizedist , alpha_distribution)
 
 	list_snowcells = my_chain.snow_cells 
 	dt = [0]
@@ -54,22 +64,16 @@ for i in range(4):
 	time_t = [0]
 	t_k = 0
 
-	grain_size_distribution_init = []
-	for i in list_snowcells:
-		grain_size_distribution_init.append(i.grain_size)
 
 
 
 
 
-
-	for k in range(1000):
+	for k in range(1100):
 
 		my_chain.integration()
 
-		dt_k = my_chain.dt 
-		t_k = t_k + dt_k
-		time_t.append(t_k)
+
 
 
 		l_p = list_snowcells[:]
@@ -80,30 +84,44 @@ for i in range(4):
 		l_k = L/my_chain.chain_length*density
 		s_k.append(my_chain.chain_length/L/density)
 
+		v_t =[o.velocity for o in list_snowcells]  
+		v_av_t = np.mean(v_t)
+		v_std_t = np.std(v_t)
+		l_t = [o.grain_size for o in list_snowcells] 
+		l_av_t = mean(l_t)
+
+		tau_t = l_av_t/v_std_t
 
 
-		if k%200 == 0:
-			size_distribution_final = []
+		dt_k = my_chain.dt 
+		t_k = t_k + dt_k/tau_t
+		time_t.append(t_k)
 
-			for i in list_snowcells:
-				size_distribution_final.append(i.pore_size)
+
+
+		# if k%200 == 0:
+		# 	size_distribution_final = []
+
+		# 	for i in list_snowcells:
+		# 		size_distribution_final.append(i.pore_size)
 
 
 		average_size.append( l_k )
-		
+	
+	dsdt = np.diff(np.array(s_k))/np.diff(np.array(time_t))
 
 
 	plt.figure(1)
-	plt.plot(time_t, s_k/s0 , '-', marker = '.', label=my_chain.size_distribution_type)
+	plt.plot(time_t , s_k/s0 , '-', marker = '.', label= r"$<l_g>=$ %s" %(str(my_chain.lg_av)) )
 
-	plt.figure(2)
-	plt.hist(grain_size_distribution_init, 100, alpha = .3,label=my_chain.size_distribution_type)
+	# plt.figure(2)
+	# plt.hist(grain_size_distribution_init, 100, alpha = .3,label=my_chain.size_distribution_type)
 
 
 plt.figure(1)
-plt.legend()
+plt.legend(loc = 2)
 
-plt.figure(2)
-plt.legend()
+# plt.figure(2)
+# plt.legend()
 
 plt.show()
