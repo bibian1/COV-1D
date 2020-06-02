@@ -12,14 +12,14 @@ from collections import deque
 
 class Chain():
 
-	def __init__(self, chain_length = 10, system_size = 2e-2, porosity = .3  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2] ):
+	def __init__(self, chain_length = 10, system_size = 2e-2, porosity = .3  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2], n_cons = "mass"):
 
 		
 		self.porosity = porosity 
 		self.chain_length  = chain_length
 		self.system_size = system_size
 		
-		self.list_of_indices = np.arange(chain_length) 
+		self.list_of_indices = np.arange(self.chain_length) 
 		self.size_distribution_type = size_distribution_type
 
 		self.alpha_distribution_type = alpha_distribution[0]
@@ -30,6 +30,11 @@ class Chain():
 		self.dt = 0
 
 		self.cell_size = self.lg_av+self.lp_av
+
+		self.conservation = n_cons
+
+		print(self.conservation)
+
 
 
 
@@ -164,6 +169,8 @@ class Chain():
 
 	def integration( self ):
 
+		print("N = ",self.chain_length)
+
 		"Step:0 find the smallest survival time"
 
 		list_survival_times = []
@@ -289,6 +296,112 @@ class Chain():
 
 
 			counter = counter + 1
+
+		if self.conservation == 'N':
+
+			"to be adjusted: random insertion position "
+
+			print("n = ",self.chain_length)
+			print("list sizes = ", len(self.snow_cells))
+			print("max index = ", max(self.list_of_indices))
+
+			new_chain_length = self.chain_length + 1
+
+			#max index
+
+			n = self.chain_length-1
+			"insert a random grain and pore size at the end of the chain, chosen from the existing distribution"
+			p = np.random.randint(0, self.chain_length)	
+			q = np.random.randint(0, self.chain_length)
+			r = np.random.randint(0, self.chain_length)
+
+			print(p,q,r)
+
+			pore_size_p = self.snow_cells[p].pore_size
+			grain_size_q = self.snow_cells[q].grain_size
+			attach_coef_r = self.snow_cells[r].attach_coef
+
+			print("new cell attributes are", pore_size_p, grain_size_q, attach_coef_r)
+
+			cell_size_N = pore_size_p + grain_size_q
+
+			self.cell_positions.append(self.cell_positions[n] + self.snow_cells[ n ].grain_size + self.snow_cells[ n ].pore_size )
+			self.pore_positions.append(self.cell_positions[n+1] + pore_size_p/2)
+			self.grain_positions.append(self.cell_positions[n+1] + pore_size_p + grain_size_q/2 )
+
+			print("length of lists are ", len(self.list_of_indices))
+
+			
+
+
+			self.list_of_indices = np.append(self.list_of_indices, int(n+1))
+
+
+			# #adjust when random insertion is chosen to modulus chain 
+
+			neighbors_N = [ 0 , n , n-1]
+
+
+			self.pore_size_distribution = np.append(self.pore_size_distribution,pore_size_p)
+			self.grain_size_distribution = np.append(self.grain_size_distribution,grain_size_q)
+			self.alpha_distribution = np.append(self.alpha_distribution,attach_coef_r)
+			self.neighbors = np.append(self.neighbors,neighbors_N)
+			
+
+
+			
+			"new index for cell n+1"
+			N = n+1
+
+			np.append(self.list_of_indices, N)
+
+			# "create new snow_cell at position N"
+
+			print("new pore_size =  ", self.pore_size_distribution[N+1])	
+
+
+			self.snow_cells.append(\
+				SnowCell(index = self.list_of_indices[N] , cell_position = self.cell_positions[N],\
+					pore_size = pore_size_p,\
+					grain_size = grain_size_q,\
+					attach_coef = attach_coef_r ,\
+					neighbors = neighbors_N ,\
+					))
+
+			self.chain_length = self.chain_length+1
+
+			"adjust new neighbors of neighbors"
+
+			for i in self.snow_cells :
+				j = i.index 
+				i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
+				
+
+
+
+
+
+			for i in self.snow_cells :
+				
+
+				if i.index == (N-1)%self.chain_length or (N)%self.chain_length or (N-1)%self.chain_length:
+					# print(i.neighbors[1])
+					nb2_i = int(i.neighbors[1])
+
+					v2 = self.snow_cells[nb2_i].attach_coef
+					i.update_velocity(v2)
+
+					nb1_i = int(i.neighbors[0])
+					v1 = self.snow_cells[nb1_i].velocity
+
+					i.update_growth_rate(v1)
+
+					i.update_survival_time()
+
+
+
+
+
 
 
 		return dt

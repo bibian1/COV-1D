@@ -19,7 +19,7 @@ imp.reload(chain_of_cells)
 # 
 # alpha_distribution = "binary"
 alpha_1 = 1
-alpha_2 = 1
+alpha_2 = .5
 alpha_distribution = ['binary',alpha_1,alpha_2]
 
 # alpha = 1e-2
@@ -28,7 +28,7 @@ cell_size = 1e-5
 size_distribution = ['uniform']
 # size_distribution = ['flat', cell_size]
 
-N =1200
+N = 500
 density = .3
 
 average_grain_size = 1e-5
@@ -36,20 +36,20 @@ system_size = N/density*average_grain_size
 
 
 
-
+conservation = 'N'
 
 list_of_distributions= ['uniform', 'lognormal', 'exponential', 'gamma']
 
-list_of_grain_sizes = [1e-5,2e-5,3e-5,4e-5,5e-5]
+list_of_grain_sizes = [2e-5]
 
 
-for i in range(5):
+for i in range(1):
 	sizedist = 'lognormal'
 	average_grain_size = list_of_grain_sizes[i]
 	system_size = N/density*average_grain_size
 
 
-	my_chain = Chain(N, system_size ,density, sizedist , alpha_distribution)
+	my_chain = Chain(N, system_size ,density, sizedist , alpha_distribution, conservation)
 
 	list_snowcells = my_chain.snow_cells 
 	dt = [0]
@@ -69,7 +69,7 @@ for i in range(5):
 
 
 
-	for k in range(1100):
+	for k in range(3000):
 
 		my_chain.integration()
 
@@ -106,13 +106,13 @@ for i in range(5):
 		# 		size_distribution_final.append(i.pore_size)
 
 
-		average_size.append( l_k )
+		average_size.append( l_av_t )
 	
 	dsdt = np.diff(np.array(s_k))/np.diff(np.array(time_t))
 
 
 	plt.figure(1)
-	plt.plot(time_t , s_k/s0 , '-', marker = '.', label= r"$<l_g>=$ %s" %(str(my_chain.lg_av)) )
+	plt.plot(np.log(time_t) , 1/np.array(average_size) , '-', marker = '.', label= r"$<l_g>=$ %s" %(str(my_chain.lg_av)) )
 
 	# plt.figure(2)
 	# plt.hist(grain_size_distribution_init, 100, alpha = .3,label=my_chain.size_distribution_type)
