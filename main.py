@@ -28,7 +28,7 @@ cell_size = 1e-5
 size_distribution = ['uniform']
 # size_distribution = ['flat', cell_size]
 
-N = 500
+N = 2000
 density = .3
 
 average_grain_size = 1e-5
@@ -40,7 +40,7 @@ conservation = 'N'
 
 list_of_distributions= ['uniform', 'lognormal', 'exponential', 'gamma']
 
-list_of_grain_sizes = [2e-5]
+list_of_grain_sizes =[1e-5]
 
 
 for i in range(1):
@@ -69,7 +69,7 @@ for i in range(1):
 
 
 
-	for k in range(3000):
+	for k in range(20000):
 
 		my_chain.integration()
 
@@ -112,7 +112,7 @@ for i in range(1):
 
 
 	plt.figure(1)
-	plt.plot(np.log(time_t) , 1/np.array(average_size) , '-', marker = '.', label= r"$<l_g>=$ %s" %(str(my_chain.lg_av)) )
+	plt.plot(time_t , average_size[1]/np.array(average_size) , '-', marker = '.', label= r"$<l_g>=$ %s" %(str(my_chain.lg_av)) )
 
 	# plt.figure(2)
 	# plt.hist(grain_size_distribution_init, 100, alpha = .3,label=my_chain.size_distribution_type)
