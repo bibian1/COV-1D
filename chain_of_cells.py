@@ -173,25 +173,13 @@ class Chain():
 
 		"Step:0 find the smallest survival time"
 
-		list_survival_times = []
-
-
-		for i in self.snow_cells:
-
-			list_survival_times.append(i.survival_time)
-
-
-		# print(list_survival_times)
-
-		list_survival_times = np.array(list_survival_times)
-		dt = abs(np.max(list_survival_times[list_survival_times < 0.0]))
+		survival_times = [o.survival_time for o in self.snow_cells]
+		
+		dt = abs(np.nanmax(survival_times))
 
 		self.dt = dt
 
-		# print("dt dt ", dt) 
-
-
-		indices_of_death = np.where(list_survival_times == -dt)[0]
+		indices_of_death = np.where(survival_times == -dt)[0]
 
 		# print("Number of deaths",len(indices_of_death),", Indices = ", indices_of_death ," dt = ", dt)
 
@@ -241,7 +229,7 @@ class Chain():
 
 
 
-			"Step 2.II : Kill snow-cell k+1 "
+			"Step 2.II : Kill snow-cell k+1  "
 			
 
 			#================================killing====================================
@@ -273,7 +261,6 @@ class Chain():
 			"step 2.V : Update velocity, growth rate, and survival time of k "
 
 			for i in self.snow_cells :
-
 
 
 				if i.index == (k_actual-1)%self.chain_length or (k_actual)%self.chain_length or (k_actual-1)%self.chain_length:
@@ -385,6 +372,121 @@ class Chain():
 			
 
 		return dt
+
+	def integration_temp(self):
+		"important: redundency is not build in"
+
+		"define the integration time by finding the smallest survival time of negative survival times."
+		survival_times = [o.survival_time for o in self.snow_cells]
+
+		"the growing grains have postive survival times and therefore are assigned 'nan', see snow_cells.update_survival_time()"
+		self.dt = abs(np.nanmax(survival_times))
+
+		"define index k"
+		k = np.where(survival_times == -self.dt)[0][0]
+		"new cell insertion point"
+		s = np.random.randint(0, self.chain_length)
+
+		if s == k:
+			return	
+
+		"add pore size k to index k+1"
+		self.snow_cells[(k+1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k+1)%self.chain_length].pore_size 
+
+
+
+		"new cell attributes k"
+
+		#five random indexes
+		p1,p2,q1,q2,r = np.random.randint(0, self.chain_length, size = 5)	
+		
+		#sample from present attributes distributions
+		self.snow_cells[k].pore_size =  .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
+		self.snow_cells[k].grain_size = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
+		self.snow_cells[k].attach_coef = self.snow_cells[r].attach_coef
+		
+		
+
+		self.snow_cells[k].index = s
+
+		"set snowcell k attributes to s"
+
+
+		self.snow_cells.insert(s, self.snow_cells[k])
+
+
+		"shift all indexes between k and s -1, and delete snowcell k "
+		if k <= s:
+
+			for i in range(k+1 , s+1 ):
+				self.snow_cells[i].index = self.snow_cells[i].index - 1 
+
+			
+			self.snow_cells.pop(k)
+
+		"shift all indexes between k and s +1, and delete snowcell k+1 "
+
+
+		if s < k:
+			for i in range(s+1, k+1):
+				self.snow_cells[i].index = self.snow_cells[i].index + 1 
+
+			
+			self.snow_cells.pop(k+1)
+
+		"identify new neighbors"
+
+
+		for i in self.snow_cells:
+			j = i.index
+			i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
+
+		for i in self.snow_cells :
+			
+
+			if i.index == (k-1)%self.chain_length or (k)%self.chain_length or (k+1)%self.chain_length:
+
+				nb2_i = int(i.neighbors[1])
+
+				v2 = self.snow_cells[nb2_i].attach_coef
+				i.update_velocity(v2)
+
+				nb1_i = int(i.neighbors[0])
+				v1 = self.snow_cells[nb1_i].velocity
+
+				i.update_growth_rate(v1)
+
+			if i.index == (s-1)%self.chain_length or (s)%self.chain_length or (s+1)%self.chain_length:
+
+				nb2_i = int(i.neighbors[1])
+
+				v2 = self.snow_cells[nb2_i].attach_coef
+				i.update_velocity(v2)
+
+				nb1_i = int(i.neighbors[0])
+				v1 = self.snow_cells[nb1_i].velocity
+
+				i.update_growth_rate(v1)
+
+			i.update_survival_time()
+
+
+
+
+			
+
+
+
+
+
+		
+
+
+
+
+
+
+		
 
 
 

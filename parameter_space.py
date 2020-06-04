@@ -7,9 +7,9 @@ import numpy as np
 "average temperature"
 T_av = 263 #K
 "average water vapor concentration"
-rho_v_av = 1.34 #kg/m^3
+rho_v_av = 2e-3 #kg/m^3
 rho_i = 917 #kg/m^3
-drho_dT = 1e-3 # kg/m^3/K probably not correct... 
+drho_dT = 2e-4 # kg/m^3/K probably not correct... 
 "kinetic velocity"
 v_kin = 3.3e-3 #m/s 
 "conductivity"
@@ -18,7 +18,7 @@ k_v = 2.4e-2
 k_B = 1.38e-23 #m^2/s^2 kg/K
 D_v = 2.0e-5 # m^2/s
 d_0 = 9.7e-10 #m
-G = 50 #K/m
+G = 150 #K/m
 phi = .3
 
 

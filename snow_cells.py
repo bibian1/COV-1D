@@ -34,7 +34,7 @@ class SnowCell():
 
 		# v_D = 1e-9 # update when going to 2D since local TG 	
 
-		factor = ps.D_v/ps.v_kin*(self.attach_coef + float(attach_coef_nb2))/(self.attach_coef*float(attach_coef_nb2))/self.pore_size
+		factor = ps.D_v*ps.rho_v_av/ps.v_kin*(self.attach_coef + float(attach_coef_nb2))/(self.attach_coef*float(attach_coef_nb2))/self.pore_size
 
 		self.velocity =ps.v_D/(1+factor)
 
@@ -47,7 +47,7 @@ class SnowCell():
 	"Update survival_time due to changing grain size."
 	def update_survival_time(self):
 		if self.growth_rate >=	 0:
-			self.survival_time = float('Inf')
+			self.survival_time = float('nan')
 		else:
 			self.survival_time = self.grain_size/self.growth_rate
 
