@@ -6,6 +6,7 @@ import numpy as np
 from snow_cells import SnowCell
 import parameter_space as ps
 from collections import deque
+import pandas as pd
 
 
 
@@ -276,6 +277,8 @@ class Chain():
 
 					i.update_survival_time()
 
+				i.update_survival_time()
+
 
 			counter = counter + 1
 
@@ -382,13 +385,21 @@ class Chain():
 		"the growing grains have postive survival times and therefore are assigned 'nan', see snow_cells.update_survival_time()"
 		self.dt = abs(np.nanmax(survival_times))
 
+		"INTEGRATION OF GRAIN SIZE you fucking moron"
+
+		for i in self.snow_cells:
+			i.grain_size = i.grain_size+ i.growth_rate*self.dt
+
+
+
 		"define index k"
 		k = np.where(survival_times == -self.dt)[0][0]
 		"new cell insertion point"
 		s = np.random.randint(0, self.chain_length)
 
-		if s == k:
-			return	
+		while s == k:
+			s = np.random.randint(0, self.chain_length)
+				
 
 		"add pore size k to index k+1"
 		self.snow_cells[(k+1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k+1)%self.chain_length].pore_size 
@@ -490,24 +501,44 @@ class Chain():
 
 
 
-	def save_time_step(self, N0, time, dt ,path_to_file ):
+	def save_chain_attributes(self, iteration , path_to_file ):
 
 
-		file_name = "snow_cell_attributes_N_%s-g_dist_%s-a_dist_%s_a_av_ "%(str(N), self.size_distribution_type,self.alpha_distribution_type ,str(self.alpha_av))
+		file_name =path_to_file + "_att_snow_cell_%s_N_%s-iter_%s.csv"%(self.size_distribution_type, self.chain_length, iteration )
+
+
+		with open(file_name, "w") as f:
+			f.write("# metadata, size distribution type: " + str(self.size_distribution_type) + ", alpha_distribution type: " + str(self.alpha_distribution_type) +"\n"  )
+
+		v =[o.velocity for o in self.snow_cells]  
+		l_g = [o.grain_size for o in self.snow_cells]  
+		l_p = [o.pore_size for o in self.snow_cells] 
+		alpha = [o.attach_coef for o in self.snow_cells] 
+		u = [o.growth_rate for o in self.snow_cells] 
+
+		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity": v} )
+		df.to_csv(file_name, mode = 'a' ) 
+		
+
+
+
+
+
+
 		#save time, Nt, density ,average grain size, average pore size, average velocity, average growth rate,  
 
 
-		with open('test.txt', 'a') as f:
-			time = time
-			Nt = self.chain_length
-			phi = self.density
-			dt = dt
-			dg = np.mean(self.snow_cells[:].grain_size)
-			dp =np.mean(self.snow_cells[:].pore_size)
-			v_av = np.mean(self.snow_cells[:].velocity)
-			u_av = np.mean(self.snow_cells[:].growth_rate)
+		# with open('test.txt', 'a') as f:
+		# 	time = time
+		# 	Nt = self.chain_length
+		# 	phi = self.density
+		# 	dt = dt
+		# 	dg = np.mean(self.snow_cells[:].grain_size)
+		# 	dp =np.mean(self.snow_cells[:].pore_size)
+		# 	v_av = np.mean(self.snow_cells[:].velocity)
+		# 	u_av = np.mean(self.snow_cells[:].growth_rate)
 
-			f.write( time, Nt, phi, dt, dg, dp, v_av, u_av )
+		# 	f.write( time, Nt, phi, dt, dg, dp, v_av, u_av )
 
 
 	def initiate_size_distribution(self):
@@ -521,7 +552,6 @@ class Chain():
 			self.pore_size_distribution = np.random.uniform(0,2.0*self.lp_av, self.chain_length)
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
-			#not working yet
 
 		if self.size_distribution_type == 'lognormal':
 			self.grain_size_distribution = np.random.lognormal(0, 1 , self.chain_length )*self.lg_av
