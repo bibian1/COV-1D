@@ -61,7 +61,7 @@ integration_type = 'N'
 misc = 'distributions for henning'
 
 alpha_1 = 1
-alpha_2 = .1
+alpha_2 = .01
 alpha_distribution = ['binary',alpha_1,alpha_2]
 
 grain_size_0 = 1e-5
