@@ -7,7 +7,7 @@ from snow_cells import SnowCell
 import parameter_space as ps
 from collections import deque
 import pandas as pd
-
+import csv
 
 
 
@@ -586,24 +586,32 @@ class Chain():
 		df.to_csv(file_name, mode = 'a' ) 
 
 
-	def save_evolution_data(self, iteration , path_to_file_meta_data, path_to_file ):
+	def save_evolution_data(self, path_to_file ):
 
 
-		file_name =path_to_file + "_att_snow_cell_%s_N_%s-iter_%s.csv"%(self.size_distribution_type, self.chain_length, iteration )
+		l_g_j = [o.grain_size for o in self.snow_cells] 
+		l_p_j = [o.pore_size for o in self.snow_cells] 
+		v_j = [o.velocity for o in self.snow_cells] 
+		alpha_j = [o.attach_coef for o in self.snow_cells] 
 
+		#time, grain_size, pore_size, sigma_gs, sigma_ps, alpha_av, alpha_std, v, sigma_v
 
-		with open(file_name, "w") as f:
-			f.write("# metadata, size distribution type: " + str(self.size_distribution_type) + ", alpha_distribution type: " + str(self.alpha_distribution_type) +"\n"  )
+		l_g = np.mean(l_g_j)
+		l_p = np.mean(l_p_j)
+		v = np.mean(v_j)
+		alpha = np.mean(alpha_j)
 
-		v =[o.velocity for o in self.snow_cells]  
-		l_g = [o.grain_size for o in self.snow_cells]  
-		l_p = [o.pore_size for o in self.snow_cells] 
-		alpha = [o.attach_coef for o in self.snow_cells] 
-		u = [o.growth_rate for o in self.snow_cells] 
+		l_g_std = np.std(l_g_j)
+		l_p_std = np.std(l_p_j)
+		v_std = np.std(v_j)
+		alpha_std = np.std(alpha_j)
 
-		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity": v} )
-		df.to_csv(file_name, mode = 'a' ) 
+		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std]
+		print(result_list)
 
+		with open(path_to_file, "a") as file:
+		    writer = csv.writer(file)
+		    writer.writerow([r for r in result_list])
 
 
 	def initiate_size_distribution(self):

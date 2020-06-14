@@ -16,6 +16,7 @@ from snow_cells import SnowCell
 
 import time
 import sys
+import os
 
 
 
@@ -25,7 +26,7 @@ imp.reload(chain_of_cells)
 
 start_t = time.time()
 
-metadata_file ="results/evolution/stuss_evolution_metadata.csv"
+metadata_file ="results/evolution/evolution_metadata.csv"
 
 
 metadata = pd.read_csv(metadata_file)
@@ -49,19 +50,18 @@ N = int(argv[1])
 Niter = int(argv[2])
 
 N_save = 100
+N_dist_save = 1000
 
 density = .3
 size_distribution = ['lognormal']
-alpha_1 = 1
-alpha_2 = .1
-alpha_distribution = ['binary',alpha_1,alpha_2]
+
 
 integration_type = 'N'
 
-misc = 'holadijo'
+misc = 'distributions for henning'
 
 alpha_1 = 1
-alpha_2 = 1
+alpha_2 = .1
 alpha_distribution = ['binary',alpha_1,alpha_2]
 
 grain_size_0 = 1e-5
@@ -80,6 +80,18 @@ metadata.loc[last_entry+1] = new_metadata
 metadata.to_csv(metadata_file, index = False)
 
 
+"results file evolution data"
+
+results_file_evolution_data = "results/evolution/evolution_metadata_sim_id_%s.csv"%sim_id
+
+"result distributions"
+
+results_dir_distribution = "results/distributions_size_dynamics/simid_" +str(sim_id)
+if not os.path.exists(results_dir_distribution):
+        os.makedirs(results_dir_distribution)
+results_file_distribution = results_dir_distribution + "/simid_00_" +str(sim_id) + "_distributions_for_henning_"
+
+
 
 "integration"
 
@@ -87,67 +99,27 @@ if integration_type == 'N':
 	for i in range(0, Niter):
 		my_chain.integration_size_conserving()
 
-
-
 		if i%N_save == 0:
-
-			list_snowcells = my_chain.snow_cells
-
-			l_g_j = [o.grain_size for o in list_snowcells] 
-			l_p_j = [o.pore_size for o in list_snowcells] 
-			v_j = [o.velocity for o in list_snowcells] 
-			alpha_j = [o.attach_coef for o in list_snowcells] 
+			my_chain.save_evolution_data(results_file_evolution_data)
+		if i%N_dist_save == 0:
+			my_chain.save_chain_attributes(i, results_file_distribution)
 
 
 
-			#time, grain_size, pore_size, sigma_gs, sigma_ps, alpha_av, alpha_std, v, sigma_v
-
-			dt = my_chain.dt 
-			l_g = np.mean(l_g_j)
-			l_p = np.mean(l_p_j)
-			v = np.mean(v_j)
-			alpha = np.mean(alpha_j)
-
-			l_g_std = np.std(l_g_j)
-			l_p_std = np.std(l_p_j)
-			v_std = np.std(v_j)
-			alpha_std = np.std(alpha_j)
-
-
-			print(my_chain.time, dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std )
 
 
 
 
 if integration_type == 'mass':
 	for i in range(0, Niter):
-		my_chain.integration_size_conserving()
+		my_chain.integration_mass_conserving()
 
 		if i%N_save == 0:
-
-			list_snowcells = my_chain.snow_cells
-
-			l_g_j = [o.grain_size for o in list_snowcells] 
-			l_p_j = [o.pore_size for o in list_snowcells] 
-			v_j = [o.velocity for o in list_snowcells] 
-			alpha_j = [o.attach_coef for o in list_snowcells] 
+			my_chain.save_evolution_data( results_file_evolution_data)
+		if i%N_dist_save == 0:
+			my_chain.save_chain_attributes(i, results_file_distribution)
 
 
-
-			#time, grain_size, pore_size, sigma_gs, sigma_ps, alpha_av, alpha_std, v, sigma_v
-			dt = my_chain.dt 
-			l_g = np.mean(l_g_j)
-			l_p = np.mean(l_p_j)
-			v = np.mean(v_j)
-			alpha = np.mean(alpha_j)
-
-			l_g_std = np.std(l_g_j)
-			l_p_std = np.std(l_p_j)
-			v_std = np.std(v_j)
-			alpha_std = np.std(alpha_j)
-
-
-			print(my_chain.time, dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std )
 
 
 

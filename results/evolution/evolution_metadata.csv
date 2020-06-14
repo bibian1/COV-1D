@@ -1,0 +1,5 @@
+sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size,l_g_0, dist_type_pore_size, l_p_0,dist_type_attach_coeff, alpha_fraction_0,misc
+0,10,1,0.3,mass,gamma,1e-05,gamma,1e-05,binary,1.0,test
+1,3000,10000,0.3,N,lognormal,9.14572281082822e-06,lognormal,3.0723961089376924e-05,binary,1.0,distributions for henning
+2,3000,16000,0.3,N,lognormal,9.202548249125644e-06,lognormal,3.0616745567986716e-05,binary,1.0,distributions for henning
+3,3000,16000,0.3,N,lognormal,9.234824066331166e-06,lognormal,3.063402356085024e-05,binary,10.0,distributions for henning

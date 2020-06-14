@@ -1,16 +1,2 @@
 sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size,l_g_0, dist_type_pore_size, l_p_0,dist_type_attach_coeff, alpha_fraction_0,misc
 11,10,1,0.3,mass,gamma,1e-05,gamma,1e-05,binary,1.0,test
-12,1000,1,0.3,mass,gamma,1e-05,gamma,1e-05,binary,1.0,holadijo
-13,1000,1,0.3,mass,gamma,1.0059290822066507e-05,gamma,3.3092264386044186e-05,binary,1.0,holadijo
-14,1000,1,0.3,N,gamma,1.00238280019351e-05,gamma,3.392111256901863e-05,binary,1.0,holadijo
-15,1000,1,0.3,mass,gamma,1.025173822074435e-05,gamma,3.296255357769227e-05,binary,1.0,holadijo
-16,1000,1,0.3,mass,gamma,1.0120570069470446e-05,gamma,3.363700114766968e-05,binary,1.0,holadijo
-17,1000,1,0.3,mass,gamma,1.0210464333451945e-05,gamma,3.37084233066371e-05,binary,1.0,holadijo
-18,1000,1,0.3,mass,gamma,9.928468366764723e-06,gamma,3.322811897784395e-05,binary,1.0,holadijo
-19,1000,1,0.3,mass,gamma,1.0012024050407499e-05,gamma,3.383062012881364e-05,binary,1.0,holadijo
-20,1000,20,0.3,mass,gamma,1.0187144356276221e-05,gamma,3.3222382730274605e-05,binary,1.0,holadijo
-21,1000,200,0.3,mass,gamma,1.0084229056015947e-05,gamma,3.307570891536668e-05,binary,1.0,holadijo
-22,1000,200,0.3,N,gamma,1.0133047587026758e-05,gamma,3.333733059937588e-05,binary,1.0,holadijo
-23,1000,200,0.3,N,gamma,1.0145849535435316e-05,gamma,3.369202187271908e-05,binary,1.0,holadijo
-24,2000,1000,0.3,N,gamma,1.0111762487604396e-05,gamma,3.3440482677916616e-05,binary,1.0,holadijo
-25,2000,1000,0.3,N,lognormal,9.211974215121654e-06,lognormal,3.0487277819645776e-05,binary,1.0,holadijo
