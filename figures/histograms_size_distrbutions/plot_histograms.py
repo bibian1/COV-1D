@@ -18,7 +18,7 @@ import sys
 import os
 
 input_file = "/home/quirine/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/results/evolution/stuss_evolution_metadata_sim_id_1.csv"
-input_file = "/home/quirine/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/results/evolution/evolution_metadata_sim_id_3.csv"
+input_file = "/home/quirine/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/results/evolution/evolution_metadata_sim_id_4.csv"
 
 data = pd.read_csv(input_file, names = ['time','dt','grainsize','sigma_grainsize','poresize','sigma_poresize','attach_coeff','sigma_attach_coeff','velocity','sigma_velocity'])
 
