@@ -1,10 +1,5 @@
 from sys import argv
-from scipy import fftpack, stats
 import numpy as np
-import matplotlib.pyplot as plt
-from matplotlib.cm import ScalarMappable
-import matplotlib
-import colorcet as cc
 
 import seaborn as sns
 import parameter_space as ps
@@ -20,54 +15,34 @@ import os
 
 
 
-import imp
-imp.reload(chain_of_cells)
-
 
 start_t = time.time()
 
-metadata_file ="results/evolution/evolution_metadata.csv"
 
 
-metadata = pd.read_csv(metadata_file)
-last_entry = metadata.index[-1]
-last_sim = metadata['sim_id'][last_entry]
+sim_id = int(argv[1])
 
-header = list(metadata.columns.values)
-print(header)
+N = int(argv[2])
+Niter = int(argv[3])
 
-sim_id = last_sim +1 
+N_save_evolution = int(argv[4])#arg 3
+N_save_distribution = int(argv[5]) #arg 4
 
-print(sim_id)
+density = float(argv[6]) #arg 5
 
-# results_file_evolution = "results/evolution/simulation/stuss_results_sim_id_%s.txt"%str(simid)
+integration_type = argv[7]
 
-
-
-#namefiles
-
-N = int(argv[1])
-Niter = int(argv[2])
-
-N_save = 100
-N_dist_save = 1000
-
-density = .3
-size_distribution = ['lognormal']
+size_distribution = argv[8] #arg 6
+grain_size_0 = float(argv[9])
 
 
-integration_type = 'N'
 
-misc = 'distributions for henning'
+alpha_distribution = [float(argv[10]),float(argv[11]),argv[12]]
 
-alpha_1 = 1
-alpha_2 = .01
-alpha_distribution = ['binary',alpha_1,alpha_2]
 
-grain_size_0 = 1e-5
 
 "building the chain of snow cells"
-my_chain = Chain(N, density, grain_size_0 ,size_distribution[0] , alpha_distribution)
+my_chain = Chain(N, density, grain_size_0 ,size_distribution , alpha_distribution)
 
 grain_size_0 = my_chain.lg_av
 pore_size_0 = my_chain.lp_av
@@ -75,9 +50,9 @@ pore_size_0 = my_chain.lp_av
 
 
 "supply metadata for bookkeeping"
-new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution[0],grain_size_0,size_distribution[0], pore_size_0, alpha_distribution[0], alpha_1/alpha_2, misc]
-metadata.loc[last_entry+1] = new_metadata
-metadata.to_csv(metadata_file, index = False)
+# new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution[0],grain_size_0,size_distribution[0], pore_size_0, alpha_distribution[0], alpha_1/alpha_2, misc]
+# metadata.loc[last_entry+1] = new_metadata
+# metadata.to_csv(metadata_file, index = False)
 
 
 "results file evolution data"
@@ -97,27 +72,25 @@ results_file_distribution = results_dir_distribution + "/simid_00_" +str(sim_id)
 
 if integration_type == 'N':
 	for i in range(0, Niter):
+
 		my_chain.integration_size_conserving()
 
-		if i%N_save == 0:
-			my_chain.save_evolution_data(results_file_evolution_data)
-		if i%N_dist_save == 0:
-			my_chain.save_chain_attributes(i, results_file_distribution)
-
-
-
-
+		# if i%N_save_evolution == 0:
+			# my_chain.save_evolution_data(results_file_evolution_data)
+		# if i%N_save_distribution == 0:
+			# my_chain.save_chain_attributes(i, results_file_distribution)
 
 
 
 if integration_type == 'mass':
 	for i in range(0, Niter):
+
 		my_chain.integration_mass_conserving()
 
-		if i%N_save == 0:
-			my_chain.save_evolution_data( results_file_evolution_data)
-		if i%N_dist_save == 0:
-			my_chain.save_chain_attributes(i, results_file_distribution)
+		# if i%N_save_evolution == 0:
+		# 	my_chain.save_evolution_data( results_file_evolution_data)
+		# if i%N_save_distribution == 0:
+		# 	my_chain.save_chain_attributes(i, results_file_distribution)
 
 
 
