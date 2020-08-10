@@ -13,13 +13,18 @@ import csv
 
 class Chain():
 
-	def __init__(self, chain_length = 10, density = .3, grain_size_0 = 1.0e-5  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2]):
+	def __init__(self, chain_length = 10, density = .3, grain_size_0 = 1.0e-5, grain_size_std = 1.0e-6, pore_size_0 = 3.0e-5, pore_size_std = 3.0e-6  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2]):
 
 		
 		self.density = density 
 		self.chain_length  = chain_length
 		self.lg_av = grain_size_0
-		self.lp_av = self.lg_av/self.density
+		self.lg_std = grain_size_std
+		self.lp_av = pore_size_0
+		self.lp_std = pore_size_std
+
+		self.density = self.lg_av/(self.lg_av+self.lp_av)
+
 		self.system_size = self.chain_length*self.lg_av + self.chain_length*self.lp_av
 		
 		
@@ -38,13 +43,6 @@ class Chain():
 		#to be depricated
 
 		self.integration_type = 'mass'
-
-
-
-
-
-
-
 
 
 
@@ -177,213 +175,7 @@ class Chain():
 
 	"methods that belong to forward integration"
 
-	# def integration( self ):
 
-
-
-	# 	"Step:0 find the smallest survival time"
-
-	# 	survival_times = [o.survival_time for o in self.snow_cells]
-		
-	# 	dt = abs(np.nanmax(survival_times))
-
-	# 	self.dt = dt
-
-	# 	indices_of_death = np.where(survival_times == -dt)[0]
-
-	# 	# print("Number of deaths",len(indices_of_death),", Indices = ", indices_of_death ," dt = ", dt)
-
-	# 	"Step:1 integration over time dt = smallest survival time"
-
-	# 	for i in self.snow_cells:
-
-	# 		# print("test", i.index)
-	# 		# position moves forward in time modulus the total lenght of the chain, 
-	# 		i.cell_position = (i.cell_position + i.velocity*dt)%self.total_size
-	# 		# grainsizes grow or schrink with the growth rate. The choice of dt ensures death for that grain
-	# 		i.grain_size = i.grain_size + i.growth_rate*dt
-
-
-
-		
-	# 	"Step:2 For each grain that shrinks to zero length, merging, and reindexing for all indices above k, deletion of cell k+1"
-
-	# 	#if we have more then one cell to kill, the idex of death must decreased as well
-	# 	counter = 0
-
-	# 	for k in indices_of_death:
-
-
-	# 		#if more than 1 cell is killed at one integration step, the index of the next cell to be 
-	# 		#killed is decremented by the number of cells already killed.
-	# 		k_actual = k - counter
-
-			
-
-	# 		"Step 2.I a : non-trivial: Increase pore size k with neighboring pore k+1"
-			
-	# 		self.snow_cells[k_actual].pore_size = self.snow_cells[k_actual].pore_size \
-	# 		+ self.snow_cells[(k_actual+1)%self.chain_length].pore_size 
-
-			
-			
-	# 		"Step 2.I b : non-trivial: Increase average position of pore k with half of th pore size k+1  "
-	# 		# self.snow_cells[k_actual].cell_position = \
-	# 		# (self.snow_cells[k_actual].cell_position + self.snow_cells[(k_actual+1)%self.chain_length].pore_size/2.0)%self.total_size
-
-
-	# 		"Step 2.I c : Inherit grain attributes from grain k+1 "
-
-	# 		self.snow_cells[k_actual].grain_size = self.snow_cells[(k_actual+1)%self.chain_length].grain_size
-	# 		self.snow_cells[k_actual].attach_coef = self.snow_cells[(k_actual+1)%self.chain_length].attach_coef 
-
-
-
-	# 		"Step 2.II : Kill snow-cell k+1  "
-			
-
-	# 		#================================killing====================================
-
-	# 		del self.snow_cells[(k_actual+1)%self.chain_length]
-
-	# 		"step 2.III  : decrement all indices above k + 1 from i to i - 1" #why i-1? 
-
-	# 		for i in range((k_actual + 1)%self.chain_length, self.chain_length - 1):
-	# 			# print("before", i, self.snow_cells[i].index)
-
-	# 			self.snow_cells[i].index = (self.snow_cells[i].index -1)%self.chain_length
-
-
-
-	# 		self.chain_length = self.chain_length -1
-				
-
-	# 		self.list_of_indices = np.arange(self.chain_length) 
-	# 		self.update_cell_position()
-
-	# 		"step 2.IV : assign new neighbors" #why i-1? 
-
-	# 		for i in self.snow_cells :
-	# 			j = i.index 
-	# 			i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
-
-
-	# 		"step 2.V : Update velocity, growth rate, and survival time of k "
-
-	# 		for i in self.snow_cells :
-
-
-	# 			if i.index == (k_actual-1)%self.chain_length or (k_actual)%self.chain_length or (k_actual-1)%self.chain_length:
-	# 				nb2_i = int(i.neighbors[1])
-
-	# 				v2 = self.snow_cells[nb2_i].attach_coef
-	# 				i.update_velocity(v2)
-
-	# 				nb1_i = int(i.neighbors[0])
-	# 				v1 = self.snow_cells[nb1_i].velocity
-
-	# 				i.update_growth_rate(v1)
-
-	# 				i.update_survival_time()
-
-	# 			i.update_survival_time()
-
-
-	# 		counter = counter + 1
-
-	# 	if self.integration_type == 'N':
-
-	# 		"to be adjusted: random insertion position "
-
-	# 		new_chain_length = self.chain_length + 1
-
-	# 		#max index
-
-	# 		n = self.chain_length-1
-	# 		"insert a random grain and pore size at the end of the chain, chosen from the existing distribution"
-	# 		p1 = np.random.randint(0, self.chain_length)	
-	# 		p2 = np.random.randint(0, self.chain_length)	
-	# 		q1 = np.random.randint(0, self.chain_length)
-	# 		q2 = np.random.randint(0, self.chain_length)
-	# 		r = np.random.randint(0, self.chain_length)
-
-			
-
-	# 		pore_size_p = .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
-	# 		grain_size_q = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
-	# 		attach_coef_r = self.snow_cells[r].attach_coef
-
-
-	# 		cell_size_N = pore_size_p + grain_size_q
-
-	# 		self.cell_positions.append(self.cell_positions[n] + self.snow_cells[ n ].grain_size + self.snow_cells[ n ].pore_size )
-	# 		self.pore_positions.append(self.cell_positions[n+1] + pore_size_p/2)
-	# 		self.grain_positions.append(self.cell_positions[n+1] + pore_size_p + grain_size_q/2 )
-
-
-
-			
-
-
-	# 		self.list_of_indices = np.append(self.list_of_indices, int(n+1))
-
-
-	# 		# #adjust when random insertion is chosen to modulus chain 
-
-	# 		neighbors_N = [ 0 , n , n-1]
-
-
-	# 		self.pore_size_distribution = np.append(self.pore_size_distribution,pore_size_p)
-	# 		self.grain_size_distribution = np.append(self.grain_size_distribution,grain_size_q)
-	# 		self.alpha_distribution = np.append(self.alpha_distribution,attach_coef_r)
-	# 		self.neighbors = np.append(self.neighbors,neighbors_N)
-			
-
-
-			
-	# 		"new index for cell n+1"
-	# 		N = n+1
-
-	# 		np.append(self.list_of_indices, N)
-
-	# 		self.snow_cells.append(\
-	# 			SnowCell(index = self.list_of_indices[N] , cell_position = self.cell_positions[N-1],\
-	# 				pore_size = pore_size_p,\
-	# 				grain_size = grain_size_q,\
-	# 				attach_coef = attach_coef_r ,\
-	# 				neighbors = neighbors_N ,\
-	# 				))
-
-	# 		self.chain_length = self.chain_length+1
-
-	# 		"adjust new neighbors of neighbors"
-
-	# 		for i in self.snow_cells :
-	# 			j = i.index 
-	# 			i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
-
-
-
-	# 		for i in self.snow_cells :
-				
-
-	# 			if i.index == (N-1)%self.chain_length or (N)%self.chain_length or (N+1)%self.chain_length:
-	# 				# print(i.neighbors[1])
-	# 				nb2_i = int(i.neighbors[1])
-
-	# 				v2 = self.snow_cells[nb2_i].attach_coef
-	# 				i.update_velocity(v2)
-
-	# 				nb1_i = int(i.neighbors[0])
-	# 				v1 = self.snow_cells[nb1_i].velocity
-
-	# 				i.update_growth_rate(v1)
-
-	# 			i.update_survival_time()	
-
-			
-
-	# 	return dt
 
 	def integration_size_conserving(self):
 		"important: redundency is not build in"
@@ -617,6 +409,7 @@ class Chain():
 	def initiate_size_distribution(self):
 
 		print(self.size_distribution_type)
+		print("aimed grain and pore size ", self.lg_av, self.lp_av)
 
 		if self.size_distribution_type == 'uniform':
 			self.grain_size_distribution = np.random.uniform(0,2.0*self.lg_av, self.chain_length )
@@ -627,25 +420,24 @@ class Chain():
 		if self.size_distribution_type == 'lognormal':
 			#insert as new variable if initial variance should be tuned
 			meanx_g = self.lg_av
-			var_g = .25*self.lg_av**2
+			var_g = self.lg_std**2
 
 			mu_g = np.log(meanx_g**2/np.sqrt(var_g+meanx_g**2))
-			sigma_g = np.log(1+var_g/meanx_g**2)
+			sigma_g = np.sqrt(np.log(1+var_g/meanx_g**2))
 
 
 			self.grain_size_distribution = np.random.lognormal(mu_g, sigma_g , self.chain_length )
 
 			meanx_p = self.lp_av
-			var_p = .25*self.lp_av**2
+			var_p = self.lp_std**2
 
 			mu_p = np.log(meanx_p**2/np.sqrt(var_p+meanx_p**2))
-			sigma_p = np.log(1+var_p/meanx_p**2)
-
-
+			sigma_p = np.sqrt(np.log(1+var_p/meanx_p**2))
 
 
 			self.pore_size_distribution = np.random.lognormal(mu_p, sigma_p, self.chain_length)
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
+
 
 		if self.size_distribution_type == 'exponential':
 			self.grain_size_distribution = np.random.exponential(self.lg_av, self.chain_length )
@@ -666,12 +458,18 @@ class Chain():
 			self.system_size = np.sum(self.grain_size_distribution)+np.sum(self.pore_size_distribution)
 
 		self.lg_av = np.mean(self.grain_size_distribution)
+		self.lg_std = np.std(self.grain_size_distribution)
 		self.lp_av = np.mean(self.pore_size_distribution)
+		self.lp_std = np.std(self.pore_size_distribution)
+		self.density = self.lg_av/(self.lg_av+self.lp_av)
+
+		print("chain initialized with density ", self.density, "and system_size ", self.system_size )
 
 
 
 
-		print(self.system_size, self.lg_av, self.lp_av)
+		print("grain size", self.lg_av, self.lg_std)
+		print("pore size", self.lp_av, self.lp_std)
 
 
 

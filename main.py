@@ -1,3 +1,4 @@
+#!/usr/local/opt/python/bin/python3.6
 from sys import argv
 import numpy as np
 
@@ -20,39 +21,61 @@ start_t = time.time()
 
 
 
-sim_id = int(argv[1])
+sim_id = argv[1]
+
+print(sim_id)
 
 N = int(argv[2])
 Niter = int(argv[3])
 
-N_save_evolution = int(argv[4])#arg 3
-N_save_distribution = int(argv[5]) #arg 4
+N_save_evolution = int(argv[4])#arg 4
+N_save_distribution = int(argv[5]) #arg 5
 
-density = float(argv[6]) #arg 5
+density = float(argv[6]) #arg 6
 
-integration_type = argv[7]
+integration_type = argv[7] 
 
 size_distribution = argv[8] #arg 6
 grain_size_0 = float(argv[9])
+grain_size_std = float(argv[10])
+
+pore_size_0 = float(argv[11])
+pore_size_std = float(argv[12])
 
 
+alpha_distribution = [argv[13],float(argv[14]),float(argv[15])]
+print("alphas are ", alpha_distribution[1],alpha_distribution[2])
 
-alpha_distribution = [float(argv[10]),float(argv[11]),argv[12]]
+alpha_1 = alpha_distribution[1]
+alpha_2 = alpha_distribution[2]
+misc = "parameterspace"
+
 
 
 
 "building the chain of snow cells"
-my_chain = Chain(N, density, grain_size_0 ,size_distribution , alpha_distribution)
+my_chain = Chain(N, density, grain_size_0, grain_size_std, pore_size_0, pore_size_std ,size_distribution , alpha_distribution)
 
 grain_size_0 = my_chain.lg_av
 pore_size_0 = my_chain.lp_av
-
+grain_size_std = my_chain.lg_std
+pore_size_std = my_chain.lp_std
 
 
 "supply metadata for bookkeeping"
-# new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution[0],grain_size_0,size_distribution[0], pore_size_0, alpha_distribution[0], alpha_1/alpha_2, misc]
-# metadata.loc[last_entry+1] = new_metadata
-# metadata.to_csv(metadata_file, index = False)
+metadata_file ="results/evolution/evolution_metadata.csv"
+metadata = pd.read_csv(metadata_file)
+
+last_entry = metadata.index[-1]
+last_sim = metadata['sim_id'][last_entry]
+sim_id = last_sim +1#arg 1
+
+
+
+
+new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1/alpha_2, misc]
+metadata.loc[last_entry+1] = new_metadata
+metadata.to_csv(metadata_file, index = False)
 
 
 "results file evolution data"
@@ -64,7 +87,7 @@ results_file_evolution_data = "results/evolution/evolution_metadata_sim_id_%s.cs
 results_dir_distribution = "results/distributions_size_dynamics/simid_" +str(sim_id)
 if not os.path.exists(results_dir_distribution):
         os.makedirs(results_dir_distribution)
-results_file_distribution = results_dir_distribution + "/simid_00_" +str(sim_id) + "_distributions_for_henning_"
+results_file_distribution = results_dir_distribution + "/simid_" +str(sim_id) + "_distr_"
 
 
 
@@ -75,10 +98,10 @@ if integration_type == 'N':
 
 		my_chain.integration_size_conserving()
 
-		# if i%N_save_evolution == 0:
-			# my_chain.save_evolution_data(results_file_evolution_data)
-		# if i%N_save_distribution == 0:
-			# my_chain.save_chain_attributes(i, results_file_distribution)
+		if i%N_save_evolution == 0:
+			my_chain.save_evolution_data(results_file_evolution_data)
+		if i%N_save_distribution == 0:
+			my_chain.save_chain_attributes(i, results_file_distribution)
 
 
 
@@ -87,10 +110,10 @@ if integration_type == 'mass':
 
 		my_chain.integration_mass_conserving()
 
-		# if i%N_save_evolution == 0:
-		# 	my_chain.save_evolution_data( results_file_evolution_data)
-		# if i%N_save_distribution == 0:
-		# 	my_chain.save_chain_attributes(i, results_file_distribution)
+		if i%N_save_evolution == 0:
+			my_chain.save_evolution_data( results_file_evolution_data)
+		if i%N_save_distribution == 0:
+			my_chain.save_chain_attributes(i, results_file_distribution)
 
 
 

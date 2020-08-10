@@ -1,0 +1,4989 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Title: expVelocity_t_mu_tau_sim_comp_experiments.eps
+%%Creator: matplotlib version 2.1.1, http://matplotlib.org/
+%%CreationDate: Fri Aug  7 17:39:45 2020
+%%Orientation: portrait
+%%BoundingBox: 75 223 536 568
+%%EndComments
+%%BeginProlog
+/mpldict 9 dict def
+mpldict begin
+/m { moveto } bind def
+/l { lineto } bind def
+/r { rlineto } bind def
+/c { curveto } bind def
+/cl { closepath } bind def
+/box {
+m
+1 index 0 r
+0 exch r
+neg 0 r
+cl
+} bind def
+/clipbox {
+box
+clip
+newpath
+} bind def
+%!PS-Adobe-3.0 Resource-Font
+%%Title: DejaVu Sans
+%%Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved. DejaVu changes are in public domain 
+%%Creator: Converted from TrueType to type 3 by PPR
+25 dict begin
+/_d{bind def}bind def
+/_m{moveto}_d
+/_l{lineto}_d
+/_cl{closepath eofill}_d
+/_c{curveto}_d
+/_sc{7 -1 roll{setcachedevice}{pop pop pop pop pop pop}ifelse}_d
+/_e{exec}_d
+/FontName /DejaVuSans def
+/PaintType 0 def
+/FontMatrix[.001 0 0 .001 0 0]def
+/FontBBox[-1021 -463 1793 1232]def
+/FontType 3 def
+/Encoding [ /space /parenleft /parenright /comma /period /slash /zero /one /two /three /four /five /seven /nine /equal /M /T /underscore /a /d /e /i /m /s /t /minus ] def
+/FontInfo 10 dict dup begin
+/FamilyName (DejaVu Sans) def
+/FullName (DejaVu Sans) def
+/Notice (Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved. DejaVu changes are in public domain ) def
+/Weight (Book) def
+/Version (Version 2.35) def
+/ItalicAngle 0.0 def
+/isFixedPitch false def
+/UnderlinePosition -130 def
+/UnderlineThickness 90 def
+end readonly def
+/CharStrings 27 dict dup begin
+/.notdef 0 def
+/space{318 0 0 0 0 0 _sc
+}_d
+/parenleft{390 0 86 -131 310 759 _sc
+310 759 _m
+266 683 234 609 213 536 _c
+191 463 181 389 181 314 _c
+181 238 191 164 213 91 _c
+234 17 266 -56 310 -131 _c
+232 -131 _l
+183 -54 146 20 122 94 _c
+98 168 86 241 86 314 _c
+86 386 98 459 122 533 _c
+146 607 182 682 232 759 _c
+310 759 _l
+_cl}_d
+/parenright{390 0 80 -131 304 759 _sc
+80 759 _m
+158 759 _l
+206 682 243 607 267 533 _c
+291 459 304 386 304 314 _c
+304 241 291 168 267 94 _c
+243 20 206 -54 158 -131 _c
+80 -131 _l
+123 -56 155 17 177 91 _c
+198 164 209 238 209 314 _c
+209 389 198 463 177 536 _c
+155 609 123 683 80 759 _c
+_cl}_d
+/comma{318 0 77 -115 220 124 _sc
+117 124 _m
+220 124 _l
+220 40 _l
+140 -115 _l
+77 -115 _l
+117 40 _l
+117 124 _l
+_cl}_d
+/period{318 0 107 0 210 124 _sc
+107 124 _m
+210 124 _l
+210 0 _l
+107 0 _l
+107 124 _l
+_cl}_d
+/slash{337 0 0 -92 337 729 _sc
+254 729 _m
+337 729 _l
+83 -92 _l
+0 -92 _l
+254 729 _l
+_cl}_d
+/zero{636 0 66 -13 570 742 _sc
+318 664 _m
+267 664 229 639 203 589 _c
+177 539 165 464 165 364 _c
+165 264 177 189 203 139 _c
+229 89 267 64 318 64 _c
+369 64 407 89 433 139 _c
+458 189 471 264 471 364 _c
+471 464 458 539 433 589 _c
+407 639 369 664 318 664 _c
+318 742 _m
+399 742 461 709 505 645 _c
+548 580 570 486 570 364 _c
+570 241 548 147 505 83 _c
+461 19 399 -13 318 -13 _c
+236 -13 173 19 130 83 _c
+87 147 66 241 66 364 _c
+66 486 87 580 130 645 _c
+173 709 236 742 318 742 _c
+_cl}_d
+/one{636 0 110 0 544 729 _sc
+124 83 _m
+285 83 _l
+285 639 _l
+110 604 _l
+110 694 _l
+284 729 _l
+383 729 _l
+383 83 _l
+544 83 _l
+544 0 _l
+124 0 _l
+124 83 _l
+_cl}_d
+/two{{636 0 73 0 536 742 _sc
+192 83 _m
+536 83 _l
+536 0 _l
+73 0 _l
+73 83 _l
+110 121 161 173 226 239 _c
+290 304 331 346 348 365 _c
+380 400 402 430 414 455 _c
+426 479 433 504 433 528 _c
+433 566 419 598 392 622 _c
+365 646 330 659 286 659 _c
+255 659 222 653 188 643 _c
+154 632 117 616 78 594 _c
+78 694 _l
+118 710 155 722 189 730 _c
+223 738 255 742 284 742 _c
+}_e{359 742 419 723 464 685 _c
+509 647 532 597 532 534 _c
+532 504 526 475 515 449 _c
+504 422 484 390 454 354 _c
+446 344 420 317 376 272 _c
+332 227 271 164 192 83 _c
+_cl}_e}_d
+/three{{636 0 76 -13 556 742 _sc
+406 393 _m
+453 383 490 362 516 330 _c
+542 298 556 258 556 212 _c
+556 140 531 84 482 45 _c
+432 6 362 -13 271 -13 _c
+240 -13 208 -10 176 -4 _c
+144 1 110 10 76 22 _c
+76 117 _l
+103 101 133 89 166 81 _c
+198 73 232 69 268 69 _c
+330 69 377 81 409 105 _c
+441 129 458 165 458 212 _c
+458 254 443 288 413 312 _c
+383 336 341 349 287 349 _c
+}_e{202 349 _l
+202 430 _l
+291 430 _l
+339 430 376 439 402 459 _c
+428 478 441 506 441 543 _c
+441 580 427 609 401 629 _c
+374 649 336 659 287 659 _c
+260 659 231 656 200 650 _c
+169 644 135 635 98 623 _c
+98 711 _l
+135 721 170 729 203 734 _c
+235 739 266 742 296 742 _c
+370 742 429 725 473 691 _c
+517 657 539 611 539 553 _c
+539 513 527 479 504 451 _c
+481 423 448 403 406 393 _c
+_cl}_e}_d
+/four{636 0 49 0 580 729 _sc
+378 643 _m
+129 254 _l
+378 254 _l
+378 643 _l
+352 729 _m
+476 729 _l
+476 254 _l
+580 254 _l
+580 172 _l
+476 172 _l
+476 0 _l
+378 0 _l
+378 172 _l
+49 172 _l
+49 267 _l
+352 729 _l
+_cl}_d
+/five{{636 0 77 -13 549 729 _sc
+108 729 _m
+495 729 _l
+495 646 _l
+198 646 _l
+198 467 _l
+212 472 227 476 241 478 _c
+255 480 270 482 284 482 _c
+365 482 429 459 477 415 _c
+525 370 549 310 549 234 _c
+549 155 524 94 475 51 _c
+426 8 357 -13 269 -13 _c
+238 -13 207 -10 175 -6 _c
+143 -1 111 6 77 17 _c
+77 116 _l
+106 100 136 88 168 80 _c
+199 72 232 69 267 69 _c
+}_e{323 69 368 83 401 113 _c
+433 143 450 183 450 234 _c
+450 284 433 324 401 354 _c
+368 384 323 399 267 399 _c
+241 399 214 396 188 390 _c
+162 384 135 375 108 363 _c
+108 729 _l
+_cl}_e}_d
+/seven{636 0 82 0 551 729 _sc
+82 729 _m
+551 729 _l
+551 687 _l
+286 0 _l
+183 0 _l
+432 646 _l
+82 646 _l
+82 729 _l
+_cl}_d
+/nine{{636 0 63 -13 566 742 _sc
+110 15 _m
+110 105 _l
+134 93 159 84 185 78 _c
+210 72 235 69 260 69 _c
+324 69 374 90 408 134 _c
+442 178 462 244 468 334 _c
+448 306 424 284 396 269 _c
+367 254 335 247 300 247 _c
+226 247 168 269 126 313 _c
+84 357 63 417 63 494 _c
+63 568 85 628 129 674 _c
+173 719 232 742 306 742 _c
+390 742 455 709 499 645 _c
+543 580 566 486 566 364 _c
+}_e{566 248 538 157 484 89 _c
+429 21 356 -13 264 -13 _c
+239 -13 214 -10 189 -6 _c
+163 -2 137 5 110 15 _c
+306 324 _m
+350 324 385 339 411 369 _c
+437 399 450 441 450 494 _c
+450 546 437 588 411 618 _c
+385 648 350 664 306 664 _c
+262 664 227 648 201 618 _c
+175 588 162 546 162 494 _c
+162 441 175 399 201 369 _c
+227 339 262 324 306 324 _c
+_cl}_e}_d
+/equal{838 0 106 172 732 454 _sc
+106 454 _m
+732 454 _l
+732 372 _l
+106 372 _l
+106 454 _l
+106 255 _m
+732 255 _l
+732 172 _l
+106 172 _l
+106 255 _l
+_cl}_d
+/M{863 0 98 0 765 729 _sc
+98 729 _m
+245 729 _l
+431 233 _l
+618 729 _l
+765 729 _l
+765 0 _l
+669 0 _l
+669 640 _l
+481 140 _l
+382 140 _l
+194 640 _l
+194 0 _l
+98 0 _l
+98 729 _l
+_cl}_d
+/T{611 0 -2 0 614 729 _sc
+-2 729 _m
+614 729 _l
+614 646 _l
+355 646 _l
+355 0 _l
+256 0 _l
+256 646 _l
+-2 646 _l
+-2 729 _l
+_cl}_d
+/underscore{500 0 -9 -235 510 -165 _sc
+510 -165 _m
+510 -235 _l
+-9 -235 _l
+-9 -165 _l
+510 -165 _l
+_cl}_d
+/a{{613 0 60 -13 522 560 _sc
+343 275 _m
+270 275 220 266 192 250 _c
+164 233 150 205 150 165 _c
+150 133 160 107 181 89 _c
+202 70 231 61 267 61 _c
+317 61 357 78 387 114 _c
+417 149 432 196 432 255 _c
+432 275 _l
+343 275 _l
+522 312 _m
+522 0 _l
+432 0 _l
+432 83 _l
+411 49 385 25 355 10 _c
+325 -5 287 -13 243 -13 _c
+187 -13 142 2 109 33 _c
+76 64 60 106 60 159 _c
+}_e{60 220 80 266 122 298 _c
+163 329 224 345 306 345 _c
+432 345 _l
+432 354 _l
+432 395 418 427 391 450 _c
+364 472 326 484 277 484 _c
+245 484 215 480 185 472 _c
+155 464 127 453 100 439 _c
+100 522 _l
+132 534 164 544 195 550 _c
+226 556 256 560 286 560 _c
+365 560 424 539 463 498 _c
+502 457 522 395 522 312 _c
+_cl}_e}_d
+/d{{635 0 55 -13 544 760 _sc
+454 464 _m
+454 760 _l
+544 760 _l
+544 0 _l
+454 0 _l
+454 82 _l
+435 49 411 25 382 10 _c
+353 -5 319 -13 279 -13 _c
+213 -13 159 13 117 65 _c
+75 117 55 187 55 273 _c
+55 359 75 428 117 481 _c
+159 533 213 560 279 560 _c
+319 560 353 552 382 536 _c
+411 520 435 496 454 464 _c
+148 273 _m
+148 207 161 155 188 117 _c
+215 79 253 61 301 61 _c
+}_e{348 61 385 79 413 117 _c
+440 155 454 207 454 273 _c
+454 339 440 390 413 428 _c
+385 466 348 485 301 485 _c
+253 485 215 466 188 428 _c
+161 390 148 339 148 273 _c
+_cl}_e}_d
+/e{{615 0 55 -13 562 560 _sc
+562 296 _m
+562 252 _l
+149 252 _l
+153 190 171 142 205 110 _c
+238 78 284 62 344 62 _c
+378 62 412 66 444 74 _c
+476 82 509 95 541 113 _c
+541 28 _l
+509 14 476 3 442 -3 _c
+408 -9 373 -13 339 -13 _c
+251 -13 182 12 131 62 _c
+80 112 55 181 55 268 _c
+55 357 79 428 127 481 _c
+175 533 241 560 323 560 _c
+397 560 455 536 498 489 _c
+}_e{540 441 562 377 562 296 _c
+472 322 _m
+471 371 457 410 431 440 _c
+404 469 368 484 324 484 _c
+274 484 234 469 204 441 _c
+174 413 156 373 152 322 _c
+472 322 _l
+_cl}_e}_d
+/i{278 0 94 0 184 760 _sc
+94 547 _m
+184 547 _l
+184 0 _l
+94 0 _l
+94 547 _l
+94 760 _m
+184 760 _l
+184 646 _l
+94 646 _l
+94 760 _l
+_cl}_d
+/m{{974 0 91 0 889 560 _sc
+520 442 _m
+542 482 569 511 600 531 _c
+631 550 668 560 711 560 _c
+767 560 811 540 842 500 _c
+873 460 889 403 889 330 _c
+889 0 _l
+799 0 _l
+799 327 _l
+799 379 789 418 771 444 _c
+752 469 724 482 686 482 _c
+639 482 602 466 575 435 _c
+548 404 535 362 535 309 _c
+535 0 _l
+445 0 _l
+445 327 _l
+445 379 435 418 417 444 _c
+398 469 369 482 331 482 _c
+}_e{285 482 248 466 221 435 _c
+194 404 181 362 181 309 _c
+181 0 _l
+91 0 _l
+91 547 _l
+181 547 _l
+181 462 _l
+201 495 226 520 255 536 _c
+283 552 317 560 357 560 _c
+397 560 430 550 458 530 _c
+486 510 506 480 520 442 _c
+_cl}_e}_d
+/s{{521 0 54 -13 472 560 _sc
+443 531 _m
+443 446 _l
+417 458 391 468 364 475 _c
+336 481 308 485 279 485 _c
+234 485 200 478 178 464 _c
+156 450 145 430 145 403 _c
+145 382 153 366 169 354 _c
+185 342 217 330 265 320 _c
+296 313 _l
+360 299 405 279 432 255 _c
+458 230 472 195 472 151 _c
+472 100 452 60 412 31 _c
+372 1 316 -13 246 -13 _c
+216 -13 186 -10 154 -5 _c
+}_e{122 0 89 8 54 20 _c
+54 113 _l
+87 95 120 82 152 74 _c
+184 65 216 61 248 61 _c
+290 61 323 68 346 82 _c
+368 96 380 117 380 144 _c
+380 168 371 187 355 200 _c
+339 213 303 226 247 238 _c
+216 245 _l
+160 257 119 275 95 299 _c
+70 323 58 356 58 399 _c
+58 450 76 490 112 518 _c
+148 546 200 560 268 560 _c
+301 560 332 557 362 552 _c
+391 547 418 540 443 531 _c
+}_e{_cl}_e}_d
+/t{392 0 27 0 368 702 _sc
+183 702 _m
+183 547 _l
+368 547 _l
+368 477 _l
+183 477 _l
+183 180 _l
+183 135 189 106 201 94 _c
+213 81 238 75 276 75 _c
+368 75 _l
+368 0 _l
+276 0 _l
+206 0 158 13 132 39 _c
+106 65 93 112 93 180 _c
+93 477 _l
+27 477 _l
+27 547 _l
+93 547 _l
+93 702 _l
+183 702 _l
+_cl}_d
+/minus{838 0 106 272 732 355 _sc
+106 355 _m
+732 355 _l
+732 272 _l
+106 272 _l
+106 355 _l
+_cl}_d
+end readonly def
+
+/BuildGlyph
+ {exch begin
+ CharStrings exch
+ 2 copy known not{pop /.notdef}if
+ true 3 1 roll get exec
+ end}_d
+
+/BuildChar {
+ 1 index /Encoding get exch get
+ 1 index /BuildGlyph get exec
+}_d
+
+FontName currentdict end definefont pop
+%!PS-Adobe-3.0 Resource-Font
+%%Title: DejaVu Sans Oblique
+%%Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved. DejaVu changes are in public domain 
+%%Creator: Converted from TrueType to type 3 by PPR
+25 dict begin
+/_d{bind def}bind def
+/_m{moveto}_d
+/_l{lineto}_d
+/_cl{closepath eofill}_d
+/_c{curveto}_d
+/_sc{7 -1 roll{setcachedevice}{pop pop pop pop pop pop}ifelse}_d
+/_e{exec}_d
+/FontName /DejaVuSans-Oblique def
+/PaintType 0 def
+/FontMatrix[.001 0 0 .001 0 0]def
+/FontBBox[-1016 -350 1659 1068]def
+/FontType 3 def
+/Encoding [ /t /v /mu /uni03BC /tau ] def
+/FontInfo 10 dict dup begin
+/FamilyName (DejaVu Sans) def
+/FullName (DejaVu Sans Oblique) def
+/Notice (Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Copyright (c) 2006 by Tavmjong Bah. All Rights Reserved. DejaVu changes are in public domain ) def
+/Weight (Oblique) def
+/Version (Version 2.35) def
+/ItalicAngle -11.0 def
+/isFixedPitch false def
+/UnderlinePosition -130 def
+/UnderlineThickness 90 def
+end readonly def
+/CharStrings 6 dict dup begin
+/.notdef 0 def
+/t{{392 0 64 0 423 702 _sc
+423 547 _m
+409 477 _l
+230 477 _l
+172 180 _l
+170 169 168 160 167 152 _c
+166 144 166 139 166 135 _c
+166 114 172 99 185 89 _c
+197 79 217 75 245 75 _c
+336 75 _l
+321 0 _l
+235 0 _l
+181 0 141 10 115 31 _c
+89 52 76 84 76 126 _c
+76 133 76 141 77 150 _c
+78 159 80 169 82 180 _c
+140 477 _l
+64 477 _l
+78 547 _l
+153 547 _l
+183 702 _l
+}_e{273 702 _l
+243 547 _l
+423 547 _l
+_cl}_e}_d
+/v{592 0 72 0 604 547 _sc
+72 547 _m
+167 547 _l
+247 82 _l
+509 547 _l
+604 547 _l
+293 0 _l
+172 0 _l
+72 547 _l
+_cl}_d
+/mu{{636 0 -12 -207 592 547 _sc
+-12 -207 _m
+134 547 _l
+224 547 _l
+158 207 _l
+156 199 155 191 154 183 _c
+153 175 153 166 153 158 _c
+153 128 162 104 181 88 _c
+200 72 227 64 263 64 _c
+311 64 349 77 379 105 _c
+409 132 429 173 440 228 _c
+502 547 _l
+592 547 _l
+510 126 _l
+508 120 507 114 507 110 _c
+507 106 507 102 507 98 _c
+507 88 509 80 513 76 _c
+517 71 523 69 532 69 _c
+}_e{535 69 539 69 545 71 _c
+551 73 559 76 570 80 _c
+556 8 _l
+542 1 528 -3 515 -7 _c
+502 -11 489 -13 477 -13 _c
+455 -13 438 -6 426 7 _c
+414 20 408 39 408 63 _c
+390 37 368 17 343 5 _c
+317 -7 288 -13 254 -13 _c
+223 -13 196 -6 174 7 _c
+152 21 137 39 130 62 _c
+77 -207 _l
+-12 -207 _l
+_cl}_e}_d
+/uni03BC{636 0 -12 -207 592 547 _sc
+false CharStrings /mu get exec
+}_d
+/tau{602 0 84 0 606 547 _sc
+329 100 _m
+337 84 359 76 395 76 _c
+438 76 _l
+423 0 _l
+369 0 _l
+310 0 270 15 250 47 _c
+229 79 226 129 240 198 _c
+290 457 _l
+84 457 _l
+102 547 _l
+606 547 _l
+589 457 _l
+382 457 _l
+330 193 _l
+320 145 320 114 329 100 _c
+_cl}_d
+end readonly def
+
+/BuildGlyph
+ {exch begin
+ CharStrings exch
+ 2 copy known not{pop /.notdef}if
+ true 3 1 roll get exec
+ end}_d
+
+/BuildChar {
+ 1 index /Encoding get exch get
+ 1 index /BuildGlyph get exec
+}_d
+
+FontName currentdict end definefont pop
+end
+%%EndProlog
+mpldict begin
+75.6 223.2 translate
+460.8 345.6 0 0 clipbox
+gsave
+0 0 m
+460.8 0 l
+460.8 345.6 l
+0 345.6 l
+cl
+1.000 setgray
+fill
+grestore
+gsave
+56.36 55.352 m
+447.48 55.352 l
+447.48 323.88 l
+56.36 323.88 l
+cl
+1.000 setgray
+fill
+grestore
+0.800 setlinewidth
+1 setlinejoin
+0 setlinecap
+[] 0 setdash
+0.000 setgray
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+134.685 55.352 o
+grestore
+gsave
+122.685286 40.430125 translate
+0.000000 rotate
+/DejaVuSans findfont
+10.0 scalefont
+setfont
+0.000000 0.064063 moveto
+/one glyphshow
+
+6.362305 0.064063 moveto
+/zero glyphshow
+
+/DejaVuSans findfont
+7.0 scalefont
+setfont
+12.820312 3.892188 moveto
+/minus glyphshow
+
+18.685547 3.892188 moveto
+/four glyphshow
+
+
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+252.023 55.352 o
+grestore
+gsave
+240.022558 39.430125 translate
+0.000000 rotate
+/DejaVuSans findfont
+10.0 scalefont
+setfont
+0.000000 0.976562 moveto
+/one glyphshow
+
+6.362305 0.976562 moveto
+/zero glyphshow
+
+/DejaVuSans findfont
+7.0 scalefont
+setfont
+12.820312 4.804688 moveto
+/minus glyphshow
+
+18.685547 4.804688 moveto
+/three glyphshow
+
+
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -3.5 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+369.36 55.352 o
+grestore
+gsave
+357.359829 39.430125 translate
+0.000000 rotate
+/DejaVuSans findfont
+10.0 scalefont
+setfont
+0.000000 0.976562 moveto
+/one glyphshow
+
+6.362305 0.976562 moveto
+/zero glyphshow
+
+/DejaVuSans findfont
+7.0 scalefont
+setfont
+12.820312 4.804688 moveto
+/minus glyphshow
+
+18.685547 4.804688 moveto
+/two glyphshow
+
+
+grestore
+0.600 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+73.3321 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+87.9921 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+99.3632 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+108.654 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+116.51 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+123.314 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+129.316 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+170.007 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+190.669 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+205.329 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+216.701 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+225.991 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+233.847 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+240.651 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+246.653 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+287.345 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+308.007 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+322.667 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+334.038 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+343.329 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+351.184 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+357.989 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+363.991 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+404.682 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+425.344 55.352 o
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.6 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+0 -2 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+440.004 55.352 o
+grestore
+gsave
+207.920000 19.352000 translate
+0.000000 rotate
+/DejaVuSans findfont
+18.0 scalefont
+setfont
+0.000000 0.328125 moveto
+/t glyphshow
+
+7.057617 0.328125 moveto
+/i glyphshow
+
+12.058594 0.328125 moveto
+/m glyphshow
+
+29.592773 0.328125 moveto
+/e glyphshow
+
+40.666992 0.328125 moveto
+/space glyphshow
+
+46.388672 0.328125 moveto
+/space glyphshow
+
+/DejaVuSans-Oblique findfont
+18.0 scalefont
+setfont
+52.110352 0.328125 moveto
+/t glyphshow
+
+59.167969 0.328125 moveto
+/uni03BC glyphshow
+
+/DejaVuSans findfont
+18.0 scalefont
+setfont
+70.620117 0.328125 moveto
+/slash glyphshow
+
+/DejaVuSans-Oblique findfont
+18.0 scalefont
+setfont
+76.684570 0.328125 moveto
+/tau glyphshow
+
+
+grestore
+0.800 setlinewidth
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+-3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+56.36 65.6779 o
+grestore
+/DejaVuSans findfont
+10.000 scalefont
+setfont
+gsave
+33.453750 61.881016 translate
+0.000000 rotate
+0.000000 0.000000 m /zero glyphshow
+6.362305 0.000000 m /period glyphshow
+9.541016 0.000000 m /zero glyphshow
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+-3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+56.36 124.385 o
+grestore
+gsave
+33.453750 120.588101 translate
+0.000000 rotate
+0.000000 0.000000 m /zero glyphshow
+6.362305 0.000000 m /period glyphshow
+9.541016 0.000000 m /five glyphshow
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+-3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+56.36 183.092 o
+grestore
+gsave
+33.453750 179.295186 translate
+0.000000 rotate
+0.000000 0.000000 m /one glyphshow
+6.362305 0.000000 m /period glyphshow
+9.541016 0.000000 m /zero glyphshow
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+-3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+56.36 241.799 o
+grestore
+gsave
+33.453750 238.002272 translate
+0.000000 rotate
+0.000000 0.000000 m /one glyphshow
+6.362305 0.000000 m /period glyphshow
+9.541016 0.000000 m /five glyphshow
+grestore
+gsave
+/o {
+gsave
+newpath
+translate
+0.8 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 0 m
+-3.5 0 l
+
+gsave
+0.000 setgray
+fill
+grestore
+stroke
+grestore
+} bind def
+56.36 300.506 o
+grestore
+gsave
+33.453750 296.709357 translate
+0.000000 rotate
+0.000000 0.000000 m /two glyphshow
+6.362305 0.000000 m /period glyphshow
+9.541016 0.000000 m /zero glyphshow
+grestore
+gsave
+25.703750 149.116000 translate
+90.000000 rotate
+/DejaVuSans-Oblique findfont
+18.0 scalefont
+setfont
+0.000000 0.328125 moveto
+/v glyphshow
+
+/DejaVuSans findfont
+18.0 scalefont
+setfont
+10.652344 0.328125 moveto
+/comma glyphshow
+
+16.374023 0.328125 moveto
+/space glyphshow
+
+22.095703 0.328125 moveto
+/s glyphshow
+
+31.473633 0.328125 moveto
+/t glyphshow
+
+38.531250 0.328125 moveto
+/d glyphshow
+
+49.957031 0.328125 moveto
+/parenleft glyphshow
+
+/DejaVuSans-Oblique findfont
+18.0 scalefont
+setfont
+56.979492 0.328125 moveto
+/v glyphshow
+
+/DejaVuSans findfont
+18.0 scalefont
+setfont
+67.631836 0.328125 moveto
+/parenright glyphshow
+
+74.654297 0.328125 moveto
+/space glyphshow
+
+
+grestore
+gsave
+56.360000 326.880000 translate
+0.000000 rotate
+0.000000 0.000000 m /one glyphshow
+6.362305 0.000000 m /e glyphshow
+12.514648 0.000000 m /minus glyphshow
+20.893555 0.000000 m /nine glyphshow
+grestore
+1.500 setlinewidth
+2 setlinecap
+0.122 0.467 0.706 setrgbcolor
+gsave
+391.1 268.5 56.36 55.35 clipbox
+-1 290.926635 m
+104.617961 290.990905 l
+128.83824 291.206956 l
+144.773396 291.535157 l
+151.796156 291.744549 l
+162.204528 292.15694 l
+166.152889 292.373133 l
+171.845948 292.584905 l
+197.10724 294.114999 l
+220.734558 295.830723 l
+222.356344 295.952823 l
+236.108425 297.187407 l
+245.179806 297.974601 l
+250.414185 298.486323 l
+254.857569 298.923883 l
+261.437046 299.490194 l
+283.107496 301.454295 l
+287.61224 301.804943 l
+293.405897 302.328255 l
+299.872681 302.926775 l
+314.072509 304.00639 l
+314.784549 304.080235 l
+317.623924 304.332433 l
+326.556994 305.010049 l
+327.85022 305.111521 l
+334.680844 305.63842 l
+336.658303 305.79417 l
+355.360098 307.09339 l
+357.35863 307.233059 l
+359.357345 307.379491 l
+369.648902 308.013526 l
+375.252674 308.354759 l
+391.472243 309.300561 l
+400.129057 309.746536 l
+408.831671 310.195171 l
+426.880617 311.044541 l
+429.701818 311.152996 l
+429.701818 311.152996 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+391.1 268.5 56.36 55.35 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 -1.5 m
+0.397805 -1.5 0.77937 -1.341951 1.06066 -1.06066 c
+1.341951 -0.77937 1.5 -0.397805 1.5 0 c
+1.5 0.397805 1.341951 0.77937 1.06066 1.06066 c
+0.77937 1.341951 0.397805 1.5 0 1.5 c
+-0.397805 1.5 -0.77937 1.341951 -1.06066 1.06066 c
+-1.341951 0.77937 -1.5 0.397805 -1.5 0 c
+-1.5 -0.397805 -1.341951 -0.77937 -1.06066 -1.06066 c
+-0.77937 -1.341951 -0.397805 -1.5 0 -1.5 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+-1 290.927 o
+94.1387 290.927 o
+104.618 290.991 o
+115.497 291.052 o
+122.109 291.098 o
+126.01 291.162 o
+128.838 291.207 o
+132.898 291.265 o
+135.755 291.325 o
+138.974 291.391 o
+141.853 291.436 o
+143.865 291.487 o
+144.773 291.535 o
+146.02 291.589 o
+148.371 291.65 o
+149.874 291.697 o
+151.796 291.745 o
+153.043 291.782 o
+154.177 291.821 o
+155.471 291.875 o
+156.807 291.921 o
+157.95 291.976 o
+159.176 292.03 o
+159.944 292.066 o
+161.11 292.116 o
+162.205 292.157 o
+162.935 292.214 o
+163.912 292.252 o
+164.624 292.288 o
+165.177 292.338 o
+166.153 292.373 o
+167.946 292.407 o
+168.713 292.445 o
+169.194 292.479 o
+169.972 292.517 o
+170.877 292.553 o
+171.846 292.585 o
+172.655 292.631 o
+173.366 292.67 o
+174.306 292.703 o
+174.976 292.749 o
+175.732 292.789 o
+176.645 292.825 o
+177.761 292.863 o
+178.521 292.91 o
+179.184 292.943 o
+179.783 292.976 o
+180.555 293.025 o
+181.03 293.079 o
+181.843 293.113 o
+182.438 293.147 o
+182.981 293.181 o
+183.633 293.216 o
+184.189 293.248 o
+184.611 293.29 o
+185.3 293.324 o
+185.957 293.346 o
+186.719 293.382 o
+187.147 293.42 o
+187.583 293.456 o
+188.134 293.486 o
+188.8 293.517 o
+189.189 293.567 o
+189.597 293.595 o
+190.086 293.635 o
+190.575 293.677 o
+190.915 293.71 o
+191.649 293.742 o
+191.97 293.768 o
+192.363 293.803 o
+192.739 293.833 o
+193.303 293.865 o
+193.887 293.894 o
+194.689 293.925 o
+195.399 293.959 o
+195.84 293.987 o
+196.091 294.023 o
+196.376 294.051 o
+196.724 294.087 o
+197.107 294.115 o
+197.766 294.16 o
+198.29 294.189 o
+199.043 294.219 o
+199.514 294.248 o
+200.107 294.279 o
+200.465 294.305 o
+200.904 294.338 o
+201.278 294.363 o
+201.715 294.396 o
+202.271 294.421 o
+202.739 294.445 o
+203.171 294.478 o
+203.955 294.502 o
+204.419 294.521 o
+204.845 294.562 o
+205.273 294.59 o
+205.632 294.623 o
+206.095 294.659 o
+206.57 294.686 o
+207.152 294.717 o
+207.482 294.75 o
+207.836 294.778 o
+208.432 294.806 o
+208.802 294.83 o
+209.253 294.867 o
+209.639 294.899 o
+210.053 294.922 o
+210.436 294.948 o
+210.794 294.981 o
+211.084 295.012 o
+211.417 295.036 o
+211.939 295.064 o
+212.258 295.092 o
+212.561 295.125 o
+212.818 295.147 o
+213.228 295.174 o
+213.67 295.204 o
+214.134 295.233 o
+214.255 295.259 o
+214.658 295.291 o
+214.913 295.331 o
+215.466 295.358 o
+215.889 295.388 o
+216.254 295.409 o
+216.569 295.441 o
+216.913 295.47 o
+217.305 295.498 o
+217.56 295.526 o
+217.798 295.555 o
+218.015 295.59 o
+218.336 295.613 o
+218.7 295.64 o
+218.928 295.668 o
+219.191 295.693 o
+219.448 295.718 o
+219.724 295.739 o
+219.915 295.75 o
+220.193 295.786 o
+220.546 295.81 o
+220.735 295.831 o
+220.924 295.856 o
+221.279 295.88 o
+221.871 295.902 o
+222.181 295.934 o
+222.356 295.953 o
+222.626 295.975 o
+223.021 296.01 o
+223.353 296.042 o
+223.56 296.067 o
+223.82 296.097 o
+224.23 296.114 o
+224.57 296.136 o
+224.822 296.157 o
+225.164 296.18 o
+225.388 296.207 o
+225.685 296.223 o
+226.009 296.25 o
+226.205 296.274 o
+226.566 296.307 o
+226.771 296.331 o
+227.231 296.369 o
+227.474 296.395 o
+227.817 296.418 o
+228.205 296.439 o
+228.449 296.467 o
+228.684 296.496 o
+228.999 296.522 o
+229.225 296.541 o
+229.516 296.572 o
+229.84 296.59 o
+230.155 296.62 o
+230.499 296.641 o
+230.696 296.662 o
+230.914 296.686 o
+231.182 296.7 o
+231.464 296.723 o
+231.746 296.747 o
+232.17 296.764 o
+232.526 296.784 o
+232.843 296.818 o
+233.009 296.844 o
+233.122 296.876 o
+233.392 296.911 o
+233.715 296.933 o
+234.019 296.955 o
+234.317 296.983 o
+234.614 297.011 o
+234.77 297.03 o
+234.973 297.059 o
+235.179 297.086 o
+235.503 297.113 o
+235.68 297.138 o
+236.021 297.161 o
+236.108 297.187 o
+236.354 297.212 o
+236.666 297.231 o
+236.888 297.255 o
+237.154 297.277 o
+237.382 297.3 o
+237.805 297.327 o
+238.02 297.352 o
+238.529 297.382 o
+238.648 297.401 o
+238.996 297.427 o
+239.176 297.455 o
+239.417 297.469 o
+239.632 297.488 o
+239.94 297.508 o
+240.092 297.54 o
+240.374 297.565 o
+240.699 297.6 o
+240.953 297.619 o
+241.408 297.648 o
+241.585 297.668 o
+242.088 297.693 o
+242.253 297.711 o
+242.665 297.737 o
+242.894 297.766 o
+243.033 297.797 o
+243.416 297.822 o
+243.597 297.841 o
+243.842 297.87 o
+244.038 297.886 o
+244.402 297.906 o
+244.555 297.929 o
+244.956 297.952 o
+245.18 297.975 o
+245.464 297.997 o
+245.749 298.019 o
+245.973 298.043 o
+246.064 298.057 o
+246.282 298.079 o
+246.576 298.111 o
+246.778 298.132 o
+246.971 298.152 o
+247.273 298.175 o
+247.462 298.194 o
+247.685 298.216 o
+247.989 298.233 o
+248.24 298.256 o
+248.504 298.284 o
+248.785 298.309 o
+249.023 298.336 o
+249.242 298.366 o
+249.402 298.387 o
+249.639 298.413 o
+249.929 298.441 o
+250.127 298.461 o
+250.414 298.486 o
+250.592 298.508 o
+250.918 298.541 o
+251.038 298.557 o
+251.157 298.58 o
+251.41 298.594 o
+251.726 298.611 o
+252.05 298.636 o
+252.302 298.661 o
+252.475 298.687 o
+252.79 298.711 o
+253.022 298.73 o
+253.298 298.751 o
+253.556 298.774 o
+253.76 298.799 o
+253.904 298.819 o
+254.077 298.836 o
+254.246 298.851 o
+254.454 298.881 o
+254.684 298.906 o
+254.858 298.924 o
+255.068 298.939 o
+255.257 298.957 o
+255.498 298.976 o
+255.655 298.994 o
+255.847 299.015 o
+256.137 299.041 o
+256.329 299.055 o
+256.618 299.079 o
+256.938 299.104 o
+257.167 299.128 o
+257.477 299.143 o
+257.742 299.161 o
+257.996 299.183 o
+258.22 299.201 o
+258.439 299.232 o
+258.698 299.255 o
+258.823 299.27 o
+259.015 299.291 o
+259.222 299.314 o
+259.44 299.333 o
+259.759 299.349 o
+259.905 299.364 o
+260.276 299.383 o
+260.556 299.41 o
+260.775 299.429 o
+260.972 299.449 o
+261.239 299.475 o
+261.437 299.49 o
+261.632 299.509 o
+261.856 299.525 o
+261.965 299.547 o
+262.161 299.566 o
+262.376 299.58 o
+262.536 299.597 o
+262.672 299.615 o
+262.938 299.633 o
+263.211 299.65 o
+263.366 299.671 o
+263.496 299.691 o
+263.84 299.71 o
+263.965 299.725 o
+264.085 299.743 o
+264.291 299.757 o
+264.423 299.771 o
+264.617 299.793 o
+264.794 299.81 o
+264.971 299.829 o
+265.098 299.843 o
+265.187 299.864 o
+265.391 299.878 o
+265.585 299.899 o
+265.793 299.92 o
+265.948 299.941 o
+266.153 299.963 o
+266.307 299.986 o
+266.571 300.002 o
+266.807 300.031 o
+267.086 300.051 o
+267.283 300.071 o
+267.519 300.087 o
+267.688 300.109 o
+267.871 300.13 o
+268.072 300.147 o
+268.189 300.161 o
+268.5 300.178 o
+268.689 300.197 o
+268.847 300.221 o
+269.067 300.233 o
+269.226 300.253 o
+269.418 300.266 o
+269.657 300.28 o
+269.899 300.291 o
+270.124 300.309 o
+270.456 300.334 o
+270.628 300.35 o
+271.022 300.367 o
+271.272 300.386 o
+271.413 300.409 o
+271.613 300.425 o
+271.845 300.443 o
+272.029 300.461 o
+272.192 300.484 o
+272.346 300.497 o
+272.602 300.515 o
+272.835 300.533 o
+273.026 300.553 o
+273.171 300.56 o
+273.403 300.575 o
+273.739 300.595 o
+274.038 300.612 o
+274.215 300.63 o
+274.401 300.643 o
+274.517 300.66 o
+274.637 300.683 o
+274.768 300.7 o
+274.951 300.714 o
+275.083 300.731 o
+275.248 300.75 o
+275.471 300.77 o
+275.674 300.789 o
+275.864 300.808 o
+275.954 300.83 o
+276.124 300.84 o
+276.341 300.858 o
+276.539 300.873 o
+276.757 300.889 o
+276.995 300.912 o
+277.16 300.924 o
+277.368 300.944 o
+277.556 300.964 o
+277.774 300.984 o
+277.928 301.009 o
+278.058 301.022 o
+278.206 301.043 o
+278.419 301.061 o
+278.697 301.08 o
+278.826 301.102 o
+278.919 301.122 o
+279.182 301.134 o
+279.442 301.157 o
+279.58 301.179 o
+279.795 301.196 o
+280.064 301.212 o
+280.303 301.234 o
+280.454 301.246 o
+280.634 301.26 o
+280.868 301.279 o
+281.06 301.29 o
+281.25 301.302 o
+281.403 301.32 o
+281.615 301.335 o
+281.94 301.353 o
+282.117 301.368 o
+282.268 301.384 o
+282.454 301.404 o
+282.705 301.423 o
+282.813 301.441 o
+283.107 301.454 o
+283.382 301.469 o
+283.557 301.484 o
+283.862 301.499 o
+284.11 301.514 o
+284.31 301.531 o
+284.575 301.544 o
+284.696 301.56 o
+284.872 301.58 o
+285.156 301.594 o
+285.414 301.613 o
+285.609 301.626 o
+285.79 301.644 o
+285.933 301.658 o
+286.062 301.673 o
+286.204 301.689 o
+286.372 301.702 o
+286.536 301.718 o
+286.836 301.733 o
+286.961 301.748 o
+287.089 301.761 o
+287.293 301.773 o
+287.465 301.792 o
+287.612 301.805 o
+287.872 301.823 o
+287.97 301.838 o
+288.223 301.855 o
+288.412 301.873 o
+288.581 301.891 o
+288.748 301.908 o
+288.983 301.927 o
+289.169 301.953 o
+289.287 301.966 o
+289.417 301.982 o
+289.567 301.997 o
+289.685 302.018 o
+289.826 302.029 o
+289.971 302.046 o
+290.215 302.058 o
+290.367 302.078 o
+290.632 302.095 o
+290.778 302.111 o
+290.955 302.125 o
+291.079 302.143 o
+291.281 302.16 o
+291.493 302.176 o
+291.658 302.19 o
+291.78 302.204 o
+292.017 302.223 o
+292.216 302.236 o
+292.401 302.251 o
+292.579 302.264 o
+292.809 302.279 o
+293.041 302.292 o
+293.253 302.314 o
+293.406 302.328 o
+293.518 302.341 o
+293.657 302.355 o
+293.77 302.373 o
+293.872 302.386 o
+294.034 302.402 o
+294.155 302.422 o
+294.25 302.435 o
+294.398 302.443 o
+294.515 302.459 o
+294.668 302.477 o
+294.78 302.488 o
+294.935 302.5 o
+295.017 302.517 o
+295.32 302.535 o
+295.475 302.55 o
+295.584 302.56 o
+295.684 302.575 o
+295.806 302.593 o
+295.955 302.604 o
+296.111 302.619 o
+296.322 302.638 o
+296.546 302.653 o
+296.741 302.668 o
+296.983 302.684 o
+297.095 302.699 o
+297.384 302.717 o
+297.533 302.725 o
+297.689 302.742 o
+297.844 302.756 o
+298.03 302.774 o
+298.158 302.79 o
+298.322 302.804 o
+298.642 302.818 o
+298.819 302.833 o
+298.954 302.847 o
+299.019 302.856 o
+299.209 302.872 o
+299.396 302.882 o
+299.505 302.895 o
+299.703 302.909 o
+299.873 302.927 o
+300.052 302.939 o
+300.199 302.952 o
+300.365 302.965 o
+300.502 302.98 o
+300.649 302.996 o
+300.8 303.012 o
+301.05 303.024 o
+301.268 303.038 o
+301.42 303.055 o
+301.578 303.071 o
+301.728 303.086 o
+301.956 303.096 o
+302.079 303.109 o
+302.3 303.121 o
+302.54 303.138 o
+302.713 303.149 o
+302.832 303.16 o
+302.967 303.176 o
+303.126 303.188 o
+303.351 303.199 o
+303.521 303.21 o
+303.678 303.227 o
+303.873 303.242 o
+303.962 303.252 o
+304.099 303.269 o
+304.394 303.282 o
+304.668 303.299 o
+304.794 303.31 o
+304.95 303.323 o
+305.069 303.337 o
+305.295 303.346 o
+305.381 303.361 o
+305.619 303.376 o
+305.732 303.385 o
+305.865 303.397 o
+306.022 303.414 o
+306.177 303.428 o
+306.438 303.436 o
+306.721 303.452 o
+306.786 303.465 o
+306.898 303.473 o
+307.009 303.484 o
+307.233 303.496 o
+307.387 303.51 o
+307.53 303.523 o
+307.677 303.538 o
+307.777 303.555 o
+307.995 303.564 o
+308.142 303.58 o
+308.313 303.589 o
+308.474 303.606 o
+308.575 303.617 o
+308.742 303.63 o
+308.909 303.644 o
+309.023 303.658 o
+309.121 303.673 o
+309.426 303.687 o
+309.662 303.694 o
+309.778 303.708 o
+309.889 303.721 o
+310.104 303.736 o
+310.295 303.746 o
+310.433 303.757 o
+310.607 303.766 o
+310.715 303.777 o
+310.921 303.789 o
+311.075 303.798 o
+311.235 303.811 o
+311.45 303.824 o
+311.572 303.844 o
+311.741 303.848 o
+311.93 303.861 o
+312.137 303.87 o
+312.278 303.882 o
+312.485 303.895 o
+312.662 303.907 o
+312.842 303.918 o
+312.971 303.934 o
+313.127 303.945 o
+313.283 303.959 o
+313.56 303.97 o
+313.755 303.981 o
+313.946 303.994 o
+314.073 304.006 o
+314.134 304.022 o
+314.273 304.035 o
+314.404 304.047 o
+314.554 304.063 o
+314.785 304.08 o
+314.982 304.09 o
+315.139 304.102 o
+315.291 304.121 o
+315.47 304.132 o
+315.561 304.145 o
+315.67 304.157 o
+315.785 304.171 o
+315.944 304.184 o
+316.129 304.194 o
+316.291 304.204 o
+316.36 304.219 o
+316.542 304.233 o
+316.648 304.245 o
+316.747 304.26 o
+316.839 304.276 o
+317.037 304.285 o
+317.149 304.295 o
+317.245 304.307 o
+317.38 304.322 o
+317.624 304.332 o
+317.871 304.348 o
+317.978 304.357 o
+318.122 304.369 o
+318.216 304.379 o
+318.332 304.393 o
+318.52 304.401 o
+318.689 304.414 o
+318.915 304.425 o
+319.043 304.435 o
+319.179 304.45 o
+319.341 304.458 o
+319.441 304.471 o
+319.599 304.484 o
+319.7 304.497 o
+319.821 304.51 o
+319.936 304.518 o
+320.011 304.528 o
+320.156 304.544 o
+320.362 304.553 o
+320.522 304.564 o
+320.727 304.578 o
+320.862 304.592 o
+320.993 304.605 o
+321.15 304.614 o
+321.289 304.626 o
+321.481 304.64 o
+321.669 304.65 o
+321.848 304.654 o
+321.988 304.661 o
+322.115 304.671 o
+322.258 304.682 o
+322.305 304.697 o
+322.489 304.706 o
+322.652 304.716 o
+322.769 304.727 o
+322.941 304.739 o
+323.113 304.752 o
+323.234 304.762 o
+323.429 304.769 o
+323.651 304.779 o
+323.753 304.791 o
+323.912 304.802 o
+324.058 304.81 o
+324.214 304.821 o
+324.381 304.832 o
+324.463 304.845 o
+324.567 304.852 o
+324.646 304.862 o
+324.75 304.872 o
+324.88 304.886 o
+325.061 304.892 o
+325.176 304.905 o
+325.291 304.919 o
+325.554 304.934 o
+325.611 304.945 o
+325.713 304.95 o
+325.914 304.963 o
+326.149 304.974 o
+326.351 304.984 o
+326.473 304.996 o
+326.557 305.01 o
+326.652 305.025 o
+326.768 305.034 o
+326.991 305.047 o
+327.122 305.06 o
+327.288 305.071 o
+327.415 305.08 o
+327.536 305.09 o
+327.705 305.103 o
+327.85 305.112 o
+328.01 305.121 o
+328.138 305.13 o
+328.275 305.144 o
+328.39 305.155 o
+328.497 305.168 o
+328.588 305.18 o
+328.765 305.194 o
+328.97 305.204 o
+329.173 305.22 o
+329.319 305.229 o
+329.421 305.242 o
+329.54 305.254 o
+329.642 305.263 o
+329.764 305.275 o
+329.944 305.285 o
+330.052 305.295 o
+330.196 305.306 o
+330.329 305.315 o
+330.41 305.324 o
+330.561 305.332 o
+330.661 305.341 o
+330.726 305.354 o
+330.911 305.362 o
+331.229 305.375 o
+331.403 305.386 o
+331.535 305.398 o
+331.653 305.412 o
+331.855 305.425 o
+332.011 305.439 o
+332.19 305.452 o
+332.336 305.461 o
+332.471 305.468 o
+332.552 305.478 o
+332.683 305.49 o
+332.781 305.502 o
+332.982 305.514 o
+333.147 305.523 o
+333.259 305.538 o
+333.322 305.545 o
+333.521 305.558 o
+333.631 305.568 o
+333.853 305.578 o
+334.056 305.589 o
+334.17 305.597 o
+334.299 305.607 o
+334.443 305.617 o
+334.589 305.628 o
+334.681 305.638 o
+334.772 305.651 o
+334.962 305.66 o
+335.17 305.67 o
+335.269 305.68 o
+335.447 305.694 o
+335.599 305.704 o
+335.741 305.716 o
+335.846 305.728 o
+335.947 305.736 o
+336.079 305.745 o
+336.286 305.755 o
+336.443 305.767 o
+336.556 305.782 o
+336.658 305.794 o
+336.756 305.802 o
+336.924 305.815 o
+337.104 305.825 o
+337.314 305.833 o
+337.422 305.842 o
+337.527 305.853 o
+337.678 305.861 o
+337.842 305.871 o
+337.961 305.88 o
+338.091 305.892 o
+338.229 305.905 o
+338.372 305.913 o
+338.515 305.922 o
+338.607 305.932 o
+338.749 305.944 o
+338.937 305.956 o
+339.069 305.962 o
+339.237 305.975 o
+339.372 305.987 o
+339.522 306.001 o
+339.638 306.012 o
+339.801 306.023 o
+339.949 306.031 o
+340.041 306.045 o
+340.162 306.056 o
+340.321 306.064 o
+340.515 306.075 o
+340.617 306.083 o
+340.749 306.093 o
+340.86 306.103 o
+341.029 306.111 o
+341.107 306.122 o
+341.288 306.134 o
+341.45 306.149 o
+341.662 306.162 o
+341.815 306.174 o
+341.91 306.184 o
+342.062 306.197 o
+342.22 306.209 o
+342.291 306.22 o
+342.371 306.227 o
+342.491 306.239 o
+342.669 306.249 o
+342.805 306.258 o
+342.92 306.268 o
+343.06 306.274 o
+343.219 306.283 o
+343.335 306.295 o
+343.464 306.304 o
+343.635 306.31 o
+343.794 306.321 o
+343.965 306.33 o
+344.1 306.341 o
+344.204 306.349 o
+344.388 306.36 o
+344.476 306.369 o
+344.605 306.376 o
+344.727 306.384 o
+344.856 306.39 o
+344.996 306.4 o
+345.12 306.409 o
+345.292 306.419 o
+345.396 306.427 o
+345.523 306.436 o
+345.719 306.446 o
+345.843 306.454 o
+345.968 306.468 o
+346.052 306.481 o
+346.132 306.492 o
+346.233 306.504 o
+346.354 306.511 o
+346.511 306.522 o
+346.657 306.529 o
+346.857 306.541 o
+346.921 306.548 o
+347.044 306.558 o
+347.182 306.57 o
+347.31 306.582 o
+347.473 306.59 o
+347.605 306.596 o
+347.71 306.605 o
+347.828 306.616 o
+348.006 306.625 o
+348.145 306.633 o
+348.345 306.643 o
+348.431 306.655 o
+348.609 306.663 o
+348.765 306.673 o
+349.026 306.681 o
+349.195 306.692 o
+349.272 306.701 o
+349.444 306.712 o
+349.615 306.722 o
+349.823 306.733 o
+350.002 306.742 o
+350.177 306.752 o
+350.294 306.759 o
+350.404 306.767 o
+350.512 306.775 o
+350.611 306.789 o
+350.72 306.797 o
+350.962 306.804 o
+351.119 306.813 o
+351.195 306.826 o
+351.399 306.835 o
+351.533 306.842 o
+351.645 306.852 o
+351.798 306.861 o
+352.003 306.867 o
+352.116 306.875 o
+352.255 306.888 o
+352.413 306.901 o
+352.576 306.911 o
+352.732 306.919 o
+352.854 306.93 o
+352.996 306.935 o
+353.129 306.945 o
+353.244 306.955 o
+353.384 306.964 o
+353.529 306.97 o
+353.595 306.984 o
+353.797 306.995 o
+354.049 307.005 o
+354.111 307.012 o
+354.289 307.022 o
+354.51 307.029 o
+354.635 307.039 o
+354.752 307.047 o
+354.888 307.058 o
+355.029 307.067 o
+355.182 307.077 o
+355.247 307.086 o
+355.36 307.093 o
+355.545 307.096 o
+355.717 307.108 o
+355.853 307.119 o
+355.913 307.127 o
+356.031 307.134 o
+356.178 307.145 o
+356.353 307.155 o
+356.454 307.163 o
+356.554 307.173 o
+356.671 307.184 o
+356.755 307.192 o
+356.98 307.202 o
+357.072 307.209 o
+357.159 307.216 o
+357.265 307.225 o
+357.359 307.233 o
+357.443 307.244 o
+357.551 307.253 o
+357.682 307.257 o
+357.738 307.267 o
+357.943 307.277 o
+358.151 307.286 o
+358.223 307.295 o
+358.333 307.305 o
+358.417 307.313 o
+358.465 307.325 o
+358.556 307.333 o
+358.738 307.345 o
+358.871 307.351 o
+359.085 307.361 o
+359.218 307.372 o
+359.357 307.379 o
+359.481 307.388 o
+359.642 307.397 o
+359.782 307.408 o
+359.842 307.419 o
+360.028 307.43 o
+360.071 307.436 o
+360.219 307.445 o
+360.346 307.458 o
+360.442 307.467 o
+360.589 307.476 o
+360.809 307.483 o
+360.894 307.49 o
+361.009 307.498 o
+361.126 307.505 o
+361.198 307.512 o
+361.33 307.518 o
+361.462 307.53 o
+361.605 307.542 o
+361.781 307.548 o
+361.931 307.556 o
+362.088 307.565 o
+362.192 307.574 o
+362.262 307.584 o
+362.432 307.59 o
+362.545 307.599 o
+362.721 307.606 o
+362.896 307.615 o
+362.981 307.621 o
+363.141 307.63 o
+363.234 307.642 o
+363.317 307.651 o
+363.416 307.659 o
+363.526 307.668 o
+363.602 307.676 o
+363.755 307.683 o
+364.003 307.693 o
+364.178 307.701 o
+364.298 307.706 o
+364.419 307.713 o
+364.567 307.72 o
+364.671 307.731 o
+364.829 307.74 o
+364.977 307.749 o
+365.117 307.754 o
+365.233 307.765 o
+365.437 307.774 o
+365.482 307.784 o
+365.567 307.792 o
+365.694 307.801 o
+365.917 307.809 o
+366.056 307.815 o
+366.128 307.823 o
+366.243 307.83 o
+366.4 307.833 o
+366.539 307.841 o
+366.655 307.849 o
+366.78 307.859 o
+366.898 307.867 o
+367.035 307.873 o
+367.121 307.878 o
+367.323 307.887 o
+367.399 307.893 o
+367.548 307.9 o
+367.75 307.909 o
+367.91 307.915 o
+368.096 307.923 o
+368.22 307.93 o
+368.42 307.939 o
+368.559 307.946 o
+368.674 307.952 o
+368.776 307.964 o
+368.92 307.974 o
+368.989 307.982 o
+369.124 307.99 o
+369.357 307.997 o
+369.513 308.006 o
+369.649 308.014 o
+369.814 308.02 o
+369.968 308.029 o
+370.021 308.035 o
+370.139 308.045 o
+370.231 308.05 o
+370.382 308.058 o
+370.526 308.064 o
+370.627 308.076 o
+370.7 308.084 o
+370.783 308.092 o
+370.922 308.097 o
+371.027 308.104 o
+371.187 308.112 o
+371.371 308.119 o
+371.472 308.127 o
+371.595 308.135 o
+371.71 308.142 o
+371.784 308.149 o
+371.951 308.156 o
+372.096 308.165 o
+372.233 308.172 o
+372.4 308.181 o
+372.528 308.188 o
+372.679 308.195 o
+372.781 308.202 o
+372.847 308.213 o
+372.959 308.218 o
+373.13 308.225 o
+373.3 308.23 o
+373.408 308.237 o
+373.502 308.245 o
+373.622 308.253 o
+373.73 308.263 o
+373.813 308.27 o
+373.961 308.279 o
+374.118 308.286 o
+374.248 308.291 o
+374.37 308.297 o
+374.436 308.305 o
+374.547 308.312 o
+374.68 308.319 o
+374.842 308.328 o
+374.966 308.337 o
+375.099 308.346 o
+375.253 308.355 o
+375.372 308.363 o
+375.507 308.371 o
+375.59 308.379 o
+375.814 308.388 o
+376.071 308.395 o
+376.181 308.401 o
+376.365 308.407 o
+376.49 308.415 o
+376.597 308.421 o
+376.693 308.429 o
+376.769 308.435 o
+376.926 308.442 o
+377.022 308.449 o
+377.107 308.455 o
+377.251 308.463 o
+377.462 308.47 o
+377.597 308.476 o
+377.701 308.484 o
+377.792 308.493 o
+377.865 308.499 o
+378.037 308.509 o
+378.126 308.516 o
+378.283 308.523 o
+378.363 308.532 o
+378.5 308.537 o
+378.638 308.544 o
+378.808 308.551 o
+378.926 308.557 o
+379.044 308.563 o
+379.16 308.571 o
+379.307 308.579 o
+379.483 308.586 o
+379.616 308.595 o
+379.75 308.605 o
+379.851 308.613 o
+379.978 308.62 o
+380.066 308.628 o
+380.184 308.636 o
+380.253 308.644 o
+380.402 308.653 o
+380.527 308.662 o
+380.686 308.67 o
+380.767 308.679 o
+380.874 308.688 o
+380.952 308.693 o
+381.029 308.7 o
+381.173 308.707 o
+381.293 308.713 o
+381.432 308.72 o
+381.523 308.729 o
+381.631 308.736 o
+381.757 308.739 o
+381.885 308.745 o
+382.013 308.752 o
+382.102 308.76 o
+382.205 308.764 o
+382.352 308.772 o
+382.451 308.779 o
+382.593 308.789 o
+382.69 308.794 o
+382.81 308.802 o
+382.97 308.81 o
+383.169 308.816 o
+383.263 308.822 o
+383.316 308.828 o
+383.397 308.836 o
+383.53 308.843 o
+383.667 308.851 o
+383.785 308.859 o
+383.954 308.866 o
+384.111 308.873 o
+384.223 308.881 o
+384.356 308.889 o
+384.456 308.895 o
+384.572 308.9 o
+384.731 308.908 o
+384.873 308.915 o
+384.949 308.922 o
+385.08 308.928 o
+385.179 308.935 o
+385.207 308.943 o
+385.296 308.948 o
+385.401 308.956 o
+385.549 308.962 o
+385.599 308.967 o
+385.723 308.975 o
+385.778 308.98 o
+385.868 308.987 o
+386.009 308.993 o
+386.17 309 o
+386.215 309.006 o
+386.37 309.014 o
+386.575 309.021 o
+386.701 309.026 o
+386.794 309.034 o
+386.862 309.041 o
+386.953 309.048 o
+387.08 309.056 o
+387.244 309.06 o
+387.333 309.067 o
+387.443 309.075 o
+387.586 309.082 o
+387.653 309.086 o
+387.772 309.093 o
+387.931 309.098 o
+388.071 309.105 o
+388.213 309.112 o
+388.307 309.12 o
+388.446 309.125 o
+388.547 309.132 o
+388.68 309.138 o
+388.769 309.145 o
+388.869 309.152 o
+388.989 309.16 o
+389.11 309.169 o
+389.21 309.175 o
+389.312 309.181 o
+389.429 309.186 o
+389.561 309.193 o
+389.639 309.2 o
+389.754 309.207 o
+389.961 309.215 o
+390.114 309.222 o
+390.232 309.23 o
+390.374 309.238 o
+390.47 309.246 o
+390.639 309.251 o
+390.711 309.257 o
+390.792 309.264 o
+390.893 309.271 o
+391.027 309.277 o
+391.165 309.285 o
+391.334 309.293 o
+391.472 309.301 o
+391.614 309.306 o
+391.693 309.314 o
+391.835 309.32 o
+391.974 309.327 o
+392.18 309.334 o
+392.285 309.34 o
+392.415 309.344 o
+392.572 309.353 o
+392.665 309.358 o
+392.741 309.362 o
+392.914 309.367 o
+393.001 309.375 o
+393.115 309.382 o
+393.226 309.389 o
+393.301 309.393 o
+393.493 309.399 o
+393.55 309.405 o
+393.629 309.415 o
+393.727 309.419 o
+393.813 309.425 o
+393.903 309.43 o
+394.023 309.436 o
+394.093 309.444 o
+394.28 309.45 o
+394.481 309.456 o
+394.548 309.463 o
+394.64 309.47 o
+394.742 309.477 o
+394.894 309.484 o
+395.001 309.491 o
+395.129 309.497 o
+395.212 309.503 o
+395.335 309.508 o
+395.438 309.515 o
+395.575 309.521 o
+395.689 309.526 o
+395.876 309.532 o
+395.988 309.536 o
+396.084 309.542 o
+396.188 309.55 o
+396.308 309.557 o
+396.5 309.562 o
+396.565 309.571 o
+396.635 309.578 o
+396.881 309.584 o
+397.029 309.59 o
+397.093 309.595 o
+397.181 309.601 o
+397.299 309.608 o
+397.439 309.614 o
+397.552 309.619 o
+397.679 309.626 o
+397.788 309.632 o
+397.94 309.637 o
+398.058 309.644 o
+398.238 309.65 o
+398.357 309.657 o
+398.537 309.664 o
+398.67 309.67 o
+398.772 309.674 o
+398.933 309.68 o
+399.017 309.688 o
+399.155 309.692 o
+399.213 309.698 o
+399.35 309.705 o
+399.445 309.711 o
+399.567 309.716 o
+399.687 309.722 o
+399.814 309.728 o
+399.942 309.733 o
+400.053 309.741 o
+400.129 309.747 o
+400.215 309.752 o
+400.273 309.756 o
+400.376 309.762 o
+400.47 309.769 o
+400.626 309.775 o
+400.712 309.78 o
+400.798 309.785 o
+400.936 309.79 o
+401.017 309.796 o
+401.144 309.801 o
+401.237 309.807 o
+401.322 309.813 o
+401.498 309.819 o
+401.588 309.826 o
+401.722 309.834 o
+401.851 309.841 o
+401.946 309.845 o
+402.032 309.851 o
+402.235 309.857 o
+402.4 309.862 o
+402.54 309.869 o
+402.646 309.877 o
+402.719 309.883 o
+402.865 309.891 o
+402.981 309.898 o
+403.126 309.906 o
+403.207 309.912 o
+403.301 309.919 o
+403.46 309.923 o
+403.593 309.932 o
+403.678 309.94 o
+403.793 309.946 o
+403.873 309.953 o
+404.027 309.959 o
+404.098 309.967 o
+404.197 309.973 o
+404.272 309.98 o
+404.385 309.985 o
+404.521 309.991 o
+404.701 309.996 o
+404.75 310.002 o
+404.866 310.007 o
+404.984 310.013 o
+405.094 310.018 o
+405.234 310.023 o
+405.335 310.031 o
+405.431 310.036 o
+405.548 310.04 o
+405.675 310.045 o
+405.748 310.05 o
+405.871 310.056 o
+405.964 310.061 o
+406.033 310.068 o
+406.151 310.075 o
+406.289 310.08 o
+406.454 310.086 o
+406.594 310.094 o
+406.694 310.101 o
+406.861 310.106 o
+407.048 310.109 o
+407.156 310.114 o
+407.228 310.121 o
+407.266 310.127 o
+407.346 310.132 o
+407.472 310.137 o
+407.557 310.143 o
+407.639 310.149 o
+407.803 310.156 o
+407.912 310.16 o
+408.06 310.165 o
+408.161 310.169 o
+408.282 310.177 o
+408.425 310.183 o
+408.561 310.188 o
+408.714 310.192 o
+408.832 310.195 o
+408.933 310.201 o
+409.026 310.207 o
+409.144 310.213 o
+409.3 310.217 o
+409.472 310.221 o
+409.596 310.226 o
+409.682 310.232 o
+409.785 310.237 o
+409.926 310.242 o
+409.997 310.249 o
+410.115 310.256 o
+410.182 310.262 o
+410.278 310.266 o
+410.414 310.272 o
+410.603 310.278 o
+410.702 310.284 o
+410.775 310.288 o
+410.876 310.296 o
+410.962 310.301 o
+411.054 310.307 o
+411.109 310.312 o
+411.173 310.319 o
+411.388 310.325 o
+411.492 310.33 o
+411.582 310.336 o
+411.693 310.343 o
+411.899 310.347 o
+411.981 310.352 o
+412.176 310.357 o
+412.283 310.363 o
+412.389 310.37 o
+412.482 310.375 o
+412.612 310.379 o
+412.753 310.384 o
+412.839 310.388 o
+412.949 310.395 o
+413.101 310.401 o
+413.189 310.405 o
+413.292 310.408 o
+413.445 310.414 o
+413.557 310.42 o
+413.692 310.425 o
+413.778 310.431 o
+413.87 310.437 o
+413.919 310.442 o
+414.053 310.446 o
+414.159 310.452 o
+414.29 310.458 o
+414.353 310.464 o
+414.471 310.471 o
+414.57 310.476 o
+414.717 310.48 o
+414.828 310.486 o
+414.906 310.492 o
+415.048 310.496 o
+415.157 310.503 o
+415.269 310.51 o
+415.353 310.514 o
+415.463 310.519 o
+415.619 310.525 o
+415.725 310.532 o
+415.858 310.537 o
+415.942 310.542 o
+416.02 310.549 o
+416.168 310.555 o
+416.259 310.56 o
+416.368 310.564 o
+416.475 310.569 o
+416.55 310.573 o
+416.664 310.579 o
+416.771 310.584 o
+416.883 310.588 o
+417.013 310.595 o
+417.096 310.601 o
+417.249 310.608 o
+417.345 310.613 o
+417.429 310.62 o
+417.529 310.625 o
+417.614 310.631 o
+417.718 310.636 o
+417.822 310.642 o
+418.032 310.647 o
+418.122 310.652 o
+418.189 310.656 o
+418.356 310.662 o
+418.425 310.668 o
+418.576 310.675 o
+418.661 310.682 o
+418.738 310.688 o
+418.851 310.694 o
+418.971 310.697 o
+419.025 310.702 o
+419.098 310.705 o
+419.163 310.707 o
+419.249 310.712 o
+419.359 310.717 o
+419.475 310.722 o
+419.651 310.726 o
+419.735 310.729 o
+419.841 310.734 o
+419.909 310.738 o
+420.043 310.745 o
+420.123 310.751 o
+420.229 310.755 o
+420.365 310.758 o
+420.51 310.765 o
+420.571 310.771 o
+420.628 310.777 o
+420.718 310.781 o
+420.804 310.784 o
+420.912 310.79 o
+421.042 310.795 o
+421.185 310.8 o
+421.264 310.804 o
+421.361 310.81 o
+421.449 310.813 o
+421.571 310.817 o
+421.713 310.823 o
+421.86 310.827 o
+421.985 310.832 o
+422.101 310.838 o
+422.191 310.844 o
+422.321 310.849 o
+422.51 310.857 o
+422.654 310.862 o
+422.739 310.867 o
+422.855 310.874 o
+422.947 310.878 o
+423.053 310.882 o
+423.156 310.888 o
+423.236 310.892 o
+423.339 310.897 o
+423.483 310.902 o
+423.625 310.907 o
+423.719 310.912 o
+423.823 310.918 o
+423.884 310.923 o
+423.996 310.927 o
+424.083 310.932 o
+424.225 310.937 o
+424.346 310.943 o
+424.473 310.948 o
+424.559 310.952 o
+424.726 310.957 o
+424.815 310.964 o
+424.902 310.967 o
+424.99 310.971 o
+425.146 310.979 o
+425.287 310.983 o
+425.396 310.987 o
+425.484 310.992 o
+425.615 310.998 o
+425.702 311.002 o
+425.825 311.006 o
+425.924 311.011 o
+426.005 311.016 o
+426.117 311.02 o
+426.25 311.024 o
+426.364 311.028 o
+426.494 311.032 o
+426.608 311.036 o
+426.766 311.041 o
+426.881 311.045 o
+427.002 311.049 o
+427.116 311.055 o
+427.223 311.059 o
+427.329 311.065 o
+427.489 311.069 o
+427.637 311.073 o
+427.811 311.079 o
+427.94 311.083 o
+428.015 311.087 o
+428.132 311.093 o
+428.326 311.096 o
+428.482 311.101 o
+428.587 311.105 o
+428.701 311.109 o
+428.784 311.115 o
+428.898 311.119 o
+429.038 311.122 o
+429.103 311.127 o
+429.204 311.13 o
+429.309 311.135 o
+429.4 311.14 o
+429.496 311.144 o
+429.579 311.15 o
+429.702 311.153 o
+grestore
+1.500 setlinewidth
+2 setlinecap
+1.000 0.498 0.055 setrgbcolor
+gsave
+391.1 268.5 56.36 55.35 clipbox
+-1 291.907767 m
+105.729924 292.005297 l
+114.684159 292.127336 l
+129.833205 292.343725 l
+160.046216 293.422416 l
+167.661625 293.792198 l
+167.972668 293.840754 l
+172.883798 294.092887 l
+175.956751 294.288146 l
+181.937716 294.609845 l
+201.308709 296.111504 l
+203.875445 296.413783 l
+214.730815 297.360718 l
+216.396452 297.491836 l
+220.775851 297.863843 l
+238.366245 299.335982 l
+239.692854 299.468386 l
+255.20484 300.738 l
+255.856693 300.805758 l
+259.791671 301.10563 l
+260.699194 301.186618 l
+278.611564 302.807387 l
+282.671945 303.136355 l
+287.381516 303.476811 l
+293.328884 303.998964 l
+293.928462 304.072846 l
+296.19162 304.228011 l
+301.834116 304.691475 l
+306.959469 305.06582 l
+354.597168 308.264906 l
+363.374776 308.744623 l
+365.245697 308.866651 l
+379.154564 309.619892 l
+379.932712 309.662979 l
+384.705 309.910906 l
+399.228107 310.615238 l
+411.213105 311.09327 l
+415.507765 311.26142 l
+423.45395 311.558498 l
+426.885594 311.674182 l
+426.885594 311.674182 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+391.1 268.5 56.36 55.35 clipbox
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 -1.5 m
+0.397805 -1.5 0.77937 -1.341951 1.06066 -1.06066 c
+1.341951 -0.77937 1.5 -0.397805 1.5 0 c
+1.5 0.397805 1.341951 0.77937 1.06066 1.06066 c
+0.77937 1.341951 0.397805 1.5 0 1.5 c
+-0.397805 1.5 -0.77937 1.341951 -1.06066 1.06066 c
+-1.341951 0.77937 -1.5 0.397805 -1.5 0 c
+-1.5 -0.397805 -1.341951 -0.77937 -1.06066 -1.06066 c
+-0.77937 -1.341951 -0.397805 -1.5 0 -1.5 c
+cl
+
+gsave
+1.000 0.498 0.055 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+-1 291.908 o
+74.1382 291.908 o
+97.388 291.967 o
+105.73 292.005 o
+109.081 292.068 o
+114.684 292.127 o
+122.441 292.195 o
+125.463 292.227 o
+127.685 292.277 o
+129.833 292.344 o
+131.318 292.391 o
+133.652 292.443 o
+135.628 292.494 o
+137.705 292.539 o
+139.604 292.596 o
+141.248 292.64 o
+142.123 292.686 o
+143.368 292.733 o
+144.751 292.786 o
+145.868 292.828 o
+147.13 292.872 o
+148.856 292.911 o
+149.776 292.95 o
+150.955 293.002 o
+151.979 293.051 o
+153.231 293.095 o
+153.948 293.141 o
+155.454 293.174 o
+156.179 293.212 o
+157.269 293.261 o
+157.985 293.309 o
+158.722 293.339 o
+159.419 293.385 o
+160.046 293.422 o
+160.911 293.455 o
+162.063 293.501 o
+162.321 293.542 o
+163.594 293.577 o
+164.581 293.613 o
+165.581 293.669 o
+166.175 293.709 o
+167.039 293.748 o
+167.662 293.792 o
+167.973 293.841 o
+169.066 293.875 o
+169.915 293.921 o
+170.465 293.966 o
+171.629 294.009 o
+172.426 294.052 o
+172.884 294.093 o
+173.415 294.146 o
+173.784 294.187 o
+174.438 294.223 o
+175.079 294.258 o
+175.957 294.288 o
+176.783 294.318 o
+177.351 294.344 o
+178.073 294.387 o
+179.195 294.428 o
+179.916 294.458 o
+180.317 294.501 o
+180.83 294.537 o
+181.457 294.58 o
+181.938 294.61 o
+182.484 294.649 o
+182.929 294.692 o
+183.416 294.728 o
+183.849 294.771 o
+184.661 294.806 o
+185.104 294.849 o
+185.548 294.894 o
+186.049 294.914 o
+186.404 294.936 o
+186.91 294.974 o
+187.546 295.011 o
+188.072 295.044 o
+188.521 295.097 o
+189.059 295.125 o
+189.478 295.168 o
+189.78 295.212 o
+190.126 295.255 o
+190.671 295.293 o
+191.009 295.329 o
+191.29 295.349 o
+191.844 295.386 o
+192.32 295.421 o
+192.638 295.448 o
+193.138 295.47 o
+193.591 295.511 o
+193.97 295.538 o
+194.539 295.562 o
+195.036 295.596 o
+195.385 295.63 o
+195.825 295.68 o
+196.262 295.712 o
+196.754 295.746 o
+196.985 295.782 o
+197.371 295.81 o
+197.861 295.851 o
+198.086 295.88 o
+198.658 295.905 o
+199.069 295.938 o
+199.309 295.971 o
+199.661 295.996 o
+200.165 296.023 o
+200.676 296.056 o
+200.949 296.079 o
+201.309 296.112 o
+201.532 296.146 o
+201.73 296.175 o
+202.04 296.209 o
+202.27 296.244 o
+202.476 296.279 o
+202.876 296.304 o
+203.161 296.334 o
+203.52 296.379 o
+203.875 296.414 o
+204.277 296.445 o
+204.616 296.483 o
+204.903 296.51 o
+205.262 296.543 o
+205.585 296.572 o
+205.842 296.598 o
+206.021 296.625 o
+206.331 296.656 o
+206.648 296.671 o
+206.953 296.701 o
+207.369 296.73 o
+207.681 296.76 o
+208.125 296.782 o
+208.417 296.804 o
+208.684 296.83 o
+208.938 296.853 o
+209.282 296.876 o
+209.534 296.901 o
+209.714 296.93 o
+210.092 296.95 o
+210.227 296.976 o
+210.646 296.998 o
+210.978 297.032 o
+211.159 297.064 o
+211.614 297.101 o
+211.873 297.123 o
+212.123 297.153 o
+212.411 297.178 o
+212.787 297.203 o
+213.096 297.236 o
+213.389 297.257 o
+213.916 297.281 o
+214.126 297.299 o
+214.58 297.321 o
+214.731 297.361 o
+214.921 297.387 o
+215.185 297.415 o
+215.508 297.446 o
+215.912 297.472 o
+216.396 297.492 o
+216.77 297.514 o
+217.026 297.543 o
+217.338 297.56 o
+217.732 297.599 o
+217.973 297.631 o
+218.221 297.652 o
+218.485 297.679 o
+218.925 297.69 o
+219.182 297.707 o
+219.573 297.729 o
+219.745 297.749 o
+219.975 297.767 o
+220.205 297.798 o
+220.405 297.831 o
+220.776 297.864 o
+221.228 297.899 o
+221.534 297.919 o
+221.861 297.951 o
+222.061 297.971 o
+222.277 297.985 o
+222.683 298.012 o
+222.833 298.037 o
+223.057 298.053 o
+223.257 298.077 o
+223.574 298.105 o
+223.901 298.131 o
+224.168 298.16 o
+224.475 298.186 o
+224.762 298.219 o
+225.121 298.241 o
+225.345 298.262 o
+225.722 298.272 o
+225.984 298.292 o
+226.3 298.316 o
+226.574 298.337 o
+226.962 298.357 o
+227.155 298.384 o
+227.343 298.406 o
+227.674 298.434 o
+228.076 298.453 o
+228.388 298.482 o
+228.575 298.516 o
+228.862 298.537 o
+229.265 298.555 o
+229.709 298.576 o
+230.022 298.593 o
+230.31 298.608 o
+230.507 298.649 o
+230.821 298.672 o
+231.051 298.698 o
+231.284 298.718 o
+231.445 298.738 o
+231.686 298.763 o
+231.88 298.783 o
+232.149 298.803 o
+232.324 298.833 o
+232.614 298.857 o
+232.954 298.878 o
+233.41 298.907 o
+233.853 298.917 o
+234.248 298.938 o
+234.609 298.962 o
+234.859 298.981 o
+235.025 299.006 o
+235.206 299.027 o
+235.503 299.052 o
+235.719 299.084 o
+236.023 299.102 o
+236.237 299.124 o
+236.484 299.15 o
+236.62 299.18 o
+236.865 299.209 o
+237.114 299.226 o
+237.439 299.247 o
+237.646 299.275 o
+237.878 299.296 o
+238.106 299.314 o
+238.366 299.336 o
+238.508 299.361 o
+238.743 299.378 o
+238.882 299.398 o
+239.36 299.424 o
+239.553 299.448 o
+239.693 299.468 o
+239.934 299.487 o
+240.302 299.505 o
+240.587 299.527 o
+240.802 299.551 o
+241.103 299.568 o
+241.271 299.587 o
+241.577 299.606 o
+241.866 299.624 o
+242.06 299.642 o
+242.232 299.667 o
+242.481 299.692 o
+242.759 299.711 o
+242.945 299.718 o
+243.374 299.738 o
+243.672 299.761 o
+243.864 299.782 o
+244.309 299.801 o
+244.506 299.821 o
+244.722 299.852 o
+245.108 299.873 o
+245.35 299.898 o
+245.635 299.916 o
+245.885 299.945 o
+246.051 299.971 o
+246.172 299.994 o
+246.42 300.006 o
+246.64 300.022 o
+247.086 300.038 o
+247.264 300.065 o
+247.482 300.087 o
+247.901 300.106 o
+248.133 300.132 o
+248.422 300.152 o
+248.698 300.173 o
+249.146 300.189 o
+249.398 300.206 o
+249.529 300.225 o
+249.924 300.243 o
+250.248 300.253 o
+250.462 300.267 o
+250.609 300.286 o
+250.79 300.307 o
+251.045 300.324 o
+251.32 300.342 o
+251.572 300.366 o
+251.847 300.379 o
+252.038 300.395 o
+252.213 300.415 o
+252.346 300.434 o
+252.492 300.45 o
+252.716 300.471 o
+252.834 300.5 o
+252.92 300.518 o
+253.097 300.549 o
+253.325 300.569 o
+253.565 300.579 o
+253.794 300.605 o
+254.009 300.63 o
+254.211 300.649 o
+254.356 300.667 o
+254.553 300.688 o
+254.736 300.708 o
+254.941 300.72 o
+255.205 300.738 o
+255.312 300.762 o
+255.52 300.79 o
+255.857 300.806 o
+256.13 300.819 o
+256.577 300.837 o
+256.726 300.851 o
+256.952 300.873 o
+257.185 300.907 o
+257.399 300.928 o
+257.657 300.94 o
+257.835 300.956 o
+258.187 300.977 o
+258.406 300.987 o
+258.673 301.014 o
+258.941 301.035 o
+259.143 301.062 o
+259.437 301.08 o
+259.549 301.091 o
+259.792 301.106 o
+259.935 301.135 o
+260.135 301.155 o
+260.448 301.171 o
+260.699 301.187 o
+260.918 301.208 o
+261.154 301.225 o
+261.33 301.247 o
+261.535 301.267 o
+261.723 301.282 o
+262.02 301.309 o
+262.165 301.318 o
+262.279 301.339 o
+262.495 301.36 o
+262.673 301.379 o
+262.838 301.401 o
+263.118 301.422 o
+263.361 301.447 o
+263.555 301.469 o
+263.729 301.488 o
+263.89 301.501 o
+264.232 301.522 o
+264.469 301.538 o
+264.604 301.561 o
+264.879 301.581 o
+265.106 301.595 o
+265.299 301.613 o
+265.447 301.631 o
+265.551 301.65 o
+265.65 301.666 o
+265.752 301.68 o
+265.895 301.697 o
+266.042 301.721 o
+266.159 301.739 o
+266.355 301.767 o
+266.574 301.788 o
+266.731 301.809 o
+266.883 301.83 o
+267.093 301.843 o
+267.317 301.859 o
+267.561 301.875 o
+267.872 301.888 o
+268.089 301.905 o
+268.31 301.925 o
+268.423 301.943 o
+268.55 301.961 o
+268.817 301.973 o
+269.098 301.992 o
+269.27 302.01 o
+269.453 302.023 o
+269.638 302.048 o
+269.787 302.06 o
+270.027 302.073 o
+270.229 302.092 o
+270.43 302.119 o
+270.559 302.135 o
+270.717 302.151 o
+270.853 302.169 o
+270.952 302.188 o
+271.081 302.201 o
+271.121 302.218 o
+271.296 302.233 o
+271.498 302.245 o
+271.672 302.259 o
+271.848 302.275 o
+272.066 302.292 o
+272.298 302.31 o
+272.543 302.328 o
+272.771 302.338 o
+272.938 302.355 o
+273.066 302.373 o
+273.295 302.392 o
+273.504 302.41 o
+273.74 302.43 o
+274.017 302.445 o
+274.199 302.459 o
+274.524 302.478 o
+274.666 302.49 o
+274.779 302.507 o
+274.952 302.527 o
+275.093 302.54 o
+275.243 302.555 o
+275.408 302.577 o
+275.614 302.596 o
+275.904 302.61 o
+276.173 302.628 o
+276.474 302.641 o
+276.663 302.657 o
+276.844 302.679 o
+277.129 302.7 o
+277.301 302.714 o
+277.429 302.733 o
+277.651 302.743 o
+277.792 302.76 o
+278.317 302.777 o
+278.531 302.794 o
+278.612 302.807 o
+278.774 302.816 o
+279.018 302.829 o
+279.254 302.845 o
+279.364 302.861 o
+279.573 302.876 o
+279.823 302.888 o
+279.933 302.907 o
+280.046 302.926 o
+280.242 302.933 o
+280.49 302.953 o
+280.783 302.969 o
+280.962 302.982 o
+281.164 302.994 o
+281.39 303.012 o
+281.554 303.031 o
+281.666 303.051 o
+281.972 303.07 o
+282.213 303.081 o
+282.364 303.103 o
+282.501 303.119 o
+282.672 303.136 o
+282.863 303.155 o
+283.111 303.169 o
+283.218 303.188 o
+283.444 303.205 o
+283.68 303.224 o
+283.81 303.244 o
+284.14 303.259 o
+284.319 303.27 o
+284.47 303.287 o
+284.579 303.302 o
+284.835 303.318 o
+285.072 303.336 o
+285.314 303.349 o
+285.572 303.362 o
+285.823 303.377 o
+285.987 303.388 o
+286.227 303.399 o
+286.434 303.41 o
+286.569 303.428 o
+286.797 303.44 o
+287.052 303.454 o
+287.273 303.467 o
+287.382 303.477 o
+287.59 303.491 o
+287.703 303.51 o
+287.933 303.523 o
+288.065 303.537 o
+288.22 303.554 o
+288.432 303.564 o
+288.604 303.574 o
+288.723 303.589 o
+288.822 303.603 o
+289.03 303.616 o
+289.218 303.63 o
+289.327 303.645 o
+289.437 303.657 o
+289.6 303.672 o
+289.793 303.687 o
+289.999 303.702 o
+290.224 303.717 o
+290.571 303.731 o
+290.64 303.743 o
+290.844 303.758 o
+290.991 303.781 o
+291.117 303.801 o
+291.275 303.816 o
+291.453 303.833 o
+291.622 303.85 o
+291.705 303.859 o
+291.882 303.878 o
+292.036 303.892 o
+292.193 303.904 o
+292.325 303.914 o
+292.474 303.934 o
+292.64 303.947 o
+292.77 303.958 o
+292.944 303.972 o
+293.099 303.986 o
+293.329 303.999 o
+293.392 304.013 o
+293.54 304.028 o
+293.672 304.048 o
+293.815 304.061 o
+293.928 304.073 o
+294.202 304.078 o
+294.441 304.089 o
+294.611 304.101 o
+294.736 304.117 o
+294.933 304.131 o
+295.105 304.146 o
+295.275 304.157 o
+295.424 304.17 o
+295.611 304.186 o
+295.781 304.199 o
+295.946 304.212 o
+296.192 304.228 o
+296.326 304.242 o
+296.496 304.252 o
+296.662 304.265 o
+296.821 304.281 o
+296.918 304.292 o
+297.086 304.301 o
+297.283 304.314 o
+297.396 304.325 o
+297.582 304.336 o
+297.806 304.347 o
+297.965 304.355 o
+298.179 304.371 o
+298.333 304.386 o
+298.573 304.401 o
+298.668 304.417 o
+298.855 304.432 o
+298.976 304.448 o
+299.123 304.459 o
+299.343 304.475 o
+299.538 304.491 o
+299.763 304.509 o
+299.919 304.521 o
+300.007 304.532 o
+300.167 304.548 o
+300.313 304.561 o
+300.493 304.574 o
+300.624 304.589 o
+300.877 304.599 o
+301.016 304.611 o
+301.119 304.626 o
+301.224 304.635 o
+301.378 304.647 o
+301.492 304.665 o
+301.685 304.676 o
+301.834 304.691 o
+301.98 304.699 o
+302.101 304.713 o
+302.309 304.726 o
+302.439 304.74 o
+302.592 304.75 o
+302.7 304.76 o
+302.865 304.773 o
+303.025 304.789 o
+303.238 304.798 o
+303.354 304.81 o
+303.513 304.821 o
+303.636 304.834 o
+303.805 304.844 o
+303.946 304.86 o
+304.187 304.874 o
+304.295 304.89 o
+304.487 304.903 o
+304.632 304.912 o
+304.842 304.923 o
+305.021 304.928 o
+305.197 304.938 o
+305.327 304.952 o
+305.512 304.962 o
+305.677 304.976 o
+305.906 304.986 o
+306.113 305 o
+306.275 305.014 o
+306.456 305.025 o
+306.655 305.034 o
+306.779 305.05 o
+306.959 305.066 o
+307.081 305.074 o
+307.248 305.085 o
+307.471 305.098 o
+307.633 305.11 o
+307.764 305.118 o
+307.858 305.135 o
+308.034 305.146 o
+308.189 305.16 o
+308.319 305.173 o
+308.495 305.188 o
+308.674 305.197 o
+308.774 305.21 o
+308.975 305.22 o
+309.152 305.231 o
+309.234 305.24 o
+309.381 305.254 o
+309.485 305.266 o
+309.732 305.277 o
+309.842 305.29 o
+309.978 305.305 o
+310.135 305.316 o
+310.355 305.328 o
+310.493 305.338 o
+310.602 305.348 o
+310.748 305.354 o
+310.855 305.363 o
+310.997 305.375 o
+311.177 305.385 o
+311.288 305.4 o
+311.47 305.408 o
+311.662 305.421 o
+311.848 305.432 o
+311.978 305.441 o
+312.21 305.451 o
+312.336 305.466 o
+312.505 305.477 o
+312.607 305.49 o
+312.783 305.5 o
+312.978 305.511 o
+313.105 305.523 o
+313.335 305.533 o
+313.49 305.545 o
+313.778 305.558 o
+313.931 305.571 o
+314.069 305.582 o
+314.264 305.597 o
+314.35 305.612 o
+314.502 305.625 o
+314.684 305.635 o
+314.82 305.646 o
+314.957 305.656 o
+315.071 305.665 o
+315.214 305.678 o
+315.449 305.691 o
+315.548 305.701 o
+315.704 305.711 o
+315.858 305.72 o
+316.056 305.733 o
+316.27 305.745 o
+316.446 305.757 o
+316.555 305.771 o
+316.677 305.783 o
+316.837 305.793 o
+316.981 305.804 o
+317.186 305.817 o
+317.456 305.832 o
+317.681 305.841 o
+317.811 305.85 o
+317.913 305.863 o
+318.12 305.874 o
+318.308 305.885 o
+318.467 305.895 o
+318.576 305.904 o
+318.622 305.918 o
+318.791 305.929 o
+318.942 305.941 o
+319.033 305.953 o
+319.136 305.966 o
+319.338 305.977 o
+319.547 305.989 o
+319.769 305.999 o
+319.976 306.009 o
+320.093 306.017 o
+320.271 306.028 o
+320.464 306.041 o
+320.673 306.052 o
+320.771 306.064 o
+320.877 306.076 o
+321.077 306.088 o
+321.205 306.097 o
+321.429 306.105 o
+321.524 306.119 o
+321.649 306.133 o
+321.809 306.143 o
+321.939 306.153 o
+322.033 306.161 o
+322.154 306.171 o
+322.32 306.182 o
+322.572 306.191 o
+322.714 306.2 o
+322.821 306.21 o
+322.98 306.221 o
+323.164 306.232 o
+323.272 306.247 o
+323.383 306.259 o
+323.533 306.272 o
+323.658 306.284 o
+323.837 306.295 o
+323.972 306.308 o
+324.128 306.316 o
+324.273 306.324 o
+324.401 306.336 o
+324.528 306.345 o
+324.709 306.355 o
+324.846 306.367 o
+324.954 306.378 o
+325.064 306.388 o
+325.191 306.398 o
+325.341 306.407 o
+325.52 306.417 o
+325.602 306.432 o
+325.816 306.441 o
+325.942 306.451 o
+326.096 306.461 o
+326.202 306.47 o
+326.441 306.48 o
+326.568 306.493 o
+326.731 306.501 o
+326.936 306.516 o
+327.133 306.526 o
+327.296 306.535 o
+327.473 306.548 o
+327.659 306.564 o
+327.785 306.571 o
+327.881 306.578 o
+327.973 306.588 o
+328.103 306.597 o
+328.213 306.606 o
+328.544 306.613 o
+328.631 306.626 o
+328.74 306.638 o
+328.925 306.649 o
+329.136 306.658 o
+329.295 306.67 o
+329.439 306.679 o
+329.57 306.689 o
+329.716 306.702 o
+329.828 306.709 o
+330.039 306.718 o
+330.123 306.724 o
+330.295 306.736 o
+330.507 306.748 o
+330.751 306.762 o
+330.823 306.768 o
+330.996 306.779 o
+331.156 306.789 o
+331.377 306.801 o
+331.484 306.81 o
+331.597 306.821 o
+331.717 306.832 o
+331.81 306.842 o
+331.9 306.851 o
+332.039 306.862 o
+332.172 306.871 o
+332.285 306.879 o
+332.446 306.888 o
+332.724 306.901 o
+332.855 306.913 o
+333.023 306.925 o
+333.244 306.933 o
+333.382 306.942 o
+333.458 306.952 o
+333.573 306.963 o
+333.709 306.97 o
+333.859 306.978 o
+333.956 306.987 o
+334.069 306.998 o
+334.173 307.007 o
+334.324 307.015 o
+334.54 307.028 o
+334.676 307.037 o
+334.753 307.046 o
+334.922 307.055 o
+335.06 307.066 o
+335.13 307.074 o
+335.263 307.085 o
+335.312 307.093 o
+335.431 307.106 o
+335.55 307.117 o
+335.686 307.129 o
+335.814 307.14 o
+335.944 307.15 o
+336.136 307.159 o
+336.309 307.168 o
+336.429 307.177 o
+336.633 307.188 o
+336.73 307.196 o
+336.893 307.207 o
+337.081 307.215 o
+337.291 307.227 o
+337.4 307.233 o
+337.521 307.24 o
+337.778 307.248 o
+337.943 307.256 o
+338.093 307.263 o
+338.207 307.275 o
+338.428 307.284 o
+338.585 307.292 o
+338.748 307.303 o
+338.88 307.31 o
+338.993 307.317 o
+339.167 307.324 o
+339.239 307.334 o
+339.378 307.343 o
+339.499 307.353 o
+339.632 307.362 o
+339.777 307.368 o
+339.94 307.377 o
+340.223 307.388 o
+340.49 307.395 o
+340.647 307.405 o
+340.793 307.417 o
+340.884 307.421 o
+341.049 307.433 o
+341.162 307.446 o
+341.253 307.452 o
+341.332 307.464 o
+341.401 307.473 o
+341.567 307.481 o
+341.804 307.489 o
+341.954 307.496 o
+342.089 307.505 o
+342.208 307.514 o
+342.322 307.52 o
+342.481 307.529 o
+342.566 307.538 o
+342.677 307.549 o
+342.825 307.557 o
+342.965 307.566 o
+343.094 307.575 o
+343.262 307.585 o
+343.4 307.591 o
+343.542 307.598 o
+343.667 307.604 o
+343.732 307.613 o
+343.905 307.619 o
+344.074 307.629 o
+344.19 307.638 o
+344.287 307.649 o
+344.44 307.657 o
+344.596 307.665 o
+344.757 307.675 o
+344.905 307.683 o
+345.029 307.694 o
+345.199 307.701 o
+345.282 307.709 o
+345.499 307.716 o
+345.605 307.725 o
+345.773 307.732 o
+345.879 307.738 o
+346.051 307.747 o
+346.148 307.757 o
+346.264 307.763 o
+346.384 307.771 o
+346.591 307.78 o
+346.81 307.791 o
+346.934 307.804 o
+347.109 307.811 o
+347.258 307.821 o
+347.409 307.829 o
+347.568 307.837 o
+347.703 307.845 o
+347.879 307.853 o
+348.02 307.863 o
+348.191 307.873 o
+348.347 307.878 o
+348.458 307.886 o
+348.566 307.894 o
+348.665 307.902 o
+348.809 307.908 o
+348.914 307.918 o
+348.988 307.927 o
+349.157 307.936 o
+349.371 307.944 o
+349.507 307.953 o
+349.581 307.962 o
+349.699 307.974 o
+349.808 307.981 o
+349.964 307.988 o
+350.103 307.995 o
+350.197 308.002 o
+350.36 308.01 o
+350.438 308.017 o
+350.6 308.026 o
+350.737 308.035 o
+350.788 308.042 o
+350.991 308.047 o
+351.076 308.055 o
+351.264 308.065 o
+351.367 308.071 o
+351.558 308.078 o
+351.633 308.086 o
+351.732 308.095 o
+351.776 308.102 o
+351.877 308.11 o
+352.027 308.115 o
+352.133 308.123 o
+352.245 308.13 o
+352.427 308.138 o
+352.591 308.143 o
+352.718 308.151 o
+352.872 308.16 o
+352.967 308.169 o
+353.046 308.176 o
+353.118 308.182 o
+353.247 308.189 o
+353.362 308.196 o
+353.488 308.202 o
+353.609 308.212 o
+353.759 308.222 o
+353.842 308.229 o
+354.002 308.233 o
+354.088 308.242 o
+354.318 308.249 o
+354.484 308.257 o
+354.597 308.265 o
+354.79 308.273 o
+354.924 308.281 o
+355.188 308.289 o
+355.291 308.297 o
+355.386 308.304 o
+355.441 308.312 o
+355.721 308.319 o
+355.852 308.328 o
+355.973 308.337 o
+356.157 308.344 o
+356.3 308.355 o
+356.438 308.362 o
+356.58 308.369 o
+356.679 308.377 o
+356.828 308.389 o
+356.964 308.397 o
+357.028 308.404 o
+357.161 308.41 o
+357.287 308.418 o
+357.438 308.43 o
+357.598 308.438 o
+357.743 308.446 o
+357.926 308.452 o
+358.102 308.46 o
+358.225 308.471 o
+358.352 308.48 o
+358.518 308.489 o
+358.703 308.498 o
+358.764 308.503 o
+358.849 308.509 o
+358.953 308.517 o
+359.114 308.524 o
+359.252 308.531 o
+359.374 308.539 o
+359.538 308.543 o
+359.697 308.549 o
+359.81 308.555 o
+359.906 308.561 o
+360.108 308.567 o
+360.205 308.577 o
+360.294 308.582 o
+360.45 308.59 o
+360.551 308.596 o
+360.679 308.605 o
+360.821 308.615 o
+360.931 308.621 o
+361.042 308.628 o
+361.308 308.634 o
+361.448 308.644 o
+361.551 308.652 o
+361.782 308.657 o
+361.94 308.665 o
+362.12 308.671 o
+362.307 308.676 o
+362.394 308.683 o
+362.496 308.688 o
+362.642 308.694 o
+362.726 308.702 o
+362.899 308.713 o
+363.038 308.72 o
+363.116 308.727 o
+363.239 308.737 o
+363.375 308.745 o
+363.449 308.754 o
+363.527 308.761 o
+363.65 308.77 o
+363.771 308.776 o
+363.875 308.784 o
+364.07 308.791 o
+364.164 308.798 o
+364.246 308.807 o
+364.367 308.815 o
+364.497 308.823 o
+364.623 308.829 o
+364.748 308.835 o
+364.876 308.843 o
+365.019 308.852 o
+365.165 308.859 o
+365.246 308.867 o
+365.394 308.874 o
+365.481 308.88 o
+365.594 308.886 o
+365.762 308.892 o
+365.855 308.898 o
+365.97 308.904 o
+366.126 308.91 o
+366.276 308.917 o
+366.33 308.928 o
+366.553 308.934 o
+366.647 308.942 o
+366.742 308.948 o
+366.892 308.957 o
+366.994 308.964 o
+367.063 308.969 o
+367.144 308.976 o
+367.272 308.982 o
+367.374 308.991 o
+367.45 309.001 o
+367.514 309.008 o
+367.699 309.015 o
+367.788 309.023 o
+368 309.029 o
+368.128 309.036 o
+368.24 309.042 o
+368.32 309.048 o
+368.471 309.053 o
+368.65 309.059 o
+368.715 309.066 o
+368.885 309.074 o
+368.975 309.081 o
+369.085 309.091 o
+369.196 309.099 o
+369.269 309.107 o
+369.361 309.113 o
+369.448 309.119 o
+369.612 309.125 o
+369.696 309.129 o
+369.817 309.137 o
+369.933 309.142 o
+370.022 309.15 o
+370.167 309.158 o
+370.385 309.166 o
+370.552 309.172 o
+370.66 309.179 o
+370.754 309.186 o
+370.894 309.191 o
+371.023 309.199 o
+371.102 309.205 o
+371.235 309.213 o
+371.323 309.22 o
+371.407 309.229 o
+371.549 309.236 o
+371.693 309.244 o
+371.804 309.252 o
+371.893 309.258 o
+372.006 309.264 o
+372.126 309.271 o
+372.203 309.277 o
+372.362 309.285 o
+372.518 309.295 o
+372.622 309.298 o
+372.838 309.305 o
+372.976 309.308 o
+373.065 309.313 o
+373.257 309.32 o
+373.367 309.327 o
+373.515 309.335 o
+373.598 309.343 o
+373.669 309.35 o
+373.777 309.356 o
+373.851 309.362 o
+374.033 309.368 o
+374.17 309.375 o
+374.294 309.38 o
+374.503 309.386 o
+374.635 309.392 o
+374.828 309.403 o
+375.028 309.412 o
+375.191 309.419 o
+375.259 309.424 o
+375.421 309.431 o
+375.512 309.436 o
+375.586 309.441 o
+375.706 309.448 o
+375.773 309.453 o
+375.967 309.461 o
+376.064 309.469 o
+376.271 309.474 o
+376.363 309.483 o
+376.497 309.491 o
+376.587 309.498 o
+376.715 309.504 o
+376.96 309.511 o
+377.074 309.52 o
+377.132 309.528 o
+377.278 309.534 o
+377.446 309.541 o
+377.594 309.549 o
+377.836 309.554 o
+377.96 309.56 o
+378.098 309.567 o
+378.268 309.575 o
+378.431 309.581 o
+378.527 309.59 o
+378.655 309.595 o
+378.786 309.601 o
+378.906 309.607 o
+379.024 309.613 o
+379.155 309.62 o
+379.19 309.627 o
+379.369 309.632 o
+379.529 309.637 o
+379.617 309.642 o
+379.764 309.65 o
+379.86 309.657 o
+379.933 309.663 o
+380.02 309.67 o
+380.105 309.674 o
+380.239 309.68 o
+380.318 309.686 o
+380.375 309.691 o
+380.602 309.696 o
+380.695 309.703 o
+380.82 309.711 o
+380.963 309.718 o
+381.044 309.725 o
+381.15 309.73 o
+381.345 309.735 o
+381.523 309.741 o
+381.612 309.748 o
+381.715 309.753 o
+381.83 309.758 o
+381.949 309.765 o
+382.015 309.77 o
+382.209 309.777 o
+382.349 309.785 o
+382.44 309.792 o
+382.581 309.799 o
+382.692 309.801 o
+382.775 309.806 o
+382.838 309.811 o
+382.916 309.818 o
+383.013 309.826 o
+383.115 309.833 o
+383.179 309.839 o
+383.332 309.843 o
+383.436 309.848 o
+383.517 309.853 o
+383.61 309.857 o
+383.707 309.865 o
+383.877 309.872 o
+383.965 309.877 o
+384.094 309.883 o
+384.2 309.886 o
+384.347 309.893 o
+384.445 309.898 o
+384.57 309.905 o
+384.705 309.911 o
+384.829 309.918 o
+384.92 309.923 o
+385.093 309.929 o
+385.219 309.933 o
+385.291 309.939 o
+385.434 309.944 o
+385.582 309.95 o
+385.637 309.956 o
+385.801 309.963 o
+385.944 309.969 o
+385.996 309.976 o
+386.131 309.984 o
+386.202 309.99 o
+386.342 309.996 o
+386.4 310 o
+386.501 310.006 o
+386.622 310.013 o
+386.738 310.018 o
+386.919 310.024 o
+387.033 310.031 o
+387.161 310.038 o
+387.263 310.043 o
+387.408 310.048 o
+387.45 310.053 o
+387.547 310.058 o
+387.647 310.065 o
+387.766 310.07 o
+387.927 310.075 o
+388.128 310.08 o
+388.228 310.086 o
+388.37 310.093 o
+388.528 310.098 o
+388.592 310.102 o
+388.677 310.107 o
+388.796 310.116 o
+388.928 310.124 o
+389.064 310.129 o
+389.168 310.136 o
+389.263 310.142 o
+389.372 310.148 o
+389.526 310.154 o
+389.627 310.159 o
+389.741 310.165 o
+389.83 310.171 o
+389.888 310.177 o
+390.009 310.185 o
+390.167 310.19 o
+390.275 310.197 o
+390.453 310.201 o
+390.564 310.207 o
+390.686 310.212 o
+390.762 310.219 o
+390.869 310.224 o
+390.962 310.23 o
+391.038 310.236 o
+391.158 310.241 o
+391.275 310.245 o
+391.433 310.252 o
+391.558 310.257 o
+391.695 310.261 o
+391.741 310.266 o
+391.857 310.273 o
+391.959 310.277 o
+392.095 310.281 o
+392.231 310.286 o
+392.359 310.291 o
+392.549 310.297 o
+392.64 310.302 o
+392.744 310.308 o
+392.867 310.313 o
+393.04 310.32 o
+393.159 310.325 o
+393.257 310.331 o
+393.335 310.337 o
+393.439 310.342 o
+393.627 310.349 o
+393.733 310.355 o
+393.87 310.361 o
+394.032 310.368 o
+394.123 310.373 o
+394.286 310.376 o
+394.445 310.379 o
+394.522 310.384 o
+394.615 310.389 o
+394.769 310.395 o
+394.927 310.4 o
+395.079 310.407 o
+395.237 310.411 o
+395.329 310.416 o
+395.45 310.423 o
+395.537 310.43 o
+395.698 310.435 o
+395.804 310.438 o
+395.887 310.445 o
+395.995 310.448 o
+396.042 310.454 o
+396.147 310.459 o
+396.202 310.466 o
+396.268 310.471 o
+396.37 310.476 o
+396.468 310.482 o
+396.559 310.488 o
+396.753 310.494 o
+396.831 310.498 o
+396.921 310.503 o
+397.051 310.51 o
+397.168 310.515 o
+397.253 310.521 o
+397.372 310.526 o
+397.446 310.53 o
+397.525 310.535 o
+397.612 310.542 o
+397.784 310.546 o
+397.896 310.552 o
+397.989 310.557 o
+398.074 310.564 o
+398.198 310.568 o
+398.27 310.573 o
+398.377 310.579 o
+398.453 310.584 o
+398.642 310.59 o
+398.771 310.596 o
+398.912 310.602 o
+399 310.605 o
+399.156 310.609 o
+399.228 310.615 o
+399.387 310.62 o
+399.443 310.626 o
+399.531 310.63 o
+399.608 310.636 o
+399.721 310.64 o
+399.844 310.647 o
+399.934 310.652 o
+400.069 310.657 o
+400.172 310.663 o
+400.296 310.668 o
+400.487 310.672 o
+400.64 310.678 o
+400.76 310.685 o
+400.908 310.689 o
+401.036 310.694 o
+401.144 310.7 o
+401.236 310.706 o
+401.342 310.71 o
+401.491 310.715 o
+401.587 310.722 o
+401.797 310.727 o
+401.906 310.732 o
+402.076 310.738 o
+402.224 310.743 o
+402.321 310.747 o
+402.459 310.752 o
+402.661 310.757 o
+402.808 310.763 o
+402.976 310.768 o
+403.087 310.772 o
+403.22 310.777 o
+403.357 310.781 o
+403.469 310.786 o
+403.583 310.792 o
+403.716 310.799 o
+403.806 310.804 o
+403.999 310.808 o
+404.157 310.813 o
+404.312 310.817 o
+404.41 310.822 o
+404.567 310.827 o
+404.722 310.833 o
+404.859 310.837 o
+404.976 310.843 o
+405.126 310.849 o
+405.278 310.855 o
+405.362 310.86 o
+405.45 310.865 o
+405.557 310.869 o
+405.755 310.874 o
+405.859 310.88 o
+405.967 310.885 o
+406.095 310.89 o
+406.302 310.894 o
+406.453 310.899 o
+406.521 310.905 o
+406.589 310.911 o
+406.774 310.917 o
+406.851 310.924 o
+406.938 310.928 o
+407.09 310.935 o
+407.163 310.94 o
+407.294 310.945 o
+407.41 310.949 o
+407.561 310.953 o
+407.636 310.958 o
+407.755 310.962 o
+407.869 310.966 o
+408.031 310.971 o
+408.158 310.975 o
+408.329 310.98 o
+408.442 310.985 o
+408.529 310.99 o
+408.669 310.995 o
+408.715 310.999 o
+408.859 311.003 o
+408.993 311.008 o
+409.093 311.012 o
+409.211 311.017 o
+409.327 311.022 o
+409.481 311.026 o
+409.599 311.032 o
+409.664 311.037 o
+409.766 311.041 o
+409.848 311.047 o
+409.949 311.052 o
+410.051 311.056 o
+410.215 311.061 o
+410.343 311.064 o
+410.479 311.068 o
+410.539 311.072 o
+410.684 311.076 o
+410.794 311.081 o
+411.031 311.085 o
+411.098 311.089 o
+411.213 311.093 o
+411.307 311.099 o
+411.461 311.105 o
+411.611 311.109 o
+411.738 311.114 o
+411.899 311.118 o
+412.006 311.123 o
+412.155 311.129 o
+412.208 311.133 o
+412.394 311.139 o
+412.533 311.145 o
+412.624 311.15 o
+412.812 311.155 o
+412.89 311.161 o
+412.97 311.165 o
+413.141 311.169 o
+413.314 311.175 o
+413.384 311.179 o
+413.506 311.183 o
+413.647 311.186 o
+413.809 311.189 o
+413.893 311.194 o
+414.018 311.198 o
+414.137 311.202 o
+414.271 311.208 o
+414.36 311.212 o
+414.425 311.215 o
+414.557 311.221 o
+414.714 311.226 o
+414.808 311.231 o
+414.915 311.236 o
+415.077 311.24 o
+415.181 311.247 o
+415.268 311.252 o
+415.419 311.256 o
+415.508 311.261 o
+415.685 311.266 o
+415.815 311.27 o
+415.927 311.274 o
+416.021 311.278 o
+416.147 311.283 o
+416.247 311.288 o
+416.37 311.291 o
+416.52 311.296 o
+416.622 311.299 o
+416.764 311.302 o
+416.929 311.306 o
+417.119 311.311 o
+417.307 311.315 o
+417.415 311.321 o
+417.543 311.324 o
+417.61 311.329 o
+417.698 311.333 o
+417.805 311.337 o
+417.95 311.342 o
+418.071 311.346 o
+418.172 311.349 o
+418.265 311.354 o
+418.38 311.359 o
+418.519 311.365 o
+418.6 311.37 o
+418.67 311.375 o
+418.768 311.38 o
+418.926 311.385 o
+419.016 311.39 o
+419.142 311.394 o
+419.267 311.398 o
+419.38 311.403 o
+419.517 311.407 o
+419.631 311.412 o
+419.879 311.416 o
+419.964 311.42 o
+420.08 311.425 o
+420.202 311.429 o
+420.277 311.435 o
+420.434 311.44 o
+420.547 311.443 o
+420.611 311.447 o
+420.698 311.452 o
+420.808 311.456 o
+420.914 311.46 o
+420.987 311.465 o
+421.059 311.469 o
+421.204 311.474 o
+421.258 311.478 o
+421.358 311.483 o
+421.518 311.487 o
+421.589 311.492 o
+421.704 311.496 o
+421.806 311.503 o
+421.888 311.507 o
+422.049 311.511 o
+422.132 311.514 o
+422.243 311.519 o
+422.384 311.523 o
+422.56 311.527 o
+422.637 311.531 o
+422.68 311.535 o
+422.783 311.539 o
+422.95 311.543 o
+423.086 311.547 o
+423.254 311.55 o
+423.377 311.556 o
+423.454 311.558 o
+423.548 311.563 o
+423.618 311.567 o
+423.678 311.571 o
+423.818 311.575 o
+424.024 311.58 o
+424.206 311.584 o
+424.415 311.587 o
+424.501 311.592 o
+424.618 311.597 o
+424.768 311.599 o
+424.845 311.603 o
+424.964 311.606 o
+425.063 311.611 o
+425.265 311.616 o
+425.357 311.62 o
+425.472 311.624 o
+425.636 311.629 o
+425.693 311.634 o
+425.817 311.638 o
+425.979 311.641 o
+426.104 311.644 o
+426.17 311.649 o
+426.295 311.653 o
+426.419 311.657 o
+426.52 311.662 o
+426.634 311.667 o
+426.754 311.671 o
+426.886 311.674 o
+grestore
+1.500 setlinewidth
+[5.55 2.4] 0 setdash
+0.122 0.467 0.706 setrgbcolor
+gsave
+391.1 268.5 56.36 55.35 clipbox
+-1 83.344585 m
+94.13871 83.344484 l
+135.754792 82.753331 l
+146.019644 82.405481 l
+164.623859 81.460975 l
+165.177198 81.376186 l
+179.783139 80.738503 l
+185.300247 80.371796 l
+188.134245 80.22036 l
+203.170588 79.296479 l
+205.632143 79.149223 l
+224.570328 77.768265 l
+226.77125 77.600092 l
+228.448608 77.462163 l
+230.91445 77.246636 l
+233.008593 77.124225 l
+233.715098 77.034688 l
+236.02082 76.838716 l
+236.353698 76.799795 l
+238.996118 76.617479 l
+240.699311 76.451331 l
+244.401718 76.174921 l
+248.785114 75.788137 l
+254.454016 75.295653 l
+256.136934 75.155265 l
+258.822991 74.930922 l
+264.616715 74.523617 l
+275.673574 73.746623 l
+281.059972 73.344154 l
+287.292596 73.034213 l
+289.970576 72.822702 l
+292.578771 72.705196 l
+295.954729 72.464574 l
+321.848312 71.204919 l
+326.767813 71.024288 l
+339.372061 70.472818 l
+343.059556 70.285817 l
+347.182183 70.141163 l
+349.615088 70.04298 l
+422.854697 67.881344 l
+429.701818 67.741168 l
+429.701818 67.741168 l
+stroke
+grestore
+1.000 0.498 0.055 setrgbcolor
+gsave
+391.1 268.5 56.36 55.35 clipbox
+-1 83.853411 m
+97.387985 83.767316 l
+109.081357 83.636629 l
+131.318121 83.134068 l
+142.122898 82.748978 l
+147.129858 82.49116 l
+151.979215 82.294019 l
+162.063395 81.837384 l
+162.32107 81.797162 l
+165.581468 81.643074 l
+169.065659 81.381768 l
+183.416489 80.449786 l
+186.049453 80.260939 l
+189.059245 79.982821 l
+191.289785 79.715129 l
+228.075704 76.73339 l
+238.366245 75.89939 l
+239.692854 75.780281 l
+252.491502 75.018074 l
+255.856693 74.690506 l
+258.405977 74.561421 l
+260.917672 74.365175 l
+264.469047 74.090492 l
+267.561025 73.803524 l
+269.637679 73.666664 l
+273.294531 73.379891 l
+277.792207 73.046912 l
+281.389984 72.869387 l
+285.071731 72.60509 l
+299.343162 71.812738 l
+307.471045 71.370777 l
+339.16662 69.878074 l
+372.976034 68.763555 l
+381.949022 68.528199 l
+383.877494 68.473186 l
+390.008663 68.306095 l
+426.885594 67.557818 l
+426.885594 67.557818 l
+stroke
+grestore
+0.800 setlinewidth
+0 setlinejoin
+2 setlinecap
+[] 0 setdash
+0.000 setgray
+gsave
+56.36 55.352 m
+56.36 323.88 l
+stroke
+grestore
+gsave
+447.48 55.352 m
+447.48 323.88 l
+stroke
+grestore
+gsave
+56.36 55.352 m
+447.48 55.352 l
+stroke
+grestore
+gsave
+56.36 323.88 m
+447.48 323.88 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+0.800 setgray
+gsave
+311.6675 173.162875 m
+440.48 173.162875 l
+441.813333 173.162875 442.48 173.829542 442.48 175.162875 c
+442.48 204.069125 l
+442.48 205.402458 441.813333 206.069125 440.48 206.069125 c
+311.6675 206.069125 l
+310.334167 206.069125 309.6675 205.402458 309.6675 204.069125 c
+309.6675 175.162875 l
+309.6675 173.829542 310.334167 173.162875 311.6675 173.162875 c
+cl
+gsave
+1.000 setgray
+fill
+grestore
+stroke
+grestore
+1.500 setlinewidth
+1 setlinejoin
+2 setlinecap
+[] 0 setdash
+0.122 0.467 0.706 setrgbcolor
+gsave
+313.6675 197.975375 m
+333.6675 197.975375 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 -1.5 m
+0.397805 -1.5 0.77937 -1.341951 1.06066 -1.06066 c
+1.341951 -0.77937 1.5 -0.397805 1.5 0 c
+1.5 0.397805 1.341951 0.77937 1.06066 1.06066 c
+0.77937 1.341951 0.397805 1.5 0 1.5 c
+-0.397805 1.5 -0.77937 1.341951 -1.06066 1.06066 c
+-1.341951 0.77937 -1.5 0.397805 -1.5 0 c
+-1.5 -0.397805 -1.341951 -0.77937 -1.06066 -1.06066 c
+-0.77937 -1.341951 -0.397805 -1.5 0 -1.5 c
+cl
+
+gsave
+0.122 0.467 0.706 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+323.668 197.975 o
+grestore
+0.000 setgray
+gsave
+341.667500 194.475375 translate
+0.000000 rotate
+0.000000 0.000000 m /d glyphshow
+6.347656 0.000000 m /a glyphshow
+12.475586 0.000000 m /t glyphshow
+16.396484 0.000000 m /a glyphshow
+22.524414 0.000000 m /s glyphshow
+27.734375 0.000000 m /e glyphshow
+33.886719 0.000000 m /t glyphshow
+37.807617 0.000000 m /underscore glyphshow
+42.807617 0.000000 m /equal glyphshow
+51.186523 0.000000 m /space glyphshow
+54.365234 0.000000 m /M glyphshow
+62.993164 0.000000 m /M glyphshow
+71.621094 0.000000 m /T glyphshow
+77.729492 0.000000 m /zero glyphshow
+84.091797 0.000000 m /two glyphshow
+90.454102 0.000000 m /zero glyphshow
+grestore
+1.500 setlinewidth
+2 setlinecap
+1.000 0.498 0.055 setrgbcolor
+gsave
+313.6675 183.02225 m
+333.6675 183.02225 l
+stroke
+grestore
+1.000 setlinewidth
+0 setlinecap
+gsave
+/o {
+gsave
+newpath
+translate
+1.0 setlinewidth
+1 setlinejoin
+0 setlinecap
+0 -1.5 m
+0.397805 -1.5 0.77937 -1.341951 1.06066 -1.06066 c
+1.341951 -0.77937 1.5 -0.397805 1.5 0 c
+1.5 0.397805 1.341951 0.77937 1.06066 1.06066 c
+0.77937 1.341951 0.397805 1.5 0 1.5 c
+-0.397805 1.5 -0.77937 1.341951 -1.06066 1.06066 c
+-1.341951 0.77937 -1.5 0.397805 -1.5 0 c
+-1.5 -0.397805 -1.341951 -0.77937 -1.06066 -1.06066 c
+-0.77937 -1.341951 -0.397805 -1.5 0 -1.5 c
+cl
+
+gsave
+1.000 0.498 0.055 setrgbcolor
+fill
+grestore
+stroke
+grestore
+} bind def
+323.668 183.022 o
+grestore
+0.000 setgray
+gsave
+341.667500 179.522250 translate
+0.000000 rotate
+0.000000 0.000000 m /d glyphshow
+6.347656 0.000000 m /a glyphshow
+12.475586 0.000000 m /t glyphshow
+16.396484 0.000000 m /a glyphshow
+22.524414 0.000000 m /s glyphshow
+27.734375 0.000000 m /e glyphshow
+33.886719 0.000000 m /t glyphshow
+37.807617 0.000000 m /underscore glyphshow
+42.807617 0.000000 m /equal glyphshow
+51.186523 0.000000 m /space glyphshow
+54.365234 0.000000 m /M glyphshow
+62.993164 0.000000 m /M glyphshow
+71.621094 0.000000 m /T glyphshow
+77.729492 0.000000 m /zero glyphshow
+84.091797 0.000000 m /one glyphshow
+90.454102 0.000000 m /seven glyphshow
+grestore
+
+end
+showpage
