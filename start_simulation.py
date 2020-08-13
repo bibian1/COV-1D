@@ -25,13 +25,28 @@ sim_id = last_sim + 1#arg 1
 print(sim_id)
 
 N = 3000 #arg 2
-Niter = 15000 #arg 3
+Niter = 6000 #arg 3
 
 N_save_evolution = 10 #arg 4
-N_save_distribution = 100 #arg 5
+N_save_distribution = 1000 #arg 5
 
 density = .25 #arg 6
 integration_type = 'N'  #arg 7
+
+
+
+# initial_size_distribution = 'lognormal' #arg 6
+# grain_size_0 = 1e-5  #arg 9
+# grain_size_std = 1e-5 #arg 10
+# pore_size_0 = 2.0e-5  #arg 11
+# pore_size_std = 2.0e-4 #arg 12
+
+
+
+
+
+
+
 #MMT017
 initial_size_distribution = 'lognormal' #arg 6
 grain_size_0 = 1.8e-4  #arg 9
@@ -48,8 +63,8 @@ pore_size_std = np.sqrt(2.5e-7-pore_size_0**2) #arg 12
 
 density = grain_size_0/(grain_size_0+pore_size_0)
 
-alpha_1 = 1.0  #arg 14
-alpha_2 = 1.0  #arg 15	
+alpha_1 = 0.20  #arg 14
+alpha_2 = 0.20  #arg 15	
 alpha_distribution = 'binary'  #arg 13
 
 

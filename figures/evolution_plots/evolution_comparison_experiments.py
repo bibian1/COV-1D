@@ -22,10 +22,28 @@ import parameter_space as ps
 "include the parameter space module of the simultion"
 sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/')
 
-
-
+experimental_path_to_data = "/Users/quirienkrol/MSU/Projects/coarsening_snow/data/chord_lengths.txt"
+experimental_data = pd.read_csv(experimental_path_to_data ,names = ["file_id", "ice_vol_frac", "mean_cl_ice", "mean_cl_ice_x", "mean_cl_ice_y", "mean_cl_ice_z", "mean_cl_pore", "mean_cl_pore_x", "mean_cl_pore_y", "mean_cl_pore_z", "mean_squared_cl_ice", "mean_squared_cl_ice_x", "mean_squared_cl_ice_y", "mean_squared_cl_ice_z", "mean_squared_cl_pore", "mean_squared_cl_pore_x", "mean_squared_cl_pore_y", "mean_squared_cl_pore_z"])
 "plot for a series of distributions"
+mu1_MMT017_list = np.array(experimental_data[ 1: 50].mean_cl_ice)
+mu1_MMT020_list = np.array(experimental_data[ 52: 95].mean_cl_ice)
+mu1_MMT017 = np.array([float(i) for i in mu1_MMT017_list])
+mu1_MMT020 = np.array([float(i) for i in mu1_MMT020_list])
+print(np.mean(mu1_MMT017))
 
+N_017 = len(mu1_MMT017)
+N_020 = len(mu1_MMT020)
+
+print(N_017,N_020)
+
+dt_017 = 8*60*60.0
+dt_020 = 8*60*60.0*2
+
+time_017 = linspace(0, dt_017*N_017, N_017 )
+time_020 = linspace(0, dt_020*N_020, N_020 )
+plt.figure(2)
+plt.plot(time_017, mu1_MMT017[0]/mu1_MMT017,".", label ="MMT017 exp.")
+# plt.plot(time_020, mu1_MMT020[0]/mu1_MMT020,"*",  label ="MMT020 exp.")
 
 #density variation
 # parameters_sim_list = [.5, .33, .16,.25]
@@ -65,8 +83,15 @@ sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/
 # parameter_name = 'ratio_alphas'
 
 #density variation
-parameters_sim_list = ["MMT020","MMT017"]
-sim_id_list = [138,139]
+# parameters_sim_list = ["MMT017, static alpha = 1","MMT020, static alpha  = 1","MMT017, dyn alpha = .3","MMT020, dyn alpha  = .3","MMT017, dyn alpha = .75","MMT020, dyn alpha  = .75","MMT017, static alpha = .75","MMT017, static alpha  = .75","MMT017, static alpha  = .75","MMT017, static alpha  = .75","MMT017, static alpha  = .75"]
+# sim_id_list = [138,139, 149,148, 150, 151, 159, 160]
+
+parameters_sim_list = ["MMT017, static alpha = 1","MMT017, static alpha  = .8","MMT017, static alpha = .75","MMT017, static alpha  = .7","MMT017, static alpha = .5","MMT017, static alpha  = .3","MMT017, static alpha  = .2"]
+sim_id_list = [138,159,153,162,161,157,163]
+
+# parameters_sim_list = ["MMT020, static alpha = 1","MMT020, static alpha  = .8","MMT020, static alpha = .75","MMT020, static alpha  = .7","MMT020, static alpha = .5","MMT020, static alpha  = .3"]
+# sim_id_list = [139,160,152,154,155,156]
+
 
 plotname = "comp_experiments"
 
@@ -113,18 +138,18 @@ for i in range(len(sim_id_list)):
 
 
 
-	plt.figure(1)
+	plt.figure(2)
 	plt.plot(time, Phi, marker = '.', markersize = 2, label = "dataset = %s"%str(parameters_sim_list[i]) )
 
 
-	plt.figure(2)
+	plt.figure(3)
 	plt.plot(time*mu/tau, Phi,label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 
 
 
 
-	plt.figure(3)
+	plt.figure(4)
 	plt.plot(time*mu/tau, v, marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 plt.gca().set_prop_cycle(None)
@@ -169,7 +194,7 @@ for i in range(len(sim_id_list)):
 
 
 
-	plt.figure(3)
+	plt.figure(4)
 	plt.plot(time*mu/tau, v_std,'--' , markersize = 2)
 
 
@@ -209,11 +234,11 @@ for i in range(len(sim_id_list)):
 	# # plt.plot(x*.1,x**(-3),"--",c = 'k')
 	# # plt.plot(x*1,x**(-3),"--",c = 'k')
 	# # plt.plot(x*10,x**(-3),"--",c = 'k')
-plt.figure(1)
+plt.figure(2)
 plt.legend()
 
-# plt.xscale("log")
-# plt.yscale("log")
+plt.xscale("log")
+plt.yscale("log")
 
 plt.xlabel(r"time  $t$",fontsize = 18)
 plt.ylabel(r"$s/s_0$",fontsize = 18)
@@ -221,7 +246,7 @@ plt.ylabel(r"$s/s_0$",fontsize = 18)
 plt.tight_layout()
 plt.savefig("expPhi_t_decay_sim_%s.eps"%plotname)
 
-plt.figure(2)
+plt.figure(3)
 plt.legend()
 
 # plt.xscale("log")
@@ -234,7 +259,7 @@ plt.tight_layout()
 plt.savefig("expPhi_t_tau_mu_decay_sim_%s.eps"%plotname)
 
 
-plt.figure(3)
+plt.figure(4)
 plt.legend()
 
 plt.xscale("log")

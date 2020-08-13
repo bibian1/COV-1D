@@ -17,12 +17,12 @@ import time
 import sys
 import os
 
-import parameter_space as ps
+
 
 "include the parameter space module of the simultion"
 sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/')
 
-
+import parameter_space as ps
 
 "plot for a series of distributions"
 
@@ -39,21 +39,21 @@ parameter_name = 'density'
 #grainsize standard variation
 
 
-# parameters_sim_list = [1e-7,1e-6, 5e-6, 1e-5, 1.9e-5, 2.4e-5,3.3e-5 ,6.9e-5, 9.7e-5, 2.2e-4 ]
-# sim_id_list = [130, 129, 113, 108, 110, 111 ,112, 125,127, 126]
+parameters_sim_list = [1e-7,1e-6, 5e-6, 1e-5, 1.9e-5, 2.4e-5,3.3e-5 ,6.9e-5, 9.7e-5, 2.2e-4 ]
+sim_id_list = [130, 129, 113, 108, 110, 111 ,112, 125,127, 126]
 
-# plotname = "std_lg_sweep"
+plotname = "std_lg_sweep"
 
-# parameter_name = 'std_lg'
+parameter_name = 'std_lg'
 
-# # #poresize standard variation
+# #poresize standard variation
 
-# parameters_sim_list = [1e-5, 1.9e-5, 3.0e-5, 4.2e-5, 4.8e-5,9.0e-5 ]
-# sim_id_list = [114, 115, 116, 117, 118, 119]
+parameters_sim_list = [2e-6,1e-5, 1.9e-5, 3.0e-5, 4.2e-5, 4.8e-5,9.0e-5 ]
+sim_id_list = [143,114, 115, 116, 117, 118, 119]
 
-# plotname = "std_lp_sweep"
+plotname = "std_lp_sweep"
 
-# parameter_name = 'std_lp'
+parameter_name = 'std_lp'
 
 # # #alpha  variation
 
@@ -114,7 +114,7 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(1)
-	plt.plot(time, Phi, marker = '.', markersize = 2, label = "simulation id = %s"%str(sim_id_list[i]) )
+	plt.plot(time, Phi, marker = '.', markersize = 2, label = parameter_name+ "= %s"%str(parameters_sim_list[i]) )
 
 
 	plt.figure(2)
@@ -125,7 +125,7 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(3)
-	plt.plot(time*mu/tau, v, marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+	plt.plot(time, v, marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 plt.gca().set_prop_cycle(None)
 
@@ -170,7 +170,7 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(3)
-	plt.plot(time*mu/tau, v_std,'--' , markersize = 2)
+	plt.plot(time, v_std,'--' , markersize = 2)
 
 
 
@@ -222,6 +222,9 @@ plt.tight_layout()
 plt.savefig("Phi_t_decay_sim_%s.eps"%plotname)
 
 plt.figure(2)
+x = mu/tau*linspace(1,1e12,1e3)
+plt.plot(x,.044*x**(-1/2),"--",c = 'k')
+
 plt.legend()
 
 plt.xscale("log")
@@ -239,7 +242,7 @@ plt.legend()
 
 plt.xscale("log")
 
-plt.xlabel(r"time  $t\mu/\tau$",fontsize = 18)
+plt.xlabel(r"time  $t$",fontsize = 18)
 plt.ylabel(r"$v$, std($v$) ",fontsize = 18)
 
 plt.tight_layout()
