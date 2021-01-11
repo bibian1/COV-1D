@@ -8,6 +8,7 @@ import colorcet as cc
 
 import seaborn as sns
 import pandas as pd
+import parameter_space as ps
 
 
 plt.close("all")
@@ -19,41 +20,53 @@ import os
 
 
 
-"include the parameter space module of the simultion"
-sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/')
+# "include the parameter space module of the simultion"
+# sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/')
 
-import parameter_space as ps
+# import parameter_space as ps
 
-"plot for a series of distributions"
-
-
-#density variation
-parameters_sim_list = [.5, .33, .16]
-sim_id_list = [107, 108, 109]
-
-plotname = "density_sweep"
-
-parameter_name = 'density'
+# "plot for a series of distributions"
 
 
-#grainsize standard variation
+# #density variation
+# parameters_sim_list = [.5, .33, .16]
+# sim_id_list = [163, 108, 109]
+
+# plotname = "density_sweep"
+
+# parameter_name = 'density'
 
 
-parameters_sim_list = [1e-7,1e-6, 5e-6, 1e-5, 1.9e-5, 2.4e-5,3.3e-5 ,6.9e-5, 9.7e-5, 2.2e-4 ]
-sim_id_list = [130, 129, 113, 108, 110, 111 ,112, 125,127, 126]
+# #grainsize standard variation
 
-plotname = "std_lg_sweep"
 
-parameter_name = 'std_lg'
+# parameters_sim_list = [1e-7,1e-6, 5e-6, 1e-5, 1.9e-5, 2.4e-5,3.3e-5 ,6.9e-5, 9.7e-5, 2.2e-4 ]
+# sim_id_list = [130, 129, 113, 108, 110, 111 ,112, 125,127, 126]
 
-# #poresize standard variation
+# plotname = "std_lg_sweep"
 
-parameters_sim_list = [2e-6,1e-5, 1.9e-5, 3.0e-5, 4.2e-5, 4.8e-5,9.0e-5 ]
-sim_id_list = [143,114, 115, 116, 117, 118, 119]
+# parameter_name = 'std_lg'
 
-plotname = "std_lp_sweep"
+# # #poresize standard variation
 
-parameter_name = 'std_lp'
+# parameters_sim_list = [2e-6,1e-5, 1.9e-5, 3.0e-5, 4.2e-5, 4.8e-5,9.0e-5 ]
+# sim_id_list = [143,114, 115, 116, 117, 118, 119]
+
+# plotname = "std_lp_sweep"
+
+# parameter_name = 'std_lp'
+
+
+parameters_sim_list = [0.2, .2,1,0.1, 0.03,0.01 ]
+sim_id_list = [163,164,165,167,168,166]
+
+plotname = "parameter correction"
+
+parameter_name = 'par_cor'
+
+
+
+
 
 # # #alpha  variation
 
@@ -222,7 +235,7 @@ plt.tight_layout()
 plt.savefig("Phi_t_decay_sim_%s.eps"%plotname)
 
 plt.figure(2)
-x = mu/tau*linspace(1,1e12,1e3)
+x = mu/tau*np.linspace(1,1e12,1e3)
 plt.plot(x,.044*x**(-1/2),"--",c = 'k')
 
 plt.legend()

@@ -63,8 +63,8 @@ pore_size_std = np.sqrt(2.5e-7-pore_size_0**2) #arg 12
 
 density = grain_size_0/(grain_size_0+pore_size_0)
 
-alpha_1 = 0.20  #arg 14
-alpha_2 = 0.20  #arg 15	
+alpha_1 = .03 #arg 14
+alpha_2 = .03  #arg 15	
 alpha_distribution = 'binary'  #arg 13
 
 
