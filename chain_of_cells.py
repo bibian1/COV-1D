@@ -9,69 +9,21 @@ from collections import deque
 import pandas as pd
 import csv
 
-
-
 class Chain():
+	def __init__(self, chain_length = 10 ):
 
-	def __init__(self, chain_length = 10, density = .3, grain_size_0 = 1.0e-5, grain_size_std = 1.0e-6, pore_size_0 = 3.0e-5, pore_size_std = 3.0e-6  ,size_distribution_type = ['uniform'], alpha_distribution = ['uniform', 1e-1,1e-2]):
-
-		
-		self.density = density 
-		self.chain_length  = chain_length
-		self.lg_av = grain_size_0
-		self.lg_std = grain_size_std
-		self.lp_av = pore_size_0
-		self.lp_std = pore_size_std
-
-		self.density = self.lg_av/(self.lg_av+self.lp_av)
-
-		self.system_size = self.chain_length*self.lg_av + self.chain_length*self.lp_av
-		
-		
-		self.list_of_indices = np.arange(self.chain_length) 
-		self.size_distribution_type = size_distribution_type
-
-		self.alpha_distribution_type = alpha_distribution[0]
-		
-		self.index_list = np.array([*range(chain_length)]) #* unpacks a range object
-
+		self.chain_length = chain_length
 		self.dt = 0
 		self.time = 0
-
-		self.cell_size = self.lg_av+self.lp_av
-
-		#to be depricated
-
 		self.integration_type = 'mass'
 
 
+	"methods that belong to the initiation, but can be used for testing too"
 
-		"generating size distrbutions, for now they have the same distribution"
+	def some_random_function(self):
+		print("I don't get it i'm stupid")	
 
-
-		if self.alpha_distribution_type == 'binary':
-			
-			alpha_1 = alpha_distribution[1]
-			alpha_2 = alpha_distribution[2]
-			self.alpha_av = .5*alpha_1+.5*alpha_2
-
-			random_zeros_ones = np.random.randint(0, 2, self.chain_length)
-			self.alpha_distribution = alpha_1*random_zeros_ones + alpha_2*(1-random_zeros_ones)
-		
-		else:
-			self.alpha_distribution_type = 'flat'
-			self.alpha_av = alpha_distribution[1]
-
-			self.alpha_distribution = np.zeros(self.chain_length) + self.alpha_av
-
-
-		# self.system_size = system_size
-		print(self.size_distribution_type)
-
-		self.initiate_size_distribution()
-
-
-
+	def initiate_snowcells(self):
 
 		"initiate snowcell positions "
 		position_x0 = [0]
@@ -114,19 +66,6 @@ class Chain():
 					))
 
 
-		self.compute_velocities()
-		self.compute_growth_rates()
-		self.compute_survival_times()
-
-		self.system_size = sum([o.grain_size for o in self.snow_cells])+sum([o.pore_size for o in self.snow_cells])
-
-
-
-
-	"methods that belong to the initiation, but can be used for testing too"
-
-	def some_random_function(self):
-		print("I don't get it i'm stupid")	
 
 	def compute_velocities( self ):
 
@@ -171,11 +110,7 @@ class Chain():
 		self.cell_positions = position_cells
 
 
-
-
 	"methods that belong to forward integration"
-
-
 
 	def integration_size_conserving(self):
 		"important: redundency is not build in"
@@ -311,10 +246,6 @@ class Chain():
 		self.snow_cells[(k+1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k+1)%self.chain_length].pore_size 
 
 
-
-
-
-
 		"shift all indexes between k and N, and delete snowcell k "
 
 		for i in range((k+1)%self.chain_length , self.chain_length ):
@@ -324,9 +255,7 @@ class Chain():
 		self.snow_cells.pop(k)
 
 		self.chain_length = len(self.snow_cells)
-
-
-			
+		
 
 		"identify new neighbors"
 
@@ -353,10 +282,6 @@ class Chain():
 			i.update_survival_time()
 
 		self.time = self.time+self.dt
-
-
-
-
 
 
 	def save_chain_attributes(self, iteration , path_to_file ):
@@ -406,7 +331,7 @@ class Chain():
 		    writer.writerow([r for r in result_list])
 
 
-	def initiate_size_distribution(self):
+	def initiate_model_size_distributions(self):
 
 		print(self.size_distribution_type)
 		print("aimed grain and pore size ", self.lg_av, self.lp_av)
@@ -464,23 +389,91 @@ class Chain():
 		self.density = self.lg_av/(self.lg_av+self.lp_av)
 
 		print("chain initialized with density ", self.density, "and system_size ", self.system_size )
-
-
-
-
 		print("grain size", self.lg_av, self.lg_std)
 		print("pore size", self.lp_av, self.lp_std)
 
 
+	def __del__(self):
+
+		""" DESTRUCKTOR!!! """
+		pass
+
+class modelChain(Chain):
+
+	def __init__(self, chain_length = 10):
+
+		self.chain_length  = chain_length
+
+		Chain.__init__(self, chain_length = 10)
+
+		self.chain_length  = chain_length
+
+	def setParameters(self, grain_size_0 = 1.0e-5 , grain_size_std = 1.0e-6, pore_size_0 = 3.0e-5, pore_size_std = 3.0e-6  ,size_distribution_type = ['lognormal']):
+
+		self.lg_av = grain_size_0
+		self.lg_std = grain_size_std
+		self.lp_av = pore_size_0
+		self.lp_std = pore_size_std
+		self.density = self.lg_av/(self.lg_av+self.lp_av) #maybe change to icedensity
+
+		self.list_of_indices = np.arange(self.chain_length)
+		self.cell_size = self.lg_av+self.lp_av 
+		self.system_size = self.chain_length*self.lg_av + self.chain_length*self.lp_av
+
+		self.index_list = np.array([*range(self.chain_length)]) 
+		self.size_distribution_type = size_distribution_type
+
+		self.initiate_model_size_distributions()
+
+
+		#set 'fast' kinetics as default. 
+
+		self.alpha_distribution_type = 'uniform'
+		self.alpha_av = 1.0
+		self.alpha_distribution = np.zeros(self.chain_length) + self.alpha_av
+
+		print('kinetics uniform and set to 1.0')
+
+		# build snowcels
+		self.initiate_snowcells()
+		self.system_size = sum([o.grain_size for o in self.snow_cells])+sum([o.pore_size for o in self.snow_cells])
+		
+		# set up the dynamics
+		self.compute_velocities()
+		self.compute_growth_rates()
+		self.compute_survival_times()
+
+		#set integration type "mass" to default. 
+		self.integration_type = 'mass'
 
 
 
+	def setKinetics(self, alpha_distribution_type = 'binary', alpha1 = 1, alpha2 = .1):	
+
+		self.alpha_distribution_type = alpha_distribution_type
+		
+
+		"generating size distrbutions, for now they have the same distribution"
 
 
+		if self.alpha_distribution_type == 'binary':
 
+			self.alpha_av = .5*alpha1+.5*alpha2
 
+		
+			random_zeros_ones = np.random.randint(0, 2, self.chain_length)
+			for i in self.snow_cells:
+				i.attach_coef = alpha1*random_zeros_ones[i.index] + alpha2*(1-random_zeros_ones[i.index])
 
+		if self.alpha_distribution_type == 'uniform':
 
+			self.alpha_av = alpha1
+			for i in self.snow_cells:
+				i.attach_coef = alpha1
+
+		self.compute_velocities()
+		self.compute_growth_rates()
+		self.compute_survival_times()
 
 
 
@@ -489,8 +482,5 @@ class Chain():
 
 		""" DESTRUCKTOR!!! """
 		pass
-
-
-
 
 

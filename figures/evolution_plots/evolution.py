@@ -6,7 +6,6 @@ from matplotlib.cm import ScalarMappable
 import matplotlib
 import colorcet as cc
 
-import seaborn as sns
 import pandas as pd
 import parameter_space as ps
 
@@ -56,9 +55,9 @@ import os
 
 # parameter_name = 'std_lp'
 
+sim_id_list = [  205, 206, 207, 208 ]
+parameters_sim_list = np.zeros(len(sim_id_list))
 
-parameters_sim_list = [0.2, .2,1,0.1, 0.03,0.01 ]
-sim_id_list = [163,164,165,167,168,166]
 
 plotname = "parameter correction"
 
@@ -101,7 +100,10 @@ for i in range(len(sim_id_list)):
 	v_std = np.array(data.sigma_velocity)
 
 	alpha = np.array(data.attach_coeff)
+
+
 	alpha_std = np.array(data.sigma_attach_coeff)
+	parameters_sim_list[i] = alpha[0]
 
 	"substract the first time"
 
@@ -139,6 +141,18 @@ for i in range(len(sim_id_list)):
 
 	plt.figure(3)
 	plt.plot(time, v, marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+
+
+	plt.figure(4)
+	plt.plot(time, lg_std , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+
+
+	plt.figure(5)
+	plt.plot(time, lp_std , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+
+
+	plt.figure(6)
+	plt.plot(time, alpha , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 plt.gca().set_prop_cycle(None)
 
@@ -235,7 +249,7 @@ plt.tight_layout()
 plt.savefig("Phi_t_decay_sim_%s.eps"%plotname)
 
 plt.figure(2)
-x = mu/tau*np.linspace(1,1e12,1e3)
+x = mu/tau*np.linspace(1,int(1e12),int(1e3))
 plt.plot(x,.044*x**(-1/2),"--",c = 'k')
 
 plt.legend()
@@ -260,5 +274,38 @@ plt.ylabel(r"$v$, std($v$) ",fontsize = 18)
 
 plt.tight_layout()
 plt.savefig("velocity_t_mu_tau_sim_%s.eps"%plotname)
+
+plt.figure(4)
+plt.legend()
+
+plt.xscale("log")
+
+plt.xlabel(r"time  $t$",fontsize = 18)
+plt.ylabel(r"$\sigma(\ell_g)$ ",fontsize = 18)
+
+plt.tight_layout()
+plt.savefig("sigma_lg_t_sim_%s.eps"%plotname)
+
+plt.figure(5)
+plt.legend()
+
+plt.xscale("log")
+
+plt.xlabel(r"time  $t$",fontsize = 18)
+plt.ylabel(r"$\sigma(\ell_p)$ ",fontsize = 18)
+
+plt.tight_layout()
+plt.savefig("sigma_lp_t_sim_%s.eps"%plotname)
+
+plt.figure(6)
+plt.legend()
+
+plt.xscale("log")
+
+plt.xlabel(r"time  $t$",fontsize = 18)
+plt.ylabel(r"$\alpha$ ",fontsize = 18)
+
+plt.tight_layout()
+plt.savefig("alpha_lp_t_sim_%s.eps"%plotname)
 
 plt.show()

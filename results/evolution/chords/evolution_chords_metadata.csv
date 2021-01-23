@@ -1,0 +1,2 @@
+sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size, l_g_0, l_g_0_std, dist_type_pore_size, l_p_0, l_p_0_std, dist_type_attach_coeff, alpha_fraction_0, misc
+0,0,0,0.0, N,lognormal,1.0,1.0,lognormal,1.0,1.0,"['binary', 1, 1]",1.0, dummy

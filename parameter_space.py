@@ -9,7 +9,7 @@ T_av = 263 #K
 "average water vapor concentration"
 rho_v_av = 2e-3 #kg/m^3
 rho_i = 917 #kg/m^3
-drho_dT = 1.8e-3 # kg/m^3/K approximately 
+drho_dT = 1.74e-4 # kg/m^3/K approximately see mathematica notebook densities nb to convert into here maybe?
 k_B = 1.38e-23 #m^2/s^2 kg/K, J/K
 "kinetic velocity"
 # v_kin = 3.3e-3 #m/s 
@@ -21,7 +21,7 @@ k_v = 2.4e-2
 k_B = 1.38e-23 #m^2/s^2 kg/K, J/K
 D_v = 2.0e-5 # m^2/s
 d_0 = 9.7e-10 #m
-G = 50 #K/m
+G = 50 #K/mwater
 phi = .3
 
 
