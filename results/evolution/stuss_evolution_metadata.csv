@@ -1,2 +1,0 @@
-sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size,l_g_0, dist_type_pore_size, l_p_0,dist_type_attach_coeff, alpha_fraction_0,misc
-11,10,1,0.3,mass,gamma,1e-05,gamma,1e-05,binary,1.0,test

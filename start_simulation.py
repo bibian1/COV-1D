@@ -28,9 +28,9 @@ N = 3000 #arg 2
 Niter = 6000 #arg 3
 
 N_save_evolution = 10 #arg 4
-N_save_distribution = 1000 #arg 5
+N_save_distribution = 100 #arg 5
 
-density = .25 #arg 6
+density = .28 #arg 6
 integration_type = 'N'  #arg 7
 
 
@@ -63,12 +63,12 @@ pore_size_std = np.sqrt(2.5e-7-pore_size_0**2) #arg 12
 
 density = grain_size_0/(grain_size_0+pore_size_0)
 
-alpha_1 = 1e-3 #arg 14
-alpha_2 = 1e-3  #arg 15	
-alpha_distribution = 'binary'  #arg 13
+alpha_1 = 1 #arg 14
+alpha_2 = 1 #arg 15	
+alpha_distribution = 'uniform'  #arg 13
 
 
-script = '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/main.py'
+script = '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/coarsening_simulations/COV-1D/main.py'
 program = 'python3'
 
 

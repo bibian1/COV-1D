@@ -432,7 +432,7 @@ class modelChain(Chain):
 		self.alpha_av = 1.0
 		self.alpha_distribution = np.zeros(self.chain_length) + self.alpha_av
 
-		print('kinetics uniform and set to 1.0')
+		print('kinetics initially set to uniform 1.0')
 
 		# build snowcels
 		self.initiate_snowcells()
@@ -456,6 +456,7 @@ class modelChain(Chain):
 		"generating size distrbutions, for now they have the same distribution"
 
 
+
 		if self.alpha_distribution_type == 'binary':
 
 			self.alpha_av = .5*alpha1+.5*alpha2
@@ -471,9 +472,25 @@ class modelChain(Chain):
 			for i in self.snow_cells:
 				i.attach_coef = alpha1
 
+		if self.alpha_distribution_type == 'orientation':
+
+			angles = np.random.uniform(0,2.0*np.pi, self.chain_length)
+
+			self.alpha_av = alpha1
+			for i in self.snow_cells:
+				i.attach_coef = alpha1*abs(np.sin(angles[i.index]))
+
+
+			self.alpha_av = np.mean([o.attach_coef for o in self.snow_cells])
+			
+
+
+
 		self.compute_velocities()
 		self.compute_growth_rates()
 		self.compute_survival_times()
+
+		print("set Kinetics to ", self.alpha_distribution_type, "with averages ", self.alpha_av)
 
 
 

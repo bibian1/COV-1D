@@ -1,2 +1,0 @@
-'sim_id', 'chainlength', 'N_iter', 'density', 'integration_type', 'dist_type_grain_size','l_g_0', 'dist_type_pore_size', l_p_0','dist_type_attach_coeff', 'alpha_fraction_0' ,'misc'
-0, 100, 10, 0.3, 'N', 'gamma', 1e-5 ,'gamma', 2.3e-5, 'uniform', '1.0', 'test' 

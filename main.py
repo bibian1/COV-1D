@@ -43,20 +43,20 @@ pore_size_0 = float(argv[11])
 pore_size_std = float(argv[12])
 
 
-alpha_distribution = [argv[13],float(argv[14]),float(argv[15])]
+alpha_distribution, alpha_1, alpha_2 = [argv[13],float(argv[14]),float(argv[15])]
 print("alphas are ", alpha_distribution[1],alpha_distribution[2])
 
-alpha_1 = alpha_distribution[1]
-alpha_2 = alpha_distribution[2]
+
 misc = "parameterspace"
 
 
 "building the chain of snow cells"
 my_chain =modelChain(N)
-my_chain.some_random_function()
+# my_chain.some_random_function()
 my_chain.setParameters(grain_size_0, grain_size_std, pore_size_0, pore_size_std ,size_distribution )
-my_chain.setKinetics('uniform', alpha_1)
+my_chain.setKinetics(alpha_distribution, alpha_1)
 
+print("alphas reset" )
 
 
 grain_size_0 = my_chain.lg_av

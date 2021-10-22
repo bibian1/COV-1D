@@ -55,7 +55,7 @@ import os
 
 # parameter_name = 'std_lp'
 
-sim_id_list = [  205, 206, 207, 208 ]
+sim_id_list = [ 224,225, 226, 227, 228, 233]
 parameters_sim_list = np.zeros(len(sim_id_list))
 
 
