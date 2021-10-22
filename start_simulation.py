@@ -63,12 +63,13 @@ pore_size_std = np.sqrt(2.5e-7-pore_size_0**2) #arg 12
 
 density = grain_size_0/(grain_size_0+pore_size_0)
 
-alpha_1 = 1 #arg 14
-alpha_2 = 1 #arg 15	
-alpha_distribution = 'uniform'  #arg 13
+alpha_1 = .01 #arg 14
+alpha_2 = .01 #arg 15	
+alpha_distribution = 'orientation'  #arg 13
 
 
 script = '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/coarsening_simulations/COV-1D/main.py'
+script = 'main.py'
 program = 'python3'
 
 
@@ -90,7 +91,7 @@ arg_script_list =[script, str(sim_id), str(N), str(Niter), str(N_save_evolution)
 
 print(arg_script)
 print(program+ " " +script+ " " + arg_script)
-sp.run(arg_script_list)
+os.system(program+ " " +script+ " " + arg_script)
 
 
 
