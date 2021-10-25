@@ -24,7 +24,7 @@ sim_id = last_sim + 1#arg 1
 
 print(sim_id)
 
-N = 3000 #arg 2
+N = 2000 #arg 2
 Niter = 6000 #arg 3
 
 N_save_evolution = 10 #arg 4

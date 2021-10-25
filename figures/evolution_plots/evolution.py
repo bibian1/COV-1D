@@ -56,6 +56,8 @@ import os
 # parameter_name = 'std_lp'
 
 sim_id_list = [ 224,225, 226, 227, 228, 233]
+sim_id_list = np.arange(240,248,1)
+
 parameters_sim_list = np.zeros(len(sim_id_list))
 
 
@@ -250,7 +252,7 @@ plt.savefig("Phi_t_decay_sim_%s.eps"%plotname)
 
 plt.figure(2)
 x = mu/tau*np.linspace(1,int(1e12),int(1e3))
-plt.plot(x,.044*x**(-1/2),"--",c = 'k')
+plt.plot(x,.0025*x**(-1/2),"--",c = 'k')
 
 plt.legend()
 

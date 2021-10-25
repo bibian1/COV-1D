@@ -2,7 +2,7 @@
 from sys import argv
 import numpy as np
 
-import seaborn as sns
+# import seaborn as sns
 import parameter_space as ps
 import pandas as pd
 
@@ -14,7 +14,7 @@ import time
 import sys
 import os
 
-
+os.environ["NO_PROXY"]="*"
 
 
 start_t = time.time()
@@ -44,7 +44,7 @@ pore_size_std = float(argv[12])
 
 
 alpha_distribution, alpha_1, alpha_2 = [argv[13],float(argv[14]),float(argv[15])]
-print("alphas are ", alpha_distribution[1],alpha_distribution[2])
+print("alphas are ", alpha_1,alpha_2)
 
 
 misc = "parameterspace"
