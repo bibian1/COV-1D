@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 import matplotlib
 import colorcet as cc
-
+from matplotlib import colors
 import pandas as pd
 import parameter_space as ps
 
@@ -56,7 +56,7 @@ import os
 # parameter_name = 'std_lp'
 
 sim_id_list = [ 224,225, 226, 227, 228, 233]
-sim_id_list = np.arange(240,248,1)
+sim_id_list = np.arange(308,329,1)
 
 parameters_sim_list = np.zeros(len(sim_id_list))
 
@@ -131,11 +131,18 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(1)
-	plt.plot(time, Phi, marker = '.', markersize = 2, label = parameter_name+ "= %s"%str(parameters_sim_list[i]) )
+	plt.scatter(time, Phi,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
+	plt.clim(0.00001, 1) 
+	plt.xlim([1e5,1e15])  
 
 
 	plt.figure(2)
-	plt.plot(time*mu/tau, Phi,label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+	plt.scatter(time*mu/tau, Phi,s = v_std/1000,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
+	# plt.clim(0.00001, 1) 
+	plt.xlim([1e-6,1e1])  
+	
+
+	# plt.plot(time/tau, Phi,label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 
 
@@ -155,6 +162,9 @@ for i in range(len(sim_id_list)):
 
 	plt.figure(6)
 	plt.plot(time, alpha , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+
+
+
 
 plt.gca().set_prop_cycle(None)
 
@@ -201,45 +211,9 @@ for i in range(len(sim_id_list)):
 	plt.figure(3)
 	plt.plot(time, v_std,'--' , markersize = 2)
 
-
-
-	# plt.figure(4)
-	# plt.plot(time/tau, Phi_std)
-	# # plt.plot(time/tau, Phi_p, "-.")
-
-	# plt.xscale("log")
-	# plt.yscale("log")
-	# plt.figure(4)
-	# plt.xlabel(r"time  $t/\tau$",fontsize = 18)
-	# plt.ylabel(r"$\sigma(s)/\sigma{s}_0$",fontsize = 18)
-
-	# plt.tight_layout()
-	# plt.savefig("Phi_std_t_decay_sim_id%s.eps"%str(sim_id))
-	# plt.xlim([0,1e8])
-	# plt.ylim([.5e-4,1.1])
-
-	# plt.figure(5)
-	# plt.plot(time/tau*mu,Phi, label = "%s"%str(sim_id))
-	# plt.xlabel(r"time $t \mu/\tau$",fontsize = 18)
-	# plt.ylabel(r"$s/s0$",fontsize = 18)
-	# plt.xscale("log")
-	# plt.yscale("log")
-	# # plt.figure(2)
-	# # x = linspace(1,5e5,1e3)
-	# # plt.plot(x*.5,x**(-1),"--",c = 'grey')
-	# # plt.plot(x*1.5,x**(-1),"--",c = 'grey')
-	# # plt.plot(x*3.5,x**(-1),"--",c = 'grey')
-	# # plt.plot(x*0.03,x**(-1/2),"--",c = 'k')
-	# # plt.plot(x*1.5,x**(-1/2),"--",c = 'k')
-	# # plt.plot(x*3.5,x**(-1/2),"--",c = 'k')
-	# # plt.plot(x*.01,x**(-2),"--",c = 'k')
-	# # plt.plot(x*.1,x**(-2),"--",c = 'k')
-	# # plt.plot(x*1,x**(-2),"--",c = 'k')
-	# # plt.plot(x*.1,x**(-3),"--",c = 'k')
-	# # plt.plot(x*1,x**(-3),"--",c = 'k')
 	# # plt.plot(x*10,x**(-3),"--",c = 'k')
 plt.figure(1)
-plt.legend()
+# plt.legend()
 
 plt.xscale("log")
 plt.yscale("log")
@@ -251,10 +225,16 @@ plt.tight_layout()
 plt.savefig("Phi_t_decay_sim_%s.eps"%plotname)
 
 plt.figure(2)
-x = mu/tau*np.linspace(1,int(1e12),int(1e3))
-plt.plot(x,.0025*x**(-1/2),"--",c = 'k')
-
-plt.legend()
+x = mu/tau*np.linspace(1e8,int(1e15),int(1e3))
+# plt.plot(x,.0025*x**(-1/2),"--",c = 'k', alpha = .5)
+# plt.plot(x,.005*x**(-1/2),"--",c = 'k', alpha = .5)
+# plt.plot(x,.01*x**(-1/2),"--",c = 'k', alpha = .5)
+# plt.plot(x,.05*x**(-1/2),"--",c = 'k', alpha = .5)
+# plt.plot(x,.1*x**(-1/2),"--",c = 'k', alpha = .5)
+# plt.plot(x,.1*x**(-1),"--",c = 'k', alpha = .5)
+# plt.ylim([.05,1.1])
+# plt.xlim([1e-8,20])
+# plt.legend()
 
 plt.xscale("log")
 plt.yscale("log")
@@ -267,7 +247,7 @@ plt.savefig("Phi_t_tau_mu_decay_sim_%s.eps"%plotname)
 
 
 plt.figure(3)
-plt.legend()
+# plt.legend()
 
 plt.xscale("log")
 
@@ -306,6 +286,7 @@ plt.xscale("log")
 
 plt.xlabel(r"time  $t$",fontsize = 18)
 plt.ylabel(r"$\alpha$ ",fontsize = 18)
+plt.yscale("log")
 
 plt.tight_layout()
 plt.savefig("alpha_lp_t_sim_%s.eps"%plotname)
