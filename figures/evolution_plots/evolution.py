@@ -131,14 +131,16 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(1)
-	plt.scatter(time, Phi,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
+	plt.scatter(time, Phi,c = alpha, cmap = 'spectral',norm=colors.LogNorm())
+
 	plt.clim(0.00001, 1) 
 	plt.xlim([1e5,1e15])  
 
 
 	plt.figure(2)
-	plt.scatter(time*mu/tau, Phi,s = v_std/1000,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
-	# plt.clim(0.00001, 1) 
+	plt.scatter(time*mu/tau, Phi,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
+	# plt.scatter(time*mu/tau, Phi,s = v_std/1000,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
+	plt.clim(0.00001, 1) 
 	plt.xlim([1e-6,1e1])  
 	
 
@@ -162,6 +164,10 @@ for i in range(len(sim_id_list)):
 
 	plt.figure(6)
 	plt.plot(time, alpha , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
+
+
+	plt.figure(7)
+	plt.plot(time/tau, Phi , marker = ".", label = parameter_name+ "= %s"%str(parameters_sim_list[i]))
 
 
 
@@ -287,6 +293,16 @@ plt.xscale("log")
 plt.xlabel(r"time  $t$",fontsize = 18)
 plt.ylabel(r"$\alpha$ ",fontsize = 18)
 plt.yscale("log")
+
+
+plt.figure(7)
+
+
+plt.xscale("log")
+plt.yscale("log")
+plt.xlabel(r"time  $t$",fontsize = 18)
+plt.ylabel(r"$s/s_0$ ",fontsize = 18)
+
 
 plt.tight_layout()
 plt.savefig("alpha_lp_t_sim_%s.eps"%plotname)
