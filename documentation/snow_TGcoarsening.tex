@@ -1,0 +1,231 @@
+\documentclass[10pt]{article}
+
+\usepackage{hyperref}
+\usepackage{bm}
+
+\usepackage{authblk}
+%\documentclass[aps,pre,amsmath,amssymb,showpacs,amsfonts, preprint]{revtex4}
+%\documentclass[aps,pre,amsmath,amssymb,showpacs,amsfonts, reprint]{revtex4}
+\usepackage{epsfig}
+
+\usepackage{graphics}
+\usepackage{epstopdf}
+\usepackage{color}
+\usepackage{amsmath}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% \usepackage{geometry} % Required for adjusting page dimensions
+\usepackage{amsmath}
+\usepackage{graphicx}
+%\longindentation=0pt % Un-commenting this line will push the closing "Sincerely," to the left of the page
+
+% \geometry{
+% 	paper=a4paper, % Change to letterpaper for US letter
+% 	top=3cm, % Top margin
+% 	bottom=1.5cm, % Bottom margin
+% 	left=2.5cm, % Left margin
+% 	right=2.5cm, % Right margin
+% 	%showframe, % Uncomment to show how the type block is set on the page
+% }
+
+
+
+\usepackage{float}
+\usepackage[left=3.9cm,right=3.9cm,top=3cm,bottom=3cm,includeheadfoot,a4paper]{geometry}
+% \usepackage[T1]{fontenc} % Output font encoding for international characters
+% \usepackage[utf8]{inputenc} % Required for inputting international characters
+
+% \usepackage{stix} % Use the Stix font by default
+
+\usepackage{microtype} % Improve justification
+\usepackage{xcolor}
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+
+
+
+
+
+
+
+% \usepackage[outdir=figures/]{epstopdf}
+\graphicspath{{figures/}{../figures/local_constitutative_laws/}}
+
+\usepackage{epstopdf}
+
+\newcommand{\unit}[1]{\ensuremath{\, \mathrm{#1}}}
+\newcommand{\markred}[1]{\textcolor{red}{#1}}
+%\newcommand{\markcyan}[1]{\textcolor{cyan}{#1}}
+\newcommand{\markblue}[1]{\textcolor{blue}{#1}}
+%\newcommand{\markgreen}[1]{\textcolor{magenta}{#1}}
+
+\begin{document}
+
+\title{Coarsening in snow}
+\author[1,3]{Quirine Krol}
+\author[2]{Alex Hansen}
+\author[3]{Henning Loewe}
+
+\affil[1]{Subzero laboratory, MSU, Bozeman}
+\affil[2]{Porelab, NTNU, Trondheim}
+\affil[3]{Swiss Federal Institute for Forest, Snow and Landscape Research WSL}
+
+
+
+
+
+\maketitle
+
+\begin{abstract}
+{\textit{Hypothesis}}
+Coarsening of snow crystals in a snowpack in environmental conditions is poorly understood. Although non-isothermal coarsening is widely observed, a physics based origin has not been found hitherto. The main thermodynamic driver is however believed to be environmentally controlled temperature gradients. Instead of zooming in to finer scales and understanding the precise mechanism of crystal growth, we try to find the origin by assessing various physics mechanisms at the microscale in a coarse grained manner. We hypothesis that the precise shape of the crystal that changes due to collective recrystallization in the snowpack is in fact not the origin of why certain grains grow at the expanse of others. We propose a 1D toy-model that includes solving the coupled heat and mass balance equations. Hereby we show that a purely diffusion dominated mass transport does not lead to coarsening. We show that Including a distribution of grains with varying kinetic growth coeffients, based on the orientation of the underlying crystallographic lattice, shows 2 non-trivial coarsening mechanisms: Ice mass is continuously redistributed because of varying crystal growth rates. The fist is based on a mean field approximation, where the mean growth rate of a grain is given by the deviation of the kinetic coefficient of the mean, leading to collisions i.e. merging of grains. The second is based on the expectation of variance of kinetic coefficients of the neighboring grains. This mechanism leads to selective growth and shrinking of the grains, leading to annihilation of the shrinking grains yielding effective growth for the growing grains. Last we investigated the effect of possible partition of grains into a finite number of crystals with different orientation. 
+
+The various obtained coarsening rates and mechanisms are compared to experimental data sets. The various mechanisms are compared to time series of chord-length distributions where we could identify that both of the mechanisms are at work simultaneously to a certain degree...
+
+
+
+\end{abstract}
+\section{Introduction}
+In contrast to the human perception of being a cold substance, snow is actually a `hot' material
+from a physical point of view. In typical terrestrial environments for temperatures in the range
+$-30^{\circ}\,\rm{C}$ to $0^{\circ}C$, the homologous temperature $T_h = T /Tm$ (i.e. the ratio of the temperature to
+the melting temperature in Kelvin) ranges from $0.9$ to $1.0.$ This means that snow is always
+very close to its melting temperature, far from equilibrium and prone to structural changes at
+short times.
+
+After snowfall, fresh snow consists of aggregated precipitation particles formed in the atmosphere.
+Depending on the temperature and water vapor concentration of the environment, the initial
+structure of snowflakes varies considerably from columnar or needle like shapes to highly
+dendritic structures \cite{nakaya_snow_1954}. Once fallen on the earth's surface, snow
+immediately sinters into a highly-connected, heterogeneous material consisting of an aggregate
+of mono-crystalline particles. The hexagonal and plate-like structures, a clear signature of the
+underlying crystal orientation, rapidly disappear and cannot be visually discerned anymore. The
+heterogeneous material of new (dry) snow can have very low density, even below $50\,\rm{kg m}^{-3}$ Over time, the microstructure changes due to recrystallization and gravitational compaction, resulting in higher densities of up to $500 \rm{kg}$ for seasonal snow. The temporal variability of snow microstructure yields a wide spread in its mechanical, optical and thermal macroscopic properties.
+
+The most significant progress of relating the dynamics of microstructural properties to pore-scale mass transport has been made for isothermal metamorphism. Isothermal metamorphism has been studied thoroughly both from experimental \cite{flin_threedimensional_2004,kaempfer_observation_2007} and theoretical points of view \cite{adams_model_1982,legagneux_mean_2005,flanner_linking_2006}. All studies relate to, at least from the phenomenology, to the so called process of Ostwald ripening \cite{ratke_growth_2002}. Ostwald ripening is characterized by the growth of the average size of a collection of particles that interact by vapor diffusion and growth with or without attachment kinetics. 
+
+Modelling such a process remains challenging. Recently ... have proposed a rigorous model for the decay of SSA or the averaged interface area $s$. Assuming the interface is only moving with $v_n$ due to crystallization (no displacement), the rate equation reads
+
+\begin{equation}
+	\dot{s} = 2 s \overline{v_nH},
+\end{equation}
+with $H$ the mean curvature of the interface. Although remarkably simple, one needs a model for the interface velocity $v_n$ and $H$. 
+
+As $v_n$ is presently problematic to measure, the most simple growthlaw that is presently partly confirmed is given by the local temperature gradient in the vincinity of the interface
+
+\begin{equation}
+	v_n =A(T) \left. \boldsymbol{\nabla}T\cdot\boldsymbol{n} \right|_+
+\end{equation}
+with $+$ referring to the approaching limit of the temperature gradient in the pore space. A little thought experiment with reversing the macroscopic temperature gradient would have the opposite effect. By experiments this has been contradicted, even alternating temperature gradient experiments yield an irreversible process. 
+
+Also if we measure this growthlaw, and compare left and right hand side of equation ... we see no agreement. 
+
+Experimental data for $\dot{s}$ are shown in figure. Her we have plotted the interface velocity of both upward facing and downward facing surfaces. This figure shows that both sublimation and deposition surfaces are following the same coarsening rates in the beginning and only slight differences can be seen after a certain time. 
+
+\begin{figure}
+\includegraphics[height = 6 cm]{figures/ssa_decay_outlook.png}
+\includegraphics[height = 6 cm]{figures/ssa_rates.eps}	
+\caption{Left: Decay of SSA for upward (mainly sublimation) and downward facing (mainly depositing) surfaces. Right: Measured (lefthand side of eq. ) rates and modeled (righthand side of eq. ).}
+\end{figure}
+
+We know that competition for vapor, dictated by local temperature gradients, between larger and smaller grains cannot be a reasonable explanation for the coarsening rates. Experimental data for SSA decay during (alternating) temperature gradient experiments suggest that the decay is coupled to an {\bf{irreversible process}}. The data suggest that the decay is not infinite and can even have positive rates after cup crystals or depthhoar has been fully developed. \cite{}
+
+\begin{itemize}
+	\item Image analysis challenges. 
+	\item Visual indications for crystal-lattice based growth rates. 
+\end{itemize}
+
+
+\section{Theoretical Considerations}
+\subsection{Diffusion versus Kinetic crystal growth}
+Snow metamorphism is driven by coupled transport of heat and mass. A common starting point for modeling is a description in terms of stationary, coupled diffusion equations at the pore scale with appropriate boundary conditions at the ice–vapor interface. In common environmental conditions the change in geometry due to crystal growth is relatively small compared to the time the diffusion field adjusts. This is due to relatively small Peclet number $p=\tau_{\rm{diff}}/\tau_{\rm{growth}}\sim 10^{-7}$ \cite{} the stationary approach is justified, i.e. solving the static heat water vapor diffusion
+
+\begin{equation}
+\boldsymbol{\nabla}^2\rho_{\rm{v}} = 0,
+\end{equation}
+This equation can be solved for simple geometries, such as spheres, spheroids and double plates. Crystal growth can be diffusion or kinetic in nature \cite{librecht,}. The first boundary condition is given by mass conservation at the interface
+
+
+\begin{equation}
+(\rho_{\rm{i}}-\rho_{\rm{v}})v^{D}_n=-D_{\rm{v}}\vec{\nabla}{\rho_{\rm{v}}}\cdot\vec{n}
+\end{equation}
+The second boundary condition depends on the type of crystal growth. 
+For diffusion limited growth the vapor density at the interface is given by its saturated value $\rho_v = \rho_{v,s}(T)$. In this case the interface velocity is given by  the local temperature gradient $v_n =  A\left.\boldsymbol{\nabla} T\cdot\boldsymbol{n}\right|_+$ with $A = D_v \partial \rho_{v,s}/\partial T$. Although usually the assumption is that crystal growth in natural conditions in a snowpack are diffusion limited, visual signs of facets and depth hoar crystals \cite{fierz} appear when temperature gradient conditions persist. These phenomena are usually a sign of kinetic growth. In this case the boundary condition changes to a Robin boundary condition, the Hertz-Knudsen formula
+
+
+\begin{align*}
+\rho_{\rm{i}}v_n(x)=&D_v\alpha(x)\frac{(\rho_{\rm{v}}(x)-\rho_{\rm{v,s}}(T(x)))}{\rho_{\rm{v,s}}(T(x))}\\
+\end{align*}
+
+with $\alpha$ the sublimation/deposition coefficient, which can be dependent on the underlying basal or prism face of the ice crystal. This coefficient has been the topic of crystal growth in atmospheric conditions and studies have pointed out that it depends highly on the super saturation. For cases natural to snow this coefficient is rather unknown, but can be assumed to be much smaller. Where for diffusion limited growth the solution of the water vapor mass transport is directly coupled to the solution of the heat equation $\boldsymbol{\nabla}^2 T = 0$, the solution of kinetic growth is generally unknown. 
+\subsection{Solving in 1D}
+In one dimension it is however possible to solve the coupled equations independently. Given two crystal interfaces with distance $\nu$ and independent crystallographic orientation resulting in two alpha's $\alpha_{1,2}$, see Fig. In this case the solution of both heat and vapor mass diffusion is linear in distance. 
+\begin{figure}[h!]
+\centering
+\includegraphics[height = 5.5 cm]{figures/pore_ice_scheme.eps}~~~
+\includegraphics[height = 6 cm]{figures/linear_pore.eps}
+\caption{\emph{\label{Geometry1}Double plate geometry. }}
+\end{figure}
+The solution for the interface is given by
+\begin{equation}
+v_n=\pm v^D_n\frac{1}{1+f}.
+\end{equation}
+
+with $f$ given by 
+\begin{equation}
+	f = \frac{D_{\rm{v}}}{\nu}\left(\frac{\rho_{\rm{v,s}}(T_1)}{\alpha_1}+\frac{\rho_{\rm{v,s}}(T_2)}{\alpha_2}\right)
+\end{equation}
+
+A few important observations: 
+\begin{itemize}
+	\item The interface velocity is maximal for the diffusion limited case, and kinetic growth is lowering the slope of the vertical gradient of the water vapor concentration. 
+	\item Obviously, in one dimension, by mass conservation, the two interface velocities are equal in magnitude, and therefor also symmetric in the values for $\alpha_1$ and $\alpha_2$.
+	\item The correction to the diffusion velocity is dependent on size. The larger the size, the closer to diffusion limited growth. 
+	\item Since the velocities of the interfaces are equal it means that the distance between two grains remains constant. 
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[height = 6.5 cm]{figures/velocity_diagram.eps}
+\caption{\emph{\label{Geometry1}Summary velocity profile in one dimension }}
+\end{figure}
+
+\subsection{Chain of grains and voids}
+When we concatenate a series of grains and pores, the local temperature gradient in the pore spaces and grains is constant and given by the effective conductivity, 
+
+\begin{equation}
+	\boldsymbol{q} = - k_{\rm{eff}}\, \overline{\boldsymbol{\nabla}\,T}
+\end{equation}
+
+with the expression for the effective conductivity for serial resistors 
+\begin{equation}
+	k_{\rm{eff}} =  \left[\frac{\phi_{\rm{i}} k_{\rm{i}} + \phi_ik_{\rm{v}}}{k_{\rm{i}}k_{\rm{v}}}\right]^{-1}
+\end{equation}
+
+As a consequence it is straight forward to calculate that there are only two local temperature gradients present, 
+\begin{equation}
+	\left(\frac{\partial T}{\partial z}\right)_{\rm{i}} = \frac{k_{\rm{eff}}}{k_{\rm{i}}} \overline{\boldsymbol{\nabla}\,T},~~~~~~\left(\frac{\partial T}{\partial z}\right)_{\rm{v}} = \frac{k_{\rm{eff}}}{k_{\rm{v}}} \overline{\boldsymbol{\nabla}\,T},
+\end{equation}
+
+\section{Methods}
+
+\section{Results}
+
+
+
+
+\section{Discussion}
+\begin{itemize}
+	\item The applicability of the 1D model in 3D is bound by the assumption that the solution of the vapor flux is similar, in the mathematical sense, with the solution of the local temperature gradient. Only the boundary conditions are not similar to the boundary conditions of the heat flux. The division in two values of local temperature gradients is clearly not warranted by the dataset MMT020 and MMT017. This isn't necessarily problematic. The most concern lies within the non-linearity of the temperature gradient along the stream lines of local TG, since this indicates that the heat flow is often diverging and converging, in other words, there is much interaction between neighboring grains. 
+\end{itemize}
+
+
+\footnotesize{
+\bibliography{library.bib}
+}
+
+\end{document}
+
+
