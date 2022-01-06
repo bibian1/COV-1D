@@ -185,8 +185,7 @@ class Chain():
 
 
 		for i in self.snow_cells:
-			j = i.index
-			i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
+			i.neighbors = [(i.index+1)%self.chain_length,(i.index-1)%self.chain_length,(i.index-2)%self.chain_length]
 
 		for i in self.snow_cells :
 			

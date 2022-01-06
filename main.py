@@ -13,6 +13,11 @@ from snow_cells import SnowCell
 import time
 import sys
 import os
+import faulthandler
+
+faulthandler.enable()
+
+
 
 os.environ["NO_PROXY"]="*"
 
