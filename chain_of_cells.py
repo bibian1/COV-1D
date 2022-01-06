@@ -71,7 +71,8 @@ class Chain():
 
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
-			nb2 = i.neighbors[1]
+			# nb2 = i.neighbors[1]
+			nb2 = (i.index+1)%self.chain_length
 			alpha_i_min_1 = self.snow_cells[nb2].attach_coef
 			i.update_velocity( alpha_i_min_1 )
 
@@ -80,7 +81,8 @@ class Chain():
 
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
-			nb1 = i.neighbors[2]
+			# nb1 = i.neighbors[2]
+			nb1 = (i.index-2)%self.chain_length
 			v_nb1 = self.snow_cells[nb1].velocity
 
 			i.update_growth_rate( v_nb1 )
@@ -184,32 +186,40 @@ class Chain():
 		"identify new neighbors"
 
 
-		for i in self.snow_cells:
-			i.neighbors = [(i.index+1)%self.chain_length,(i.index-1)%self.chain_length,(i.index-2)%self.chain_length]
+		# for i in self.snow_cells:
+		# 	i.neighbors[0] = (i.index+1)%self.chain_length
+		# 	i.neighbors[1] = (i.index-1)%self.chain_length
+		# 	i.neighbors[2] = (i.index-2)%self.chain_length
 
 		for i in self.snow_cells :
 			
 
 			if i.index == (k-1)%self.chain_length or (k)%self.chain_length or (k+1)%self.chain_length:
 
-				nb2_i = int(i.neighbors[1])
+				# nb2_i = int(i.neighbors[1])
+				nb2_i = (i.index-1)%self.chain_length
+
 
 				v2 = self.snow_cells[nb2_i].attach_coef
 				i.update_velocity(v2)
 
-				nb1_i = int(i.neighbors[0])
+				# nb1_i = int(i.neighbors[0])
+				nb1_i = (i.index+1)%self.chain_length
+
 				v1 = self.snow_cells[nb1_i].velocity
 
 				i.update_growth_rate(v1)
 
 			if i.index == (s-1)%self.chain_length or (s)%self.chain_length or (s+1)%self.chain_length:
 
-				nb2_i = int(i.neighbors[1])
+				# nb2_i = int(i.neighbors[1])
+				nb2_i = (i.index-1)%self.chain_length
 
 				v2 = self.snow_cells[nb2_i].attach_coef
 				i.update_velocity(v2)
 
-				nb1_i = int(i.neighbors[0])
+				# nb1_i = int(i.neighbors[0])
+				nb1_i = (i.index+1)%self.chain_length
 				v1 = self.snow_cells[nb1_i].velocity
 
 				i.update_growth_rate(v1)
@@ -259,21 +269,26 @@ class Chain():
 		"identify new neighbors"
 
 
-		for i in self.snow_cells:
-			j = i.index
-			i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
+		# for i in self.snow_cells:
+		# 	j = i.index
+		# 	i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
 
 		for i in self.snow_cells :
 			
 
 			if i.index == (k-1)%self.chain_length or (k)%self.chain_length or (k+1)%self.chain_length:
 
-				nb2_i = int(i.neighbors[1])
+				# nb2_i = int(i.neighbors[1])
+				nb2_i = (i.index-1)%self.chain_length
+
+
 
 				v2 = self.snow_cells[nb2_i].attach_coef
 				i.update_velocity(v2)
 
-				nb1_i = int(i.neighbors[0])
+				# nb1_i = int(i.neighbors[0])
+				nb1_i = (i.index+1)%self.chain_length
+
 				v1 = self.snow_cells[nb1_i].velocity
 
 				i.update_growth_rate(v1)
