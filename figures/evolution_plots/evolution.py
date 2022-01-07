@@ -18,45 +18,9 @@ import sys
 import os
 
 
-
-# "include the parameter space module of the simultion"
-# sys.path.insert(1, '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/COV1D/COV-1D/')
-
-# import parameter_space as ps
-
-# "plot for a series of distributions"
-
-
-# #density variation
-# parameters_sim_list = [.5, .33, .16]
-# sim_id_list = [163, 108, 109]
-
-# plotname = "density_sweep"
-
-# parameter_name = 'density'
-
-
-# #grainsize standard variation
-
-
-# parameters_sim_list = [1e-7,1e-6, 5e-6, 1e-5, 1.9e-5, 2.4e-5,3.3e-5 ,6.9e-5, 9.7e-5, 2.2e-4 ]
-# sim_id_list = [130, 129, 113, 108, 110, 111 ,112, 125,127, 126]
-
-# plotname = "std_lg_sweep"
-
-# parameter_name = 'std_lg'
-
-# # #poresize standard variation
-
-# parameters_sim_list = [2e-6,1e-5, 1.9e-5, 3.0e-5, 4.2e-5, 4.8e-5,9.0e-5 ]
-# sim_id_list = [143,114, 115, 116, 117, 118, 119]
-
-# plotname = "std_lp_sweep"
-
-# parameter_name = 'std_lp'
-
-sim_id_list = [ 224,225, 226, 227, 228, 233]
-sim_id_list = np.arange(308,329,1)
+sim_id_list = [427,428,430, 432, 433]
+sim_id_list = np.arange(443,455,1)
+sim_id_list = np.arange(522,532,1)
 
 parameters_sim_list = np.zeros(len(sim_id_list))
 
@@ -64,27 +28,6 @@ parameters_sim_list = np.zeros(len(sim_id_list))
 plotname = "parameter correction"
 
 parameter_name = 'par_cor'
-
-
-
-
-
-# # #alpha  variation
-
-# parameters_sim_list = [1, .1, .01, .001]
-# sim_id_list = [121, 122, 123, 124]
-
-# plotname = "alpha_ratio_sweep"
-
-# parameter_name = 'ratio_alphas'
-
-#density variation
-# parameters_sim_list = ["MMT020","MMT017"]
-# sim_id_list = [132,133]
-
-# plotname = "comp_experiments"
-
-# parameter_name = 'dataset_'
 
 
 for i in range(len(sim_id_list)):
@@ -131,10 +74,10 @@ for i in range(len(sim_id_list)):
 
 
 	plt.figure(1)
-	plt.scatter(time, Phi,c = alpha, cmap = 'spectral',norm=colors.LogNorm())
+	plt.scatter(time, Phi,c = alpha, cmap = 'YlGnBu',norm=colors.LogNorm())
 
 	plt.clim(0.00001, 1) 
-	plt.xlim([1e5,1e15])  
+	plt.xlim([1e4,1e10])  
 
 
 	plt.figure(2)

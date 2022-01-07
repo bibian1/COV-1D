@@ -59,7 +59,7 @@ misc = "parameterspace"
 my_chain =modelChain(N)
 # my_chain.some_random_function()
 my_chain.setParameters(grain_size_0, grain_size_std, pore_size_0, pore_size_std ,size_distribution )
-my_chain.setKinetics(alpha_distribution, alpha_1)
+my_chain.setKinetics(alpha_distribution, alpha_1, alpha_2)
 
 print("alphas reset" )
 
@@ -79,7 +79,7 @@ last_entry = metadata.index[-1]
 last_sim = metadata['sim_id'][last_entry]
 sim_id = last_sim +1#arg 1
 
-new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1/alpha_2, misc]
+new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
 metadata.loc[last_entry+1] = new_metadata
 metadata.to_csv(metadata_file, index = False)
 

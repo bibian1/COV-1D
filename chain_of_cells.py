@@ -42,16 +42,16 @@ class Chain():
 
 		self.total_size = sum(self.pore_size_distribution)+sum(self.grain_size_distribution)
 		
-		"initiate snow cells neighbors "
+		# "initiate snow cells neighbors "
 
-		neighbor_1 = (self.index_list+1)%self.chain_length
-		neighbor_2 = (self.index_list-1)%self.chain_length
-		neighbor_3 = (self.index_list-2)%self.chain_length
+		# neighbor_1 = (self.index_list+1)%self.chain_length
+		# neighbor_2 = (self.index_list-1)%self.chain_length
+		# neighbor_3 = (self.index_list-2)%self.chain_length
 
-		self.neighbors = []
+		# self.neighbors = []
 
-		for i in self.index_list:
-			self.neighbors.append([neighbor_1[i],neighbor_2[i],neighbor_3[i]])
+		# for i in self.index_list:
+		# 	self.neighbors.append([neighbor_1[i],neighbor_2[i],neighbor_3[i]])
 
 		"initiate snow cells neighbors "
 
@@ -62,7 +62,6 @@ class Chain():
 					pore_size = self.pore_size_distribution[i],\
 					grain_size = self.grain_size_distribution[i],\
 					attach_coef = self.alpha_distribution[i],\
-					neighbors = self.neighbors[i],\
 					))
 
 
@@ -72,9 +71,9 @@ class Chain():
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
 			# nb2 = i.neighbors[1]
-			nb2 = (i.index+1)%self.chain_length
-			alpha_i_min_1 = self.snow_cells[nb2].attach_coef
-			i.update_velocity( alpha_i_min_1 )
+			nb1 = (i.index+1)%self.chain_length
+			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
+			i.update_velocity( alpha_i_plus_1 )
 
 
 	def compute_growth_rates( self ):
@@ -82,10 +81,10 @@ class Chain():
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
 			# nb1 = i.neighbors[2]
-			nb1 = (i.index-2)%self.chain_length
-			v_nb1 = self.snow_cells[nb1].velocity
+			nb2 = (i.index-1)%self.chain_length
+			v_nb2 = self.snow_cells[nb2].velocity
 
-			i.update_growth_rate( v_nb1 )
+			i.update_growth_rate( v_nb2 )
 
 	def compute_survival_times( self ):
 
@@ -93,6 +92,7 @@ class Chain():
 
 			i.update_survival_time()
 
+	"cell position should be depricated"
 	def update_cell_position( self ):
 
 		position_cells = []
@@ -117,11 +117,15 @@ class Chain():
 	def integration_size_conserving(self):
 		"important: redundency is not build in"
 
+
+
 		"define the integration time by finding the smallest survival time of negative survival times."
 		survival_times = [o.survival_time for o in self.snow_cells]
 
 		"the growing grains have postive survival times and therefore are assigned 'nan', see snow_cells.update_survival_time()"
 		self.dt = abs(np.nanmax(survival_times))
+
+		# print(self.dt)
 
 		"INTEGRATION OF GRAIN SIZE"
 
@@ -132,40 +136,57 @@ class Chain():
 
 		"define index k"
 		k = np.where(survival_times == -self.dt)[0][0]
-		"new cell insertion point"
+
+		# print("kill cell", k ,"size ",self.snow_cells[k].growth_rate*self.dt,"rate", self.snow_cells[k].growth_rate,self.snow_cells[k].survival_time)
+
+
+
+		"new cell insertion point s"
 		s = np.random.randint(0, self.chain_length)
 
 		while s == k:
 			s = np.random.randint(0, self.chain_length)
+
+
+		# print(k,s)
+		# for i in self.snow_cells :
+		# 	print(i.index, i.grain_size, i.growth_rate, i.survival_time)
 				
 
-		"add pore size k to index k+1"
-		self.snow_cells[(k+1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k+1)%self.chain_length].pore_size 
+		"add pore size k to index k-1"
+		self.snow_cells[(k-1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k-1)%self.chain_length].pore_size 
 
 
 
-		"new cell attributes k"
+
+		"new cell attributes s assigned temporarily to snow cell k"
 
 		#five random indexes
-		p1,p2,q1,q2,r = np.random.randint(0, self.chain_length, size = 5)	
+		p1,p2,q1,q2,r1,r2 = np.random.randint(0, self.chain_length, size = 6)	
 		
 		#sample from present attributes distributions
 		self.snow_cells[k].pore_size =  .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
 		self.snow_cells[k].grain_size = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
-		self.snow_cells[k].attach_coef = self.snow_cells[r].attach_coef
-		
+		self.snow_cells[k].attach_coef = .5*(self.snow_cells[r1].attach_coef+self.snow_cells[r2].attach_coef)
 		
 
 		self.snow_cells[k].index = s
 
+		#test double index 
+
+		# print(k,s)
+		# for i in self.snow_cells :
+		# 	print(i.index, i.grain_size, i.growth_rate, i.survival_time)
+
 		"set snowcell k attributes to s"
 
 
-		self.snow_cells.insert(s, self.snow_cells[k])
+		# self.snow_cells.insert(s, self.snow_cells[k])
 
 
 		"shift all indexes between k and s -1, and delete snowcell k "
-		if k <= s:
+		if k < s:
+			self.snow_cells.insert(s, self.snow_cells[k])
 
 			for i in range(k+1 , s+1 ):
 				self.snow_cells[i].index = self.snow_cells[i].index - 1 
@@ -177,13 +198,20 @@ class Chain():
 
 
 		if s < k:
+			self.snow_cells.insert(s, self.snow_cells[k])
 			for i in range(s+1, k+1):
 				self.snow_cells[i].index = self.snow_cells[i].index + 1 
 
 			
 			self.snow_cells.pop(k+1)
 
-		"identify new neighbors"
+		#test double index 
+
+		# print(k,s)
+		# for i in self.snow_cells :
+		# 	print(i.index, i.grain_size, i.growth_rate, i.survival_time)
+
+
 
 
 		# for i in self.snow_cells:
@@ -191,46 +219,41 @@ class Chain():
 		# 	i.neighbors[1] = (i.index-1)%self.chain_length
 		# 	i.neighbors[2] = (i.index-2)%self.chain_length
 
+
+		#update velocities for k-1,k,k+1 and s-1,s,s+1
+
+		list_indices = set(np.array([k-1,k,k+1,s-1,s,s+1]))
+
+
 		for i in self.snow_cells :
-			
 
-			if i.index == (k-1)%self.chain_length or (k)%self.chain_length or (k+1)%self.chain_length:
+			if i.index in list_indices:
+				nb1 = (i.index+1)%self.chain_length
+				a1 = self.snow_cells[nb1].attach_coef
+				i.update_velocity(a1)
 
-				# nb2_i = int(i.neighbors[1])
-				nb2_i = (i.index-1)%self.chain_length
+		for i in self.snow_cells:
 
+			if i.index in list_indices:
+				nb2 = (i.index-1)%self.chain_length
+				vmin = self.snow_cells[nb2].velocity
+				i.update_growth_rate(vmin)
 
-				v2 = self.snow_cells[nb2_i].attach_coef
-				i.update_velocity(v2)
-
-				# nb1_i = int(i.neighbors[0])
-				nb1_i = (i.index+1)%self.chain_length
-
-				v1 = self.snow_cells[nb1_i].velocity
-
-				i.update_growth_rate(v1)
-
-			if i.index == (s-1)%self.chain_length or (s)%self.chain_length or (s+1)%self.chain_length:
-
-				# nb2_i = int(i.neighbors[1])
-				nb2_i = (i.index-1)%self.chain_length
-
-				v2 = self.snow_cells[nb2_i].attach_coef
-				i.update_velocity(v2)
-
-				# nb1_i = int(i.neighbors[0])
-				nb1_i = (i.index+1)%self.chain_length
-				v1 = self.snow_cells[nb1_i].velocity
-
-				i.update_growth_rate(v1)
-
+		for i in self.snow_cells:
 			i.update_survival_time()
+
+
+
 
 		self.time = self.time+self.dt
 
 
+
+
+
+
 	def integration_mass_conserving(self):
-		"important: redundency is not build in"
+		"depracated!!! important: redundency is not build in"
 
 		"define the integration time by finding the smallest survival time of negative survival times."
 		survival_times = [o.survival_time for o in self.snow_cells]

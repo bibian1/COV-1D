@@ -25,9 +25,9 @@ sim_id = last_sim + 1#arg 1
 print(sim_id)
 
 N = 3000 #arg 2
-Niter = 20000 #arg 3
+Niter = 30000 #arg 3
 
-N_save_evolution = 100 #arg 4
+N_save_evolution = 10 #arg 4
 N_save_distribution = 200 #arg 5
 
 density = .28 #arg 6
@@ -66,6 +66,8 @@ density = grain_size_0/(grain_size_0+pore_size_0)
 alpha_1 = 1 #arg 14
 alpha_2 = 1 #arg 15	
 alpha_distribution = 'orientation'  #arg 13
+alpha_distribution = 'uniform'  #arg 13
+alpha_distribution = 'binary'  #arg 13
 
 
 script = '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/coarsening_simulations/COV-1D/main.py'
@@ -74,6 +76,9 @@ program = 'python3'
 
 
 alphas = [1, .5, .1,.05,.01, .005, .001, .0005, .0001, .00005, .00001 ]
+alphas = [1.0, 0.5 ]
+alpha_2 =  1e-5
+
 
 for i in alphas:
 

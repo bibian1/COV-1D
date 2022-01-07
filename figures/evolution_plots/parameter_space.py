@@ -9,7 +9,7 @@ T_av = 263 #K
 "average water vapor concentration"
 rho_v_av = 2e-3 #kg/m^3
 rho_i = 917 #kg/m^3
-drho_dT = 1.8e-3 # kg/m^3/K approximately 
+drho_dT = 1.74e-4 # kg/m^3/K approximately see mathematica notebook densities nb to convert into here maybe?
 k_B = 1.38e-23 #m^2/s^2 kg/K, J/K
 "kinetic velocity"
 # v_kin = 3.3e-3 #m/s 
@@ -48,6 +48,5 @@ def set_k_v(a):
 
 def set_density(a):
 	phi = a
-
 
 
