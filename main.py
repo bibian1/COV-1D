@@ -72,25 +72,42 @@ pore_size_std = my_chain.lp_std
 
 
 "supply metadata for bookkeeping"
-metadata_file ="results/evolution/evolution_metadata.csv"
-metadata = pd.read_csv(metadata_file)
 
+result_dir = "../../simulation_output/"
+#create when it does not yet exist
+os.makedirs(result_dir, exist_ok=True)
+
+metadata_file ="results/evolution/evolution_metadata.csv"
+
+"create when it does not yet exist"
+with open(metadata_file, "a", newline="") as f:
+    writer = csv.writer(f)
+
+    if not file_exists:
+        writer.writerow(["sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size, l_g_0, l_g_0_std, dist_type_pore_size, l_p_0, l_p_0_std, dist_type_attach_coeff, alpha_fraction_0, misc"])  # header
+        writer.writerow(["100,0,0,0.0, N,lognormal,1.0,1.0,lognormal,1.0,1.0,"['binary', 1, 1]",1.0, dummy"])  # A Dummy SIMULATION FILE, not an actual simullation
+
+
+
+"check last simulation number entry, produce new simulatino id"
+metadata = pd.read_csv(metadata_file)
 last_entry = metadata.index[-1]
 last_sim = metadata['sim_id'][last_entry]
 sim_id = last_sim +1#arg 1
 
+"create new metadata based on input"
 new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
 metadata.loc[last_entry+1] = new_metadata
 metadata.to_csv(metadata_file, index = False)
 
 
 "results file evolution data"
+results_file_evolution_data = result_dir+"results/evolution/evolution_metadata_sim_id_%s.csv"%sim_id
 
-results_file_evolution_data = "results/evolution/evolution_metadata_sim_id_%s.csv"%sim_id
 
 "result distributions"
 
-results_dir_distribution = "results/distributions_size_dynamics/simid_" +str(sim_id)
+results_dir_distribution = result_dir + "results/distributions_size_dynamics/simid_" +str(sim_id)
 if not os.path.exists(results_dir_distribution):
         os.makedirs(results_dir_distribution)
 results_file_distribution = results_dir_distribution + "/simid_" +str(sim_id) + "_distr_"
