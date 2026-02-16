@@ -1,0 +1,637 @@
+
+
+
+\documentclass[10pt]{article}
+
+\usepackage{hyperref}
+\usepackage{bm}
+
+\usepackage{authblk}
+%\documentclass[aps,pre,amsmath,amssymb,showpacs,amsfonts, preprint]{revtex4}
+%\documentclass[aps,pre,amsmath,amssymb,showpacs,amsfonts, reprint]{revtex4}
+\usepackage{epsfig}
+
+\usepackage{graphics}
+\usepackage{epstopdf}
+\usepackage{color}
+\usepackage{amsmath}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% \usepackage{geometry} % Required for adjusting page dimensions
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+
+\usepackage{tabularx}
+
+
+
+
+
+\usepackage{float}
+\usepackage[left=3.9cm,right=3.9cm,top=3cm,bottom=3cm,includeheadfoot,a4paper]{geometry}
+
+
+
+
+\usepackage{microtype} % Improve justification
+\usepackage{xcolor}
+\usepackage{natbib}
+\bibliographystyle{abbrvnat}
+
+
+
+\usepackage{epstopdf}
+
+\newcommand{\unit}[1]{\ensuremath{\, \mathrm{#1}}}
+\newcommand{\markred}[1]{\textcolor{red}{#1}}
+%\newcommand{\markcyan}[1]{\textcolor{cyan}{#1}}
+\newcommand{\markblue}[1]{\textcolor{blue}{#1}}
+\newcommand{\markorange}[1]{\textcolor{orange}{#1}}
+%\newcommand{\markgreen}[1]{\textcolor{magenta}{#1}}
+\colorlet{shadecolor}{gray!40}
+\newcommand{\markgrey}[1]{\colorlet{shadecolor}{gray!40}{#1}}
+
+\begin{document}
+
+
+
+
+
+
+\title{Coarsening mechanisms in snow: Valuable lessons from a 1D toy-model}
+\author[1,3]{Quirine Krol}
+\author[2]{Alex Hansen}
+\author[3]{Henning Loewe}
+
+\affil[1]{Subzero laboratory, MSU, Bozeman}
+\affil[2]{Porelab, NTNU, Trondheim}
+\affil[3]{Swiss Federal Institute for Forest, Snow and Landscape Research WSL}
+
+
+
+
+
+\maketitle
+
+\begin{abstract}
+{\textit{Hypothesis}}
+Coarsening of snow crystals in a snowpack in environmental conditions is poorly understood. Although non-isothermal coarsening is widely observed, a physics based origin has not been found hitherto. The main thermodynamic driver is however believed to be environmentally controlled temperature gradients. Instead of zooming in to finer scales and understanding the precise mechanism of crystal growth, we try to find the origin by assessing various physics mechanisms at the microscale in a coarse grained manner. We hypothesis that the precise shape of the crystal that changes due to collective recrystallization in the snowpack is in fact not the origin of why certain grains grow at the expanse of others. We propose a 1D toy-model that includes solving the coupled heat and mass balance equations. Hereby we show that a purely diffusion dominated mass transport does not lead to coarsening. We show that Including a distribution of grains with varying kinetic growth coeffients, based on the orientation of the underlying crystallographic lattice, shows 2 non-trivial coarsening mechanisms: Ice mass is continuously redistributed because of varying crystal growth rates. The fist is driven by a size dependancy of the crystal growth leading to annihilation of grains. The second is driven by the variance in attachement kinetics of the ice-air interfaces. This two mechanism leads to selective growth of grains. (Last we investigated the effect of possible partition of grains into a finite number of crystals with different orientation) 
+
+The various obtained coarsening rates and mechanisms are compared to experimental data sets. The various mechanisms are compared to time series of chord-length distributions where we could identify that both of the mechanisms are at work simultaneously to a certain degree...
+
+
+
+\end{abstract}
+\section{Introduction}
+% In contrast to the human perception of being a cold substance, snow is actually a `hot' material
+% from a physical point of view. In typical terrestrial environments for temperatures in the range
+% $-30^{\circ}\,\rm{C}$ to $0^{\circ}C$, the homologous temperature $T_h = T /Tm$ (i.e. the ratio of the temperature to
+% the melting temperature in Kelvin) ranges from $0.9$ to $1.0.$ This means that snow is always
+% very close to its melting temperature, far from equilibrium and prone to structural changes at
+% short times.
+
+% After snowfall, fresh snow consists of aggregated precipitation particles formed in the atmosphere.
+% Depending on the temperature and water vapor concentration of the environment, the initial
+% structure of snowflakes varies considerably from columnar or needle like shapes to highly
+% dendritic structures \cite{nakaya_snow_1954}. Once fallen on the earth's surface, snow
+% immediately sinters into a highly-connected, heterogeneous material consisting of an aggregate
+% of mono-crystalline particles. The hexagonal and plate-like structures, a clear signature of the
+% underlying crystal orientation, rapidly disappear and cannot be visually discerned anymore. The
+% heterogeneous material of new (dry) snow can have very low density, even below $50\,\rm{kg m}^{-3}$ Over time, the microstructure changes due to recrystallization and gravitational compaction, resulting in higher densities of up to $500 \rm{kg}$ for seasonal snow. The temporal variability of snow microstructure yields a wide spread in its mechanical, optical and thermal macroscopic properties.
+
+% The most significant progress of relating the dynamics of microstructural properties to pore-scale mass transport has been made for isothermal metamorphism. Isothermal metamorphism has been studied thoroughly both from experimental \cite{flin_threedimensional_2004,kaempfer_observation_2007} and theoretical points of view \cite{adams_model_1982,legagneux_mean_2005,flanner_linking_2006}. All studies relate to, at least from the phenomenology, to the so called process of Ostwald ripening \cite{ratke_growth_2002}. Ostwald ripening is characterized by the growth of the average size of a collection of particles that interact by vapor diffusion and growth with or without attachment kinetics. 
+
+% Modelling such a process remains challenging. Recently ... have proposed a rigorous model for the decay of SSA or the averaged interface area $s$. Assuming the interface is only moving with $v_n$ due to crystallization (no displacement), the rate equation reads
+
+% \begin{equation}
+% 	\dot{s} = 2 s \overline{v_nH},
+% \end{equation}
+% with $H$ the mean curvature of the interface. Although remarkably simple, one needs a model for the interface velocity $v_n$ and $H$. 
+
+% As $v_n$ is presently problematic to measure, the most simple growthlaw that is presently partly confirmed is given by the local temperature gradient in the vincinity of the interface
+
+% \begin{equation}
+% 	v_n =A(T) \left. \boldsymbol{\nabla}T\cdot\boldsymbol{n} \right|_+
+% \end{equation}
+% with $+$ referring to the approaching limit of the temperature gradient in the pore space. A little thought experiment with reversing the macroscopic temperature gradient would have the opposite effect. By experiments this has been contradicted, even alternating temperature gradient experiments yield an irreversible process. 
+
+% Also if we measure this growthlaw, and compare left and right hand side of equation ... we see no agreement. 
+
+% Experimental data for $\dot{s}$ are shown in figure. Her we have plotted the interface velocity of both upward facing and downward facing surfaces. This figure shows that both sublimation and deposition surfaces are following the same coarsening rates in the beginning and only slight differences can be seen after a certain time. 
+
+% \begin{figure}
+% \includegraphics[height = 6 cm]{figures/ssa_decay_outlook.png}
+% \includegraphics[height = 6 cm]{figures/ssa_rates.eps}	
+% \caption{Left: Decay of SSA for upward (mainly sublimation) and downward facing (mainly depositing) surfaces. Right: Measured (lefthand side of eq. ) rates and modeled (righthand side of eq. ).}
+% \end{figure}
+
+% We know that competition for vapor, dictated by local temperature gradients, between larger and smaller grains cannot be a reasonable explanation for the coarsening rates. Experimental data for SSA decay during (alternating) temperature gradient experiments suggest that the decay is coupled to an {\bf{irreversible process}}. The data suggest that the decay is not infinite and can even have positive rates after cup crystals or depthhoar has been fully developed.\cite{fierz_international_2009}
+
+% \begin{itemize}
+% 	\item Image analysis challenges. 
+% 	\item Visual indications for crystal-lattice based growth rates. 
+% \end{itemize}
+
+
+\section{Theoretical Considerations}
+\subsection{Diffusion versus Kinetic crystal growth}
+Snow metamorphism is driven by coupled transport of heat and mass. A common starting point for modeling is a description in terms of stationary, coupled diffusion equations at the pore scale with appropriate boundary conditions at the ice–vapor interface. In common environmental conditions the change in geometry due to crystal growth is relatively small compared to the time the diffusion field adjusts. This is due to relatively small Peclet number $p=\tau_{\rm{diff}}/\tau_{\rm{growth}}\sim 10^{-7}$ \cite{} the stationary approach is justified, i.e. solving the static heat water vapor diffusion, \cite{kaempfer_phase-field_2009,calonne_numerical_2011}
+
+\begin{equation}
+\boldsymbol{\nabla}^2\rho_{\rm{v}} = 0,
+\end{equation}
+This equation can be solved for simple geometries, such as spheres, spheroids and double plates. Crystal growth can be diffusion or kinetic in nature \cite{}. The first boundary condition is given by mass conservation at the interface
+
+
+\begin{equation}
+(\rho_{\rm{i}}-\rho_{\rm{v}})v_n=D_{\rm{v}}\vec{\nabla}{\rho_{\rm{v}}}\cdot\vec{n}
+\end{equation}
+The second boundary condition depends on the type of crystal growth. 
+For diffusion limited growth the vapor density at the interface is given by its saturated value $\rho_v = \rho_{v,s}(T)$. In this case the interface velocity is given by  the local temperature gradient $v_n =  A\left.\boldsymbol{\nabla} T\cdot\boldsymbol{n}\right|_+$ with $A = D_v \partial \rho_{v,s}/\partial T$. Although usually the assumption is that crystal growth in natural conditions in a snowpack are diffusion limited, visual signs of facets and depth hoar crystals \cite{fierz} appear when temperature gradient conditions persist. These phenomena are usually a sign of kinetic growth. In this case the boundary condition changes to a Robin boundary condition, the Hertz-Knudsen formula 
+
+
+\begin{align*}
+\rho_{\rm{i}}v_n(x)=&\alpha v_{\rm{kin}}(x)\frac{(\rho_{\rm{v}}(x)-\rho_{\rm{v,s}}(T(x)))}{\rho_{\rm{v,s}}(T(x))}\\
+\end{align*}
+
+with $\alpha$ the sublimation/deposition coefficient, which can be dependent on the underlying basal or prism face of the ice crystal. This coefficient has been the topic of crystal growth in atmospheric conditions and studies have pointed out that it depends highly on the super saturation. For cases natural to snow this coefficient is rather unknown, but some estimates assign a value to $\alpha$ between $10^{-3}$ and $10^{-1}$. Where for diffusion limited growth the solution of the water vapor mass transport is directly coupled to the solution of the heat equation $\boldsymbol{\nabla}^2 T = 0$, the solution of kinetic growth is generally unknown. 
+\subsection{Solving in 1D}
+In one dimension it is however possible to solve the coupled equations independently. Given two crystal interfaces with distance $\nu$ and independent crystallographic orientation resulting in two alpha's $\alpha_{1,2}$, see Fig. In this case the solution of both heat and vapor mass diffusion is linear in distance. 
+\begin{figure}[h!]
+\centering
+\includegraphics[height = 5.5 cm]{figures/pore_ice_scheme.eps}~~~
+\includegraphics[height = 6 cm]{figures/linear_pore.eps}
+\caption{\emph{\label{Geometry1}Double plate geometry. }}
+\end{figure}
+The solution for the interface velocity for the double plate geometry seperated by distance $\lambda$,is given by
+\begin{equation}\label{eq:kinetic_velocity}
+v_n=\pm v^D_n\,\frac{1}{1+f}.
+\end{equation}
+
+with $f$ given by 
+\begin{equation}
+	f = \frac{D_{\rm{v}}}{\lambda v_{\rm{kin}}\rho_{\rm{i}}}\left(\frac{\rho_{\rm{v,s}}(T_1)}{\alpha_1}+\frac{\rho_{\rm{v,s}}(T_2)}{\alpha_2}\right)
+\end{equation}
+
+A few important observations:
+\begin{itemize}
+	\item The interface velocity is maximal for the diffusion limited case, and kinetic growth is lowering the slope of the vertical gradient of the water vapor concentration. 
+	\item Obviously, in one dimension, by mass conservation, the two interface velocities are equal in magnitude, and therefor also symmetric in the values for $\alpha_1$ and $\alpha_2$.
+	\item The correction to the diffusion velocity is dependent on size. The larger the size, the closer to diffusion limited growth. 
+	\item Since the velocities of the interfaces are equal it means that the distance between two grains remains constant. 
+	\item With values of $\alpha = 10^{-1}$ leads to a correction factor of in the order of a few percents, however, when $\alpha = 10^{-3}$, $f$ is of order $1$ and the reduction factor is therefore more than 50\%, see Table \ref{tab:coeff}.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[height = 6.5 cm]{figures/velocity_diagram.eps}
+\caption{\emph{\label{Geometry1}Summary velocity profile in one dimension }}
+\end{figure}
+
+
+
+
+
+\subsection{Chain of grains and voids}
+When we concatenate a series of grains and pores, the local temperature gradient in the pore spaces and grains is constant and given by the effective conductivity, 
+
+\begin{equation}
+	\boldsymbol{q} = - k_{\rm{eff}}\, \overline{\boldsymbol{\nabla}\,T}
+\end{equation}
+
+with the expression for the effective conductivity for serial resistors 	
+\begin{equation}\label{eq:k_eff}
+	k_{\rm{eff}} =  \left[\frac{\phi_{\rm{i}} k_{\rm{i}} + \phi_ik_{\rm{v}}}{k_{\rm{i}}k_{\rm{v}}}\right]^{-1}
+\end{equation}
+
+As a consequence it is straight forward to calculate that there are only two local temperature gradients present, 
+\begin{equation}
+	\left(\frac{\partial T}{\partial z}\right)_{\rm{i}} = \frac{k_{\rm{eff}}}{k_{\rm{i}}} \overline{\boldsymbol{\nabla}\,T},~~~~~~\left(\frac{\partial T}{\partial z}\right)_{\rm{v}} = \frac{k_{\rm{eff}}}{k_{\rm{v}}} \overline{\boldsymbol{\nabla}\,T},
+\end{equation}
+
+The goal of a 1D model is to investigate the dependence of coarsening rates as a function of the chord lengths and the attachement kinetics. In the 1D model diffusion limited growth does not cause a decay in spericif surface area, or an increase in grain size, since the interface velocities only depend on the mean gradient of the REV. 
+
+\begin{equation}
+	v_n = v^D_n = \frac{k_{\rm{eff}}}{k_{\rm{v}}}\,  \overline{\boldsymbol{\nabla} T} \,D_v \frac{ \partial \rho_{v,s}}{\partial T}
+\end{equation}
+
+This result is analytical and can therefore serve as a benchmark for the code. 
+
+Though experiment: Say we only allow for one value of $\alpha$ for each grain. This means that Eq.\eqref{eq:kinetic_velocity} has only one independent parameter the distance $\lambda$, meaning that smaller pores mover with lower velocities than larger pores. Small pores are slow and have a high chance to be merged with a pore with higher velocity, deleting the grain in between resulting in an even larger grain with higher velocity. One would expect that this is an never ending story, but key is that its a non-linear relation, meaning that the larger the grains the closer one is to the diffusion limited growth, which means that coarsening will slow down. The question for this model is therefore, for which value of $\alpha$ and which distribution of sizes do we get close to diffusion limited growth. 
+
+
+\subsection{Evolution of mean grain size, dynamics of grains and voids}
+
+
+We start by defining the pore volume fraction and the mean of the pore sizes $\ell^p$ and mean grain sizes $\ell^g$
+
+
+\begin{equation}
+	\phi = \frac{1}{L}\sum_i\ell^g_i, ~~~ \left<\ell^g\right> =\frac{1}{N}\sum_i \ell^g_i
+\end{equation}
+
+The averaged pore sizes $\ell^p$
+The probability distribution function (PDF) $f(\ell)$ and cumulative distribution function (CDF) $F(\ell)$ is going to play a crucial role in the evolution of the averaged size $\left<\ell(t)\right>$.
+
+Given a constant attachment kinetics coefficient, $\alpha\rightarrow 1$, the PDF for the velocity is given by $f(\ell)$, by inference of `the law of the  unconscious statistician'.  
+The average of the velocities is given by 
+\begin{equation}
+	\overline{v} = \int v(\ell) f(\ell)\,d\ell, ~~~ \ell^-:=\ell^*\frac{\overline{v}}{1-\overline{v}}
+\end{equation}
+and the probability of finding negative growth rates is then given by $F(\ell<\ell^-)$ and positive growth rates $1-F(\ell<\ell^-)$
+
+
+The time derivative of the number of grains given a constant system size $L$ is therefore given by 
+
+\begin{equation}
+	\frac{d}{dt}N(t) = \frac{ F(\ell<\ell^-) N(t)}{t^*} -\frac{\left(1-F(\ell<\ell^-)\right)L}{N^2}\sum_i v_i-v_{i+1}
+\end{equation}
+
+
+
+The time derivative of the mean grain size is given by
+\begin{equation}
+	\frac{d}{dt}\frac{1}{N}\sum_i l_i = -\frac{1}{N^2}\sum_i v_i-v_{i+1}
+\end{equation}
+
+
+
+Assuming that $v_i$ and $v_{i+1}$ are given by eq.~\eqref{eq:kinetic_velocity} and consecutive pores are independent from each other, we can write
+
+\begin{equation}
+	\frac{d}{dt}\frac{1}{N}\sum_i l_i = -\frac{1}{N^2} \sqrt{\rm{var}(v)}
+\end{equation}
+
+Further assuming that $v(l^{-1})$ we can estimate the variance of $v$ by 
+\begin{equation}
+\rm{var}(v) = -v_0^2{\ell^*}^2\left[\left<\ell^{-2}\right>-\left<\ell^{-1}\right>^2\right]
+\end{equation}
+If we can further assume that $f(\ell)$ is lognormal distributed, the moments, also the negative ones, can be written down analytically, yielding
+
+\begin{eqnarray}
+ 	\rm{var}(v) = & -v_0^2{\ell^*}^2\left[\left<\ell^{-2}\right>-\left<\ell^{-1}\right>^2\right]\\
+ 	=& v_0^2{\ell^*}^2\left[\left<\ell\right>^2\beta(f(\sigma, \mu)) \right]
+ \end{eqnarray} 
+
+
+
+\section{Methods}
+\subsection{Description of variables}
+To set up a Collision Of Voids in 1 Dimension (running title: COV-1D) we need a suitable set of parameters, for which we can investigate the influence of size and kinetics on the average size evolution over time. 
+Introducing finite kinetics into the chain of grains and pores. In one dimension, the distances between the grains given by $\lambda_i$remain constant and have position $x_i$ and move in opposite direction of the direction of water vapor flux with velocity  $v_i$given by Eq.\eqref{eq:kinetic_velocity}. The grains have length $l_i$ which can grow or shrink in size when there is a difference in velocity of the neighboring pores $i$ and $i+1$. When grains are shrinking they can disappear, effectively merging two neighboring pores. 
+
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.95\textwidth]{figures/pore_attributes_scheme.eps}
+	\caption{Schematics of the model}
+	\label{fig: pore attributes}
+\end{figure}
+
+
+Some simplifications can be made for a first trial. Although the ambient temperature gradient of a snow sample is large enough to drive water vapor transport, we can assume that a statistical representative snow sample is small enough to assume that for all pores $\rho_{\rm{v,s}}(T^{+/-}) \approx \rho_{\rm{v,s}}(\overline{T})$ which simplifies the model significantly, since local temperatures do not have to be computed locally. The velocities of the pores depends on first order only the local temperature gradient, which is only defined by the vapor phase in Eq.~\eqref{fig:label}. The influence of temperature on the super saturation has an influence on the pore velocities, but it introduces small uniform increase in the velocity with height. Since we are interested at coarsening at smaller scales and the influence of local kinetics it is justified to make this assumption. Given a defined temperature gradient $G$ at average temperature $T_{\rm{av}}$ The velocity therefore reduces to 
+\begin{equation}\label{eq:v_i}
+	v_i = \frac{D_v\, G\, k_{\rm{eff}}}{k_{\rm{v}}}\,   \left.\frac{ \partial \rho_{v,s}}{\partial T}\right|_{T= T_{\rm{av}}} \left(\frac{1}{1+f_i}\right)~~~\rm{with}~~~f_i= \frac{D_{\rm{v}}\rho_{\rm{v,s}}(T_{\rm{av}})}{v_{\rm{kin}}\rho_{\rm{i}}\lambda_i}\left(\frac{\alpha_i +\alpha_{i-1}}{\alpha_i\alpha_{i-1}}\right) 
+\end{equation}
+
+{\textit{sidenote: local temperature is easily implemented, T can be found by $T^-_i = T^+_{i-1}+\left(\frac{\partial T}{\partial z}\right)_{\rm{i}}l_{i-1}$ and $T^+_i = T^-_{i}+\left(\frac{\partial T}{\partial z}\right)_{\rm{v}}\lambda_{i}$. In two or three dimensions this becomes a little more complex, but involves solving a linear matrix or tensor equation} }
+
+
+
+% \begin{tabularx}{\textwidth}{|c|c|c|c|c|c|c|c|}
+% % index & i-1 (pore)& i-1 (grain) & i -1 (boundaries)& i (grain) & i (pore ) & i (boundaries) & i+1 (pore)& i+1 (grain) \\
+% \hline 
+% 1& & & & & & & &\\
+% 1& & & & & & & &\\
+% 1& & & & & & & &\\
+% 1& & & & & & & &\\
+% \end{tabularx}
+
+% \begin{table}
+% \caption{Attributes}
+% \vspace{1cm}
+% \begin{tabular}{l| c c c |c c c | c c c }
+% \hline
+% \hline
+%   index		  & {\small{$i-1$}} pore 	& grain  & interf.   & {\small{$i$}} pore & grain  & interf.   & {\small{$i+1$}} pore & grain  & interf.  \\
+%   \hline
+%    size 	  & $\lambda_{i-1}$ 	&  	$l_{i-1}$	 &     		 & $\lambda_{i}$ 	& $l_{i}$   	 &    		 & $\lambda_{i+1}$  & $l_{i+1}$  	   &          \\
+%    postition  & $x_{i-1}$ 	&  		 &     		 & $x_{i}$ 	&    	 &    		 & $x_{i+1}$  &   	   &          \\
+%    velocity  & $v_{i-1}$ 	&  		 &     		 & $v_{i}$ 	&    	 &    		 & $v_{i+1}$  &   	   &          \\
+%    growth rate  & & $u_{i-1}$ 	&  		 &     		 & $u_{i}$ 	&    	 &    		 & $u_{i+1}$  &          \\
+
+%   \hline
+% \end{tabular}
+
+% \end{table}
+
+\begin{table}[htbp!]
+\caption{Attributes}
+\vspace{.5cm}
+\begin{tabular}{l| c c c c  }
+\hline
+\hline
+  Index		  	& {\small{$i$}} pore 	& grain  		& interface +   &  interface -  \\
+  \hline
+   Size 	  	& $\lambda_{i}$ 		& $l_{i}$   	&    		 	&    			\\
+   Position  	&  $x_{i}$ 				&    	 		&    		 	&	          	\\
+   Velocity  	& $v_{i}$ 				&  		 		&     		 	&           \\
+   Growth rate  &  						&$u_{i} = v_i-v_{i-1}$ 	 &				 &   	      \\
+   Subl/cond coef.  &  						& 	 &	$\alpha_{i-1}	$		 &  $\alpha_i$      \\
+   Temperature  &  						& 	 &	$T^+_i	$		 &  $T^-_i$      \\
+   $\rho_{\rm{v,s}}(T)$  &  						& 	 &	$\rho_{\rm{v,s}}(T^+_i)	$		 &  $\rho_{\rm{v,s}}(T^-_i)$      \\
+  life time  &  						&  $t^a_i = l_i/u_i$	 &		 &        \\
+  \hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp!]\label{tab:coeff}
+\caption{Coeffients representing experimental conditions as reported by \citet{pinzer_vapor_2012} at $T =-7.8^{\circ}C$}
+\vspace{.5cm}
+\begin{tabular}{l| c c c c c c }
+\hline
+\hline
+  Coeff & $D_{\rm{v}}[\rm{m^2/s}]$ & $\rho_{\rm{i}}~[\rm{kg/m^3}] $ & $\rho_{\rm{v,s}}[\rm{kg/m^3}]$ & $\partial \rho_{\rm{v,s}}/\partial{T}[\rm{kg/m^3/K}]$  & $\alpha$ & $v_{\rm{kin}}$  \\
+  \hline
+   $T =-7.8^{\circ}C$	&  	$2.0\times 10^{-5}$ & $9.17\times 10^{2}$  	& $1.34 $     & $2.3\times 10^{-4}$   	&	$10^{-1}$ 	& $3.3\times 10^{-4}$    			\\
+  \hline
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Initiation }
+\subsubsection{Size distribution $\lambda_i$ and $l_i$}
+\begin{itemize}
+	\item trial run with equal spacing distances, to figure out the numerical issues of this model.
+	\item trial run with 2 sizes for the pores, to figure out if the model actually introduces coarsening.
+	\item Sample from log-normal distributions \citep{torquato_random_2002} given by 
+
+
+\begin{equation}
+	h(\lambda,\nu_1,\nu_2) = \frac{1}{\lambda \sqrt{2\pi \beta_\nu^2}}\exp{\left\{-\frac{\left[\ln{\lambda/\nu_1{}}\right]^2}{2\beta_{\nu}^2}\right\}},~~~~\rm{with}~~~~\beta_{\nu}^2 = \frac{1}{2} \ln{\left\{\frac{\nu_2}{\nu_1^2}\right\}}
+\end{equation}
+\begin{equation}
+	g(l,\mu_1,\mu_2) = \frac{1}{l \sqrt{2\pi \beta_{\mu}^2}}\exp{\left\{-\frac{\left[\ln{l/\mu_1{}}\right]^2}{2\beta_\mu^2}\right\}},~~~~\rm{with}~~~~\beta_{\mu}^2 = \frac{1}{2} \ln{\left\{\frac{\mu_2}{\mu_1^2}\right\}}
+\end{equation}
+Where $\nu_i$ and $\mu_i$ the $i-$th moment of the the pore and grain chord length distributions respectively. These parameterscan be chosen to fit initial chordlenght distributions of experimental data from \citet{krol_relating_2016}. 
+
+
+\item 
+
+
+
+The second option is to sample directly from the chord-length distributions from these data sets. The advantage is that we can compare the simulation to the evolution of the experiment. The disadvantage is that there are only 3 maybe 4 data sets that qualify for this type of comparison.  
+\end{itemize}
+
+\subsubsection{coefficients $\alpha_i$}
+
+\begin{itemize}
+	\item constant $\alpha_i = \alpha $, to investigate the influence of size distribution $\lambda_i$. Expected is that the value of $\alpha$ determines how fast one is decaying to general size $\langle \lambda \rangle $ which would resamble purely diffusive transport of vapor. 
+	\item two values for $\alpha$,  $\alpha_1 = 10^{-3}, \alpha_2 = 2\times 10^{-3}$ and $\alpha_1 = 10^{-3}, \alpha_2 = 10^{-2}$.
+
+	\item Gaussian distribution for two values of $\alpha$
+	\item Mapping crystal orientations to basal and hexagonal surfaces fractions, incorperating normal vectors in direction of the temperature gradient... this would take quit some work... 
+\end{itemize}
+
+\subsection{Merging of Voids: Forward Integration}
+\begin{itemize}
+	\item time of death $\tau$of void $k$
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+\section{Results}
+
+
+
+
+
+\section{Discussion}
+\begin{itemize}
+	\item The applicability of the 1D model in 3D is bound by the assumption that the solution of the vapor flux is similar, in the mathematical sense, with the solution of the local temperature gradient. Only the boundary conditions are not similar to the boundary conditions of the heat flux. The division in two values of local tempe{}rature gradients is clearly not warranted by the dataset MMT020 and MMT017. This isn't necessarily problematic. The most concern lies within the non-linearity of the temperature gradient along the stream lines of local TG, since this indicates that the heat flow is often diverging and converging, in other words, there is much interaction between neighboring grains. 
+	\item Another consideration is the following, the porosity is given by .7 meaning that the grains should act more like a spheres. And the vapor density isn't linear anymore, but would fall off more like $~a-1/r^3$ However, given that mass is conserved it should only lead to different interface velocities if the cross-sectional area changes. The amount of vapor mass that is being trasferred from one grain to the other remains conserved. A 2D or even 3D extension of this model could potentially uncover more origins of coarsening. 
+	\item Sublimation and condensation coefficients do not necessarily have to be equal. This could be easily implemented and set up to simulate alternating TG experiments... 
+	\item Anisotropy. Since the effective conductivity of this microstructure is only dependent on its density (Eq.~\eqref{eq:k_eff}) and this model is mass conserving, it is not changing over time. We know that $k_{\rm{eff}}$ is highly dependent on anistropy, \citep{leinss_anisotropy_2016,domine_seasonal_2016}. To model anistropy we have to extend this model to 2D. Where the time step is still coupled to the death of one grain. The horizontal gradients are definitely smaller, and therefore the coarsening rates in horizontal direction is smaller, leading to an anisotropy increasing in time. 
+\end{itemize}
+
+
+
+\section{Conclusion}
+\begin{itemize}
+	\item in 1D finite kinetics leads to two types of coarsening
+	\item 1) Size dependency, 
+	\item 2) Crystal orientation. 
+\end{itemize}
+\newpage
+\begin{appendix}
+	\section{Pseudo-code}
+\subsection{Initiation}
+
+\begin{itemize}
+	\item[Init-1] Define known (static) quantities, $t=0,\, T_{\rm{final}},\, L, \,T_{\rm{av}},~D_v,~k_{\rm{i}},~k_{\rm{v}},~\phi,~k_{\rm{eff}},~\rho_{\rm{v}}(T_{\rm{av}}),~v_{\rm{kin}}$
+	\item[Init-2]Initiate N pores and grains $l_i, \lambda_i, \alpha_i$, 
+	\item[Init-3]Compute $x_i= x_{i-1} +\lambda_{i-1}/2+ l_i +\lambda_i/2$.
+	\item[Init-4]Compute pore velocities $v_i$ by Eq.~\eqref{eq:v_i} and $v_0$ with input $\alpha_N$ ensuring periodicity. 
+	\item[Init-5]Compute growth rates for grains $u_i = v_i-v_{i+1}$ and $v_N = v_N - v_0$ ensuring periodicity.
+	\item[Init-6]Compute survival time $\tau_i = l_i/u_i$
+	\item[------] attributes are defined $\{f_{i}\}$ , list $x_i, \lambda_i, \alpha_i, l_i, v_i, u_i,\tau_i$
+\end{itemize}
+\subsection{Iterations general}
+\begin{itemize}
+	\item[1] Compute $\forall \tau_i < 0 $ find $k = i : \rm{min}\{\tau_i\}$, death to grain $k$ !!!
+	\item[2] define integration time $\Delta t = \tau_k$ 
+
+	\item[------] $\Delta t$ is defined, now integration can begin
+
+
+
+	
+
+
+
+
+
+	\item[3] integrate $x_i = x_i+\Delta t\,v_i$ and grow $l_i = l_i+\Delta t\,u_i$
+	\item[4] 3 cases of integration, listed below
+	\item[5] $ N = N-1$ \& $t = t+\Delta t$
+	\item[6] if $t>T_{\rm{final}}$ terminate.
+\end{itemize}
+\subsection{3 Cases of integration}
+\begin{itemize}
+	\item Case 1 \markred{ if $k\neq 0, ~~N \longrightarrow$ [4-I]},
+	\item Case 2 \markred{$k = 0\longrightarrow ~~~$ [4-II]},
+	\item Case 3 \markred{$k = N\longrightarrow~~~~$ [4-III] }
+\end{itemize}
+
+\subsubsection{Case I) $k\neq \{0,N\}$}
+
+\begin{itemize}
+	\item[4-I-a]{ if \markred{$x_N \geq L$} : \\ \\
+		Index \markred{k} and \markred{k+1} will merge into \markred{k+1}. and indices $\{0,\ldots,k-1\}\longrightarrow \{1,k\}$ and $N\longrightarrow 0$}
+
+
+		\begin{itemize}
+			\item[I] compute attributes for $k+1$
+			 	\begin{itemize}
+			 		\item[-] $x_{k+1} = x_k + \lambda_{k+1}/2$
+			 		\item[-] $\lambda_{k+1} = \lambda_k+ \lambda_{k+1}$
+			 		\item[-] $\alpha_{k+1},l_{k+1}$ remain unchanged, velocities $v_{k+1}, u_{k+1}$ depend on the new neighbors, and will be computed later
+			 	\end{itemize}
+			 \item[II] rename all attributes \markred{$f_i$ $\forall i \leq k :~~~ \{f_i\} = \{f_{i-1}\}$ \& $\{f_0\} = \{f_{N}\}$  }
+			 	
+			 \item[III]  
+			 	\begin{itemize}
+			 		\item[-] !!! \markorange{recompute} $v_{k+1}$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_k$ and $\lambda_{k+1}$.
+			 		\item[-] !!! \markorange{recompute} $u_{k} = v_{k}-v_{k+1}$ and $u_{k+1} = v_{k+1}-v_{k+2}$ 
+			 		\item[-] !!! \markorange{recompute} $\tau_{k} = l_{k}/u_{k}$ and $\tau_{k+1} = l_{k+1}/u_{k+1}$.
+			 	\end{itemize}
+			\item[IV] $x_N = x_N - L $ rename $ \{f_0\} = \{f_N\}$, \markblue{Delete $\{f_N\}$}
+		\end{itemize} 
+
+	\item[4-I-b]{ else \markred{({ $x_N < L$})}: \\ \\
+		 Index \markred{k} and \markred{k+1} will merge into \markred{k}. and indices $\{k+2,\ldots,N\}\longrightarrow \{k+1,N-1\}$. 
+		 \begin{itemize}
+		 	\item[I] compute attributes for $k$
+			 	\begin{itemize}
+			 		\item[-] $x_{k} = x_k + \lambda_{k+1}/2$
+			 		\item[-] $\lambda_{k} = \lambda_k+ \lambda_{k+1}$
+			 		\item[-] $\alpha_{k} = \alpha_{k+1}$ 
+			 		\item[-] $l_{k} = l_{k+1}$,
+			 		\item[-] $v_{k}, u_{k}$ depend on the new neighbors, and will be therefore be computed later
+			 	\end{itemize}
+			\item[II] rename all attributes $f_i$  \markred{$\forall i > k :~~~ \{f_i\} = \{f_{i+1}\}$}
+		  	\item[III] 
+			  	\begin{itemize}
+			  		\item[-] !!! \markorange{recompute} $v_{k}$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_k$, $\alpha_{k-1}$ and $\lambda_{k}$
+			  		\item[-] !!! \markorange{recompute} $u_{k-1} = v_{k-1}-v_{k}$ and $u_{k} = v_{k}-v_{k+1}$ 
+			  		\item[-] !!! \markorange{recompute}  $\tau_{k-1} = l_{k-1}/u_{k-1}$  and $\tau_{k} = l_{k}/u_{k}$  	
+			  	\end{itemize}
+		  	\item[IV] \markblue{Delete $\{f_N\}$}.
+		 \end{itemize}}
+
+\end{itemize}
+
+\subsubsection{Case II $k =  0$}
+
+
+\begin{itemize}
+	\item[4-II-a]{ if \markred{$x_N \geq L$} : \\ \\
+		Index \markred{0} and \markred{1} will merge into \markred{1}. and index $N\longrightarrow 0$}
+
+
+		\begin{itemize}
+			\item[I] compute attributes for $1$
+			 	\begin{itemize}
+			 		\item[-] $x_{1} = x_0 + \lambda_{1}/2$
+			 		\item[-] $\lambda_{1} = \lambda_0+ \lambda_{1}$
+			 		\item[-] $\alpha_{1},l_{1}$ remain unchanged, velocities $v_{1}, u_{1}$ depend on the new neighbors, and will be computed later
+			 	\end{itemize}
+			 \item[II] rename all attributes \markred{$\{f_0\} = \{f_{N}\}$}
+			 	
+			 \item[III]  
+			 	\begin{itemize}
+			 		\item[-] !!! \markorange{recompute} $v_{1}$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_0$ and $\lambda_{1}$.
+			 		\item[-] !!! \markorange{recompute} $u_{1} = v_{0}-v_{1}$ and $u_{1} = v_{1}-v_{2}$ 
+			 		\item[-] !!! \markorange{recompute}  $\tau_{0} = l_{0}/u_{0}$ and $\tau_{1} = l_{1}/u_{1}$.
+			 	\end{itemize}
+			\item[IV] $x_N = x_N - L $ !!! \markblue{Delete $\{f_N\}$}
+		\end{itemize} 
+
+
+	\item[4-II-b] else $x_N < L$: \\ \\
+	 	Index \markred{0} and \markred{1} will merge into \markred{0}. and indices $\{2,\ldots,N\}\longrightarrow \{1,N-1\}$. 
+		 \begin{itemize}
+		 	\item[I] compute attributes for $0$
+			 	\begin{itemize}
+			 		\item[-] $x_{0} = x_0 + \lambda_{1}/2$
+			 		\item[-] $\lambda_{0} = \lambda_0+ \lambda_{1}$
+			 		\item[-] $\alpha_{0} = \alpha_{1}$ 
+			 		\item[-] $l_{0} = l_{1}$,
+			 		\item[-] $v_{0}, u_{0}$ depend on the new neighbors, and will be therefore be computed later
+			 	\end{itemize}
+			\item[II] rename all attributes $f_i$  \markred{$\forall i > 0 :~~~ \{f_i\} = \{f_{i+1}\}$}
+			\item[III] \markred{!!!} \markblue{Delete $\{f_N\}$}.
+		  	\item[IV] 
+			  	\begin{itemize}
+			  		\item[-] !!! \markorange{recompute} $v_{0}$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_0$, \markred{$\alpha_N$} and $\lambda_{0}$
+			  		\item[-] !!! \markorange{recompute} !!!$u_{N-1} = v_{N-1}-v_{0}$ and $u_{0} = v_{0}-v_{1}$ 
+			  		\item[-] !!! \markorange{recompute} !!!$\tau_{N-1} = l_{N-1}/u_{N-1}$ and $\tau_{0} = l_{0}/u_{0}$  	
+			  	\end{itemize}
+
+		 \end{itemize}
+
+
+
+
+\end{itemize}
+
+
+\subsubsection{Case III $k =  N$}
+\begin{itemize}
+	\item[4-III-a] if $x_N > L$ 
+		Index \markred{N} and \markred{0} will merge into \markred{0}. and index $N$ is deleted.
+
+
+		\begin{itemize}
+			\item[I] compute attributes for $k+1$
+			 	\begin{itemize}
+			 		\item[-] $x_0 = x_N + \lambda_{0}/2 -\markred{L}$
+			 		\item[-] $\lambda_{0} = \lambda_N+ \lambda_{0}$
+			 		\item[-] $\alpha_{0},l_{0}$ remain unchanged, 
+			 		\item[-] $v_0$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_N$ and $\lambda_{0}$.
+			 		\item[-] !!! \markorange{recompute} $u_{N-1} = v_{N-1}-v_{0}$ and $u_{0} = v_{0}-v_{1}$ 
+			 		\item[-] !!! \markorange{recompute} $\tau_{N-1} = l_{N-1}/u_{N-1}$ and $\tau_{0} = l_{0}/u_{0}$
+			 	\end{itemize}
+			\item[II] \markblue{Delete $\{f_N\}$}
+		\end{itemize} 
+
+	\item[4-III-b] $x_N < L$
+	 Index \markred{N} and \markred{0} will merge into \markred{N}. and indices $\{1,\ldots,N\}\longrightarrow \{0,N-1\}$. 
+	 \begin{itemize}
+	 	\item[I] compute attributes for $N$
+		 	\begin{itemize}
+		 		\item[-] $x_{N} = x_N + \lambda_{0}/2$
+		 		\item[-] $\lambda_{N} = \lambda_N+ \lambda_{0}$
+		 		\item[-] $\alpha_{N} = \alpha_{0}$ 
+		 		\item[-] $l_{N} = l_{0}$,
+		 		\item[-] $v_{N}, u_{N}$ depend on the new neighbors, and will be therefore be computed later
+		 	\end{itemize}
+		\item[II] rename all attributes $f_i$  \markred{$\forall i :~~~ \{f_i\} = \{f_{i+1}\}$} \textit{meaning that N-1 = N }
+	  	\item[III] 
+		  	\begin{itemize}
+		  		\item[-] !!! \markorange{recompute} $v_{N-1}$ with Eq.~\eqref{eq:v_i} due to new values for $\alpha_{N-1}$, $\alpha_{N-2}$ and $\lambda_{N-1}$
+		  		\item[-] !!! \markorange{recompute} $u_{N-2} = v_{N-2}-v_{N-1}$ and $u_{N-1} = v_{N-1}-v_{0}$ 
+		  		\item[-] !!! \markorange{recompute} $\tau_{N-2} = l_{N-2}/u_{N-2}$  and $\tau_{N-1} = l_{N-1}/u_{N-1}$  	
+		  	\end{itemize}
+	  	\item[IV] \markblue{Delete $\{f_N\}$}.
+	 \end{itemize}
+\end{itemize}
+
+
+	
+
+
+
+
+\end{appendix}
+
+
+
+
+\newpage
+
+
+\bibliography{library.bib}
+\end{document}
