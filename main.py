@@ -5,6 +5,7 @@ import numpy as np
 # import seaborn as sns
 import parameter_space as ps
 import pandas as pd
+import csv
 
 import chain_of_cells
 from chain_of_cells import Chain, modelChain
@@ -77,15 +78,18 @@ result_dir = "../../simulation_output/"
 #create when it does not yet exist
 os.makedirs(result_dir, exist_ok=True)
 
-metadata_file ="results/evolution/evolution_metadata.csv"
+
+metadata_file =result_dir+ "results/evolution/evolution_metadata.csv"
+
+metafile_exists = os.path.isfile(metadata_file)
 
 "create when it does not yet exist"
 with open(metadata_file, "a", newline="") as f:
     writer = csv.writer(f)
 
-    if not file_exists:
+    if not metafile_exists:
         writer.writerow(["sim_id, chainlength, N_iter, density, integration_type, dist_type_grain_size, l_g_0, l_g_0_std, dist_type_pore_size, l_p_0, l_p_0_std, dist_type_attach_coeff, alpha_fraction_0, misc"])  # header
-        writer.writerow(["100,0,0,0.0, N,lognormal,1.0,1.0,lognormal,1.0,1.0,"['binary', 1, 1]",1.0, dummy"])  # A Dummy SIMULATION FILE, not an actual simullation
+        writer.writerow(["100,0,0,0.0, N,lognormal,1.0,1.0,lognormal,1.0,1.0,"+"['binary', 1, 1]"+",1.0, dummy"])  # A Dummy SIMULATION FILE, not an actual simullation
 
 
 
@@ -93,6 +97,8 @@ with open(metadata_file, "a", newline="") as f:
 metadata = pd.read_csv(metadata_file)
 last_entry = metadata.index[-1]
 last_sim = metadata['sim_id'][last_entry]
+
+print(last_entry)
 sim_id = last_sim +1#arg 1
 
 "create new metadata based on input"
@@ -104,6 +110,7 @@ metadata.to_csv(metadata_file, index = False)
 "results file evolution data"
 results_file_evolution_data = result_dir+"results/evolution/evolution_metadata_sim_id_%s.csv"%sim_id
 
+print("results meta data path: ", results_file_evolution_data)
 
 "result distributions"
 

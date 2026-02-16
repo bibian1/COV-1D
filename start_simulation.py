@@ -12,20 +12,22 @@ start_t = time.time()
 
 
 "create new sim_id from old metadata file"
-metadata_file ="results/evolution/evolution_metadata.csv"
+metadata_file ="../../simulation_output/results/evolution/evolution_metadata.csv"
 
-misc = "adjustment for correct l*"
+misc = "lets get things on the road"
+print("reading metadata")
+
 
 metadata = pd.read_csv(metadata_file)
 last_entry = metadata.index[-1]
 last_sim = metadata['sim_id'][last_entry]
-
+print('last simulation', last_entry)
 sim_id = last_sim + 1#arg 1
 
 print(sim_id)
 
-N = 3000 #arg 2
-Niter = 30000 #arg 3
+N = 1000 #arg 2
+Niter = 3000 #arg 3
 
 N_save_evolution = 10 #arg 4
 N_save_distribution = 200 #arg 5
@@ -70,7 +72,7 @@ alpha_distribution = 'uniform'  #arg 13
 alpha_distribution = 'binary'  #arg 13
 
 
-script = '/Users/quirienkrol/MSU/Projects/coarsening_snow/devel/coarsening_simulations/COV-1D/main.py'
+
 script = 'main.py'
 program = 'python3'
 
@@ -78,9 +80,13 @@ program = 'python3'
 alphas = [1, .5, .1,.05,.01, .005, .001, .0005, .0001, .00005, .00001 ]
 alphas = [1.0, 0.5 ]
 alpha_2 =  1e-5
+alphas = [1.0, .5]
 
+
+print("lets move some 0's and 1's ")
 
 for i in alphas:
+    print(i)
 
     alpha_1 = i
     arguments_list = [program,script,sim_id,N,Niter,N_save_evolution,N_save_distribution,density,\
