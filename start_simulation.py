@@ -57,7 +57,7 @@ grain_size_std = np.sqrt(5.0e-8-grain_size_0**2)  #arg 10
 pore_size_0 = 3.7e-4  #arg 11
 pore_size_std = np.sqrt(2.5e-7-pore_size_0**2) #arg 12
 
-#MMT020
+#MMT020 - Experimental dataset
 # initial_size_distribution = 'lognormal' #arg 6
 # grain_size_0 = 1.3e-4  #arg 9
 # grain_size_std = np.sqrt(2.6e-8-grain_size_0**2)  #arg 10
