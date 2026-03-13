@@ -1,6 +1,8 @@
 #!/usr/local/opt/python/bin/python3.6
-from sys import argv
+#from sys import argv
 import numpy as np
+import json
+import argparse
 
 # import seaborn as sns
 import parameter_space as ps
@@ -26,36 +28,57 @@ os.environ["NO_PROXY"]="*"
 start_t = time.time()
 
 
-
 # ------ Make input files instead ----------
-sim_id = argv[1]
-
-print(sim_id)
-
-N = int(argv[2])
-Niter = int(argv[3])
-
-N_save_evolution = int(argv[4])#arg 4
-N_save_distribution = int(argv[5]) #arg 5
-
-density = float(argv[6]) #arg 6
-
-integration_type = argv[7] 
-
-size_distribution = argv[8] #arg 6
-grain_size_0 = float(argv[9])
-grain_size_std = float(argv[10])
-
-pore_size_0 = float(argv[11])
-pore_size_std = float(argv[12])
-
-
-alpha_distribution, alpha_1, alpha_2 = [argv[13],float(argv[14]),float(argv[15])]
-print("alphas are ", alpha_1,alpha_2)
+# sim_id = argv[1]
+# print(sim_id)
+# N = int(argv[2])
+# Niter = int(argv[3])
+# N_save_evolution = int(argv[4])#arg 4
+# N_save_distribution = int(argv[5]) #arg 5
+# density = float(argv[6]) #arg 6
+# integration_type = argv[7] 
+# size_distribution = argv[8] #arg 6
+# grain_size_0 = float(argv[9])
+# grain_size_std = float(argv[10])
+# pore_size_0 = float(argv[11])
+# pore_size_std = float(argv[12])
+# alpha_distribution, alpha_1, alpha_2 = [argv[13],float(argv[14]),float(argv[15])]
+# print("alphas are ", alpha_1,alpha_2)
 # -----------------------------------------
 
-misc = "parameterspace"
+parser = argparse.ArgumentParser()
+parser.add_argument('--config', type=str, help='Path to JSON config file')
+parser.add_argument('--sim_id', type=int)
+parser.add_argument('--N', type=int)
+parser.add_argument('--Niter', type=int)
+parser.add_argument('--N_save_evolution', type=int)
+parser.add_argument('--N_save_distribution', type=int)
+parser.add_argument('--density', type=float)
+parser.add_argument('--integration_type', type=str)
+parser.add_argument('--size_distribution', type=str)
+parser.add_argument('--grain_size_0', type=float)
+parser.add_argument('--grain_size_std', type=float)
+parser.add_argument('--pore_size_0', type=float)
+parser.add_argument('--pore_size_std', type=float)
+parser.add_argument('--alpha_distribution', type=str)
+parser.add_argument('--alpha_1', type=float)
+parser.add_argument('--alpha_2', type=float)
+#parser.add_argument('--misc', type=str)
+args = parser.parse_args()
 
+misc = "parameterspace"
+cfg = {}
+if args.config:
+    with open(args.config) as f:
+        cfg = json.load(f)
+
+# Manual args override config file values
+for key, value in vars(args).items():
+    if key != 'config' and value is not None:
+        cfg[key] = value
+
+locals().update(cfg)
+#--------------
 
 "building the chain of snow cells"
 my_chain =modelChain(N)
@@ -70,7 +93,6 @@ grain_size_0 = my_chain.lg_av
 pore_size_0 = my_chain.lp_av
 grain_size_std = my_chain.lg_std
 pore_size_std = my_chain.lp_std
-
 
 
 "supply metadata for bookkeeping"
