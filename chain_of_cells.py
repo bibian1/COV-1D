@@ -364,8 +364,8 @@ class Chain():
 		print(result_list)
 
 		with open(path_to_file, "a") as file:
-		    writer = csv.writer(file)
-		    writer.writerow([r for r in result_list])
+			writer = csv.writer(file)
+			writer.writerow([r for r in result_list])
 
 
 	def initiate_model_size_distributions(self):

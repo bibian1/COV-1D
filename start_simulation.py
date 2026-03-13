@@ -12,7 +12,8 @@ start_t = time.time()
 
 
 "create new sim_id from old metadata file"
-metadata_file ="../../simulation_output/results/evolution/evolution_metadata.csv"
+#metadata_file ="../../simulation_output/results/evolution/evolution_metadata.csv"
+metadata_file = "../simulation_output/evolution_metadata.csv"
 
 misc = "lets get things on the road"
 print("reading metadata")
@@ -22,7 +23,7 @@ metadata = pd.read_csv(metadata_file)
 last_entry = metadata.index[-1]
 last_sim = metadata['sim_id'][last_entry]
 print('last simulation', last_entry)
-sim_id = last_sim + 1#arg 1
+sim_id = int(last_sim) + 1#arg 1
 
 print(sim_id)
 
@@ -49,7 +50,7 @@ integration_type = 'N'  #arg 7
 
 
 
-#MMT017
+#MMT017 - Experimental dataset
 initial_size_distribution = 'lognormal' #arg 6
 grain_size_0 = 1.8e-4  #arg 9
 grain_size_std = np.sqrt(5.0e-8-grain_size_0**2)  #arg 10
@@ -74,7 +75,7 @@ alpha_distribution = 'binary'  #arg 13
 
 
 script = 'main.py'
-program = 'python3'
+program = 'python'
 
 
 alphas = [1, .5, .1,.05,.01, .005, .001, .0005, .0001, .00005, .00001 ]
