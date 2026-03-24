@@ -1,0 +1,17 @@
+{
+    "sim_id": 1,
+    "N": 1500,
+    "Niter": 15000,
+    "N_save_evolution": 10,
+    "N_save_distribution": 500,
+    "density": 0.3,
+    "integration_type": "N",
+    "size_distribution": "lognormal",
+    "grain_size_0": 1e-5,
+    "grain_size_std": 1e-5,
+    "pore_size_0": 1e-5,
+    "pore_size_std": 1e-5,
+    "alpha_1": 1,
+    "alpha_2": 1,
+    "alpha_distribution": "uniform"
+}
