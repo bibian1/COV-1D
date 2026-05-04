@@ -1,14 +1,28 @@
 import subprocess
+import numpy as np
 
-alpha_values = [1, 0.1, 0.01, 0.005, 0.001, 0.0005, 0.0001, 0.00005, 0.00001]
-# alpha_values = [6.27666229e-07, 1.04611038e-07, 1.74351730e-08, 2.90586217e-09,
-#  4.84310362e-10, 8.07183936e-11, 1.34530656e-11, 2.24217760e-12,
-#  3.73696267e-13, 6.22827111e-14]
+#alpha_values = [1, 0.1, 0.01, 0.005, 0.001, 0.0005, 0.0001, 0.00005, 0.00001]
 
-for i, alpha in enumerate(alpha_values):
+# For the same mu as in theory
+alpha_values = [2.87784966e-01, 4.80054256e-02, 8.00778762e-03, 1.33577948e-03, 
+                2.22821447e-04, 3.71688576e-05, 6.20013914e-06, 1.03424554e-06,
+                1.72522554e-07, 2.87784966e-08]
+
+# alpha_values = [4.80054256e-09, 8.00778762e-10, 1.33577948e-10] 
+# alpha_values = [2.22821447e-11, 3.71688576e-12, 6.20013914e-13]
+
+# For experimental data
+alphas_dataset = np.logspace(-2, -5, 10)
+
+niter_old = 25000
+niter_new = 42000
+
+for i, alpha in enumerate(alphas_dataset):
     subprocess.run([
         "python", "main.py",
-        "--config", "sim_config.json",
-        "--sim_id", str(i),
-        "--alpha_1", str(alpha)
+        "--config", "MMT017.json",
+        #"--Niter", str(niter_old),
+        "--alpha_1", str(alpha),
+        # "--grain_size_std", str(1e-4),
+        # "--pore_size_std", str(1e-4),
     ])
