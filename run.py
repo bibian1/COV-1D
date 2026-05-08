@@ -12,7 +12,7 @@ alpha_values = [2.87784966e-01, 4.80054256e-02, 8.00778762e-03, 1.33577948e-03,
 # alpha_values = [2.22821447e-11, 3.71688576e-12, 6.20013914e-13]
 
 # For experimental data
-alphas_dataset = np.logspace(-2, -5, 10)
+alphas_dataset = [1.18e-5, 1.18e-4]
 
 niter_old = 25000
 niter_new = 42000
@@ -21,7 +21,7 @@ for i, alpha in enumerate(alphas_dataset):
     subprocess.run([
         "python", "main.py",
         "--config", "MMT017.json",
-        #"--Niter", str(niter_old),
+        "--Niter", str(niter_old),
         "--alpha_1", str(alpha),
         # "--grain_size_std", str(1e-4),
         # "--pore_size_std", str(1e-4),

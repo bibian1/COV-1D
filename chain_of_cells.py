@@ -2,6 +2,8 @@
 from sys import argv
 from scipy import fftpack
 from scipy.stats import gamma, expon, poisson, lognorm 
+from scipy.sparse import lil_matrix
+from scipy.sparse.linalg import spsolve
 import numpy as np
 from snow_cells import SnowCell
 import parameter_space as ps
@@ -67,17 +69,20 @@ class Chain():
 
 
 	def compute_velocities( self ):
+		
+		v_D_arr = self.compute_v_D()
 
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
 			# nb2 = i.neighbors[1]
 			nb1 = (i.index+1)%self.chain_length
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
-			i.update_velocity( alpha_i_plus_1 )
+			v_D_i = v_D_arr[i.index]
+			i.update_velocity(alpha_i_plus_1, v_D_i)
 
 
 	def compute_growth_rates( self ):
-
+		#ui = vi+1 - vi?
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
 			# nb1 = i.neighbors[2]
@@ -126,7 +131,6 @@ class Chain():
 		self.dt = abs(np.nanmax(survival_times))
 
 		# print(self.dt)
-
 		"INTEGRATION OF GRAIN SIZE"
 
 		for i in self.snow_cells:
@@ -167,16 +171,11 @@ class Chain():
 		#sample from present attributes distributions
 		self.snow_cells[k].pore_size =  .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
 		self.snow_cells[k].grain_size = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
-		self.snow_cells[k].attach_coef = .5*(self.snow_cells[r1].attach_coef+self.snow_cells[r2].attach_coef)
+		self.snow_cells[k].attach_coef = self.snow_cells[r1].attach_coef 
 		
 
 		self.snow_cells[k].index = s
 
-		#test double index 
-
-		# print(k,s)
-		# for i in self.snow_cells :
-		# 	print(i.index, i.grain_size, i.growth_rate, i.survival_time)
 
 		"set snowcell k attributes to s"
 
@@ -205,42 +204,29 @@ class Chain():
 			
 			self.snow_cells.pop(k+1)
 
-		#test double index 
+		"recompute ALL velocities (since the temperature field changes)"
+		self.compute_velocities()
+		self.compute_growth_rates()
 
-		# print(k,s)
+		# OLD: Recompute velocities for modified cells
+		# list_indices = set(np.array([k-1,k,k+1,s-1,s,s+1]))
+		
 		# for i in self.snow_cells :
-		# 	print(i.index, i.grain_size, i.growth_rate, i.survival_time)
 
-
-
+		# 	if i.index in list_indices:
+		# 		nb1 = (i.index+1)%self.chain_length
+		# 		a1 = self.snow_cells[nb1].attach_coef
+		# 		i.update_velocity(a1, )
 
 		# for i in self.snow_cells:
-		# 	i.neighbors[0] = (i.index+1)%self.chain_length
-		# 	i.neighbors[1] = (i.index-1)%self.chain_length
-		# 	i.neighbors[2] = (i.index-2)%self.chain_length
 
+		# 	if i.index in list_indices:
+		# 		nb2 = (i.index-1)%self.chain_length
+		# 		vmin = self.snow_cells[nb2].velocity
+		# 		i.update_growth_rate(vmin)
 
-		#update velocities for k-1,k,k+1 and s-1,s,s+1
-
-		list_indices = set(np.array([k-1,k,k+1,s-1,s,s+1]))
-
-
-		for i in self.snow_cells :
-
-			if i.index in list_indices:
-				nb1 = (i.index+1)%self.chain_length
-				a1 = self.snow_cells[nb1].attach_coef
-				i.update_velocity(a1)
-
-		for i in self.snow_cells:
-
-			if i.index in list_indices:
-				nb2 = (i.index-1)%self.chain_length
-				vmin = self.snow_cells[nb2].velocity
-				i.update_growth_rate(vmin)
-
-		for i in self.snow_cells:
-			i.update_survival_time()
+		# for i in self.snow_cells:
+		# 	i.update_survival_time()
 
 
 
@@ -260,6 +246,7 @@ class Chain():
 
 		"the growing grains have postive survival times and therefore are assigned 'nan', see snow_cells.update_survival_time()"
 		self.dt = abs(np.nanmax(survival_times))
+
 
 		"INTEGRATION OF GRAIN SIZE"
 
@@ -361,7 +348,7 @@ class Chain():
 		alpha_std = np.std(alpha_j)
 
 		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std]
-		print(result_list)
+		#print(result_list)
 
 		with open(path_to_file, "a") as file:
 			writer = csv.writer(file)
@@ -423,12 +410,64 @@ class Chain():
 		self.lg_std = np.std(self.grain_size_distribution)
 		self.lp_av = np.mean(self.pore_size_distribution)
 		self.lp_std = np.std(self.pore_size_distribution)
-		self.density = self.lg_av/(self.lg_av+self.lp_av)
+		self.density = self.lg_av/(self.lg_av+self.lp_av) 
 
 		print("chain initialized with density ", self.density, "and system_size ", self.system_size )
 		print("grain size", self.lg_av, self.lg_std)
 		print("pore size", self.lp_av, self.lp_std)
 
+
+	def solve_heat_flux(self):
+		N = self.chain_length
+		M = lil_matrix((2*N, 2*N))
+		v = np.zeros(2*N)
+
+		grad = -(ps.k_v - ps.k_i)*ps.G
+		a_av = ps.k_i/np.mean(self.grain_size_distribution)
+		b_av = ps.k_v/np.mean(self.pore_size_distribution)
+
+		# Create the matrix M and vector v
+		for i in range(N):
+
+			# Periodic BC
+			im1 = (i-1)%N
+			tim1 = (2*i-1)%(2*N)
+			tip1 = (2*i+1)%(2*N)
+			tip2 = (2*i+2)%(2*N)
+
+			# Define a, b
+			a_i = ps.k_i/self.grain_size_distribution[i]
+			b_i = ps.k_v/self.pore_size_distribution[i]
+			b_im1 = ps.k_v/self.pore_size_distribution[im1]
+
+			# Insert matrix elements. 0-indexing, not 1-indexing as in thesis.
+			# eta_i^g has index 2i, eta_i^p has index 2i + 1
+			M[2*i , 2*i] = a_i + b_im1 + a_av
+			M[2*i, tip1] = -a_i
+			M[2*i, tim1] = -b_im1
+			M[tip1, 2*i] = -a_i
+			M[tip1, tip1] = a_i + b_i + b_av
+			M[tip1, tip2] = -b_i
+
+			# Insert vector element
+			v[2*i] = grad
+			v[tip1] = -grad
+		
+		# Solve matrix equation
+		eta = spsolve(M.tocsr(), v)
+
+		return eta
+	
+	def compute_v_D(self):
+		self.temperature_fluctuations = self.solve_heat_flux()
+		#print(self.temperature_fluctuations[0:3])
+		v_D_arr = np.zeros(self.chain_length)
+
+		for i in range(self.chain_length):
+			#self.snow_cells[i].v_D = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.pore_size_distribution[i] - ps.G)
+			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.pore_size_distribution[i] - ps.G)
+		
+		return v_D_arr
 
 	def __del__(self):
 

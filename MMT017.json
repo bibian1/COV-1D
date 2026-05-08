@@ -1,7 +1,7 @@
 {
     "sim_id": 1,
     "N": 3000,
-    "Niter": 10000,
+    "Niter": 30000,
     "N_save_evolution": 10,
     "N_save_distribution": 500,
     "density": 0.327,
@@ -12,6 +12,6 @@
     "pore_size_0": 3.7e-4,
     "pore_size_std": 3.3630e-4,
     "alpha_1": 1,
-    "alpha_2": 1,
+    "alpha_2": 0.00001,
     "alpha_distribution": "uniform"
 }
