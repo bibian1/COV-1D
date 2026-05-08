@@ -207,6 +207,7 @@ class Chain():
 		"recompute ALL velocities (since the temperature field changes)"
 		self.compute_velocities()
 		self.compute_growth_rates()
+		self.compute_survival_times()
 
 		# OLD: Recompute velocities for modified cells
 		# list_indices = set(np.array([k-1,k,k+1,s-1,s,s+1]))
@@ -422,9 +423,14 @@ class Chain():
 		M = lil_matrix((2*N, 2*N))
 		v = np.zeros(2*N)
 
-		grad = -(ps.k_v - ps.k_i)*ps.G
-		a_av = ps.k_i/np.mean(self.grain_size_distribution)
-		b_av = ps.k_v/np.mean(self.pore_size_distribution)
+		l_g_j = [o.grain_size for o in self.snow_cells] 
+		l_p_j = [o.pore_size for o in self.snow_cells]
+		l_g = np.mean(l_g_j)
+		l_p = np.mean(l_p_j)
+
+		grad = (ps.k_i - ps.k_v)*ps.G
+		a_av = ps.k_i/l_g
+		b_av = ps.k_v/l_p
 
 		# Create the matrix M and vector v
 		for i in range(N):
@@ -436,9 +442,9 @@ class Chain():
 			tip2 = (2*i+2)%(2*N)
 
 			# Define a, b
-			a_i = ps.k_i/self.grain_size_distribution[i]
-			b_i = ps.k_v/self.pore_size_distribution[i]
-			b_im1 = ps.k_v/self.pore_size_distribution[im1]
+			a_i = ps.k_i/l_g_j[i]
+			b_i = ps.k_v/l_p_j[i]
+			b_im1 = ps.k_v/l_p_j[im1]
 
 			# Insert matrix elements. 0-indexing, not 1-indexing as in thesis.
 			# eta_i^g has index 2i, eta_i^p has index 2i + 1
@@ -464,8 +470,7 @@ class Chain():
 		v_D_arr = np.zeros(self.chain_length)
 
 		for i in range(self.chain_length):
-			#self.snow_cells[i].v_D = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.pore_size_distribution[i] - ps.G)
-			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.pore_size_distribution[i] - ps.G)
+			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.snow_cells[i].pore_size + ps.G)
 		
 		return v_D_arr
 
