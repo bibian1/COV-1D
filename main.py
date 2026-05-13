@@ -28,24 +28,6 @@ os.environ["NO_PROXY"]="*"
 start_t = time.time()
 
 
-# ------ Make input files instead ----------
-# sim_id = argv[1]
-# print(sim_id)
-# N = int(argv[2])
-# Niter = int(argv[3])
-# N_save_evolution = int(argv[4])#arg 4
-# N_save_distribution = int(argv[5]) #arg 5
-# density = float(argv[6]) #arg 6
-# integration_type = argv[7] 
-# size_distribution = argv[8] #arg 6
-# grain_size_0 = float(argv[9])
-# grain_size_std = float(argv[10])
-# pore_size_0 = float(argv[11])
-# pore_size_std = float(argv[12])
-# alpha_distribution, alpha_1, alpha_2 = [argv[13],float(argv[14]),float(argv[15])]
-# print("alphas are ", alpha_1,alpha_2)
-# -----------------------------------------
-
 parser = argparse.ArgumentParser()
 parser.add_argument('--config', type=str, help='Path to JSON config file')
 parser.add_argument('--sim_id', type=int)
@@ -118,21 +100,38 @@ with open(metadata_file, "a", newline="") as f:
 
 
 "check last simulation number entry, produce new simulatino id"
+# metadata = pd.read_csv(metadata_file)
+# try:
+# 	last_entry = metadata.index[-1]
+# 	#last_sim = metadata['sim_id'][last_entry]
+# 	print(last_entry)
+# 	sim_id = int(last_entry) +1#arg 1
+# except IndexError:
+# 	last_entry = 0 # first simulation
+# 	sim_id = 0
+
+# "create new metadata based on input"
+# new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
+# metadata.loc[last_entry+1] = new_metadata
+# metadata.to_csv(metadata_file, index = False)
+
+
 metadata = pd.read_csv(metadata_file)
 try:
-	last_entry = metadata.index[-1]
-	#last_sim = metadata['sim_id'][last_entry]
-	print(last_entry)
-	sim_id = int(last_entry) +1#arg 1
-except IndexError:
-	last_entry = 0 # first simulation
-	sim_id = 0
+	sim_id = int(metadata['sim_id'].max()) + 1
+	print(f"New ID will be {sim_id}")
+
+except (ValueError, KeyError):
+    sim_id = 0  # empty or missing column
 
 "create new metadata based on input"
-new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
-metadata.loc[last_entry+1] = new_metadata
-metadata.to_csv(metadata_file, index = False)
+new_metadata = [sim_id, N, Niter, density, integration_type, size_distribution,
+                grain_size_0, grain_size_std, size_distribution, pore_size_0,
+                pore_size_std, alpha_distribution, alpha_1, misc]
 
+new_row = pd.DataFrame([new_metadata], columns=metadata.columns)
+metadata = pd.concat([metadata, new_row], ignore_index=True)
+metadata.to_csv(metadata_file, index=False)
 
 "results file evolution data"
 evolution_dir = result_dir + "/evolution_of_averages"
