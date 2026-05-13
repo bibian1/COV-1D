@@ -71,7 +71,8 @@ class Chain():
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
 			# nb2 = i.neighbors[1]
-			nb1 = (i.index+1)%self.chain_length
+			#nb1 = (i.index+1)%self.
+			nb1 = (i.index-1)%self.chain_length
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
 			i.update_velocity( alpha_i_plus_1 )
 
@@ -81,7 +82,8 @@ class Chain():
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
 			# nb1 = i.neighbors[2]
-			nb2 = (i.index-1)%self.chain_length
+			#nb2 = (i.index-1)%self.chain_length
+			nb2 = (i.index+1)%self.chain_length
 			v_nb2 = self.snow_cells[nb2].velocity
 
 			i.update_growth_rate( v_nb2 )
@@ -361,7 +363,6 @@ class Chain():
 		alpha_std = np.std(alpha_j)
 
 		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std]
-		print(result_list)
 
 		with open(path_to_file, "a") as file:
 			writer = csv.writer(file)

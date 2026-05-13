@@ -42,7 +42,8 @@ class SnowCell():
 	def update_growth_rate(self, velocity_nb2):
 
 
-		self.growth_rate = self.velocity -velocity_nb2
+		#self.growth_rate = self.velocity -velocity_nb2
+		self.growth_rate = velocity_nb2 - self.velocity
 
 	"Update survival_time due to changing grain size."
 	def update_survival_time(self):
