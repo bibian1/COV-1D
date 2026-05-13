@@ -75,7 +75,8 @@ class Chain():
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
 			# nb2 = i.neighbors[1]
-			nb1 = (i.index+1)%self.chain_length
+			# nb1 = (i.index+1)%self.chain_length 
+			nb1 = (i.index-1)%self.chain_length 
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
 			v_D_i = v_D_arr[i.index]
 			i.update_velocity(alpha_i_plus_1, v_D_i)
@@ -86,7 +87,8 @@ class Chain():
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
 			# nb1 = i.neighbors[2]
-			nb2 = (i.index-1)%self.chain_length
+			# nb2 = (i.index-1)%self.chain_length 
+			nb2 = (i.index+1)%self.chain_length 
 			v_nb2 = self.snow_cells[nb2].velocity
 
 			i.update_growth_rate( v_nb2 )
@@ -432,28 +434,34 @@ class Chain():
 		a_av = ps.k_i/l_g
 		b_av = ps.k_v/l_p
 
+		# Setting R_mf = inf does not recover original result but has t^-1/2
+		# a_av = 1e-11
+		# b_av = 1e-12
+
 		# Create the matrix M and vector v
 		for i in range(N):
 
 			# Periodic BC
 			im1 = (i-1)%N
+			tim2 = (2*i-2)%(2*N)
 			tim1 = (2*i-1)%(2*N)
 			tip1 = (2*i+1)%(2*N)
-			tip2 = (2*i+2)%(2*N)
+			
 
 			# Define a, b
-			a_i = ps.k_i/l_g_j[i]
+			a_i = ps.k_i/l_g_j[i] 
 			b_i = ps.k_v/l_p_j[i]
-			b_im1 = ps.k_v/l_p_j[im1]
+			a_im1 = ps.k_i/l_g_j[im1] #shifted for pore first indexing
 
 			# Insert matrix elements. 0-indexing, not 1-indexing as in thesis.
 			# eta_i^g has index 2i, eta_i^p has index 2i + 1
-			M[2*i , 2*i] = a_i + b_im1 + a_av
-			M[2*i, tip1] = -a_i
-			M[2*i, tim1] = -b_im1
-			M[tip1, 2*i] = -a_i
-			M[tip1, tip1] = a_i + b_i + b_av
-			M[tip1, tip2] = -b_i
+			M[2*i, tim2] = a_av - a_im1 - b_i
+			M[2*i , tim1] = a_im1
+			M[2*i, tip1] = b_i
+			M[tip1, tim2] = b_i
+			M[tip1, 2*i] = a_i
+			M[tip1, tip1] = b_av - a_i - b_i
+			
 
 			# Insert vector element
 			v[2*i] = grad
@@ -470,7 +478,7 @@ class Chain():
 		v_D_arr = np.zeros(self.chain_length)
 
 		for i in range(self.chain_length):
-			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+2)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)])/self.snow_cells[i].pore_size + ps.G)
+			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i-2)%(2*self.chain_length)])/self.snow_cells[i].pore_size + ps.G)
 		
 		return v_D_arr
 
