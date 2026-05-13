@@ -100,38 +100,23 @@ with open(metadata_file, "a", newline="") as f:
 
 
 "check last simulation number entry, produce new simulatino id"
-# metadata = pd.read_csv(metadata_file)
-# try:
-# 	last_entry = metadata.index[-1]
-# 	#last_sim = metadata['sim_id'][last_entry]
-# 	print(last_entry)
-# 	sim_id = int(last_entry) +1#arg 1
-# except IndexError:
-# 	last_entry = 0 # first simulation
-# 	sim_id = 0
-
-# "create new metadata based on input"
-# new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
-# metadata.loc[last_entry+1] = new_metadata
-# metadata.to_csv(metadata_file, index = False)
-
-
 metadata = pd.read_csv(metadata_file)
 try:
-	sim_id = int(metadata['sim_id'].max()) + 1
-	print(f"New ID will be {sim_id}")
+	last_entry = metadata['sim_id'].max()
+	sim_id = int(last_entry) +1#arg 1
+	print(f"Last ID was {last_entry}. New ID will be {sim_id}")
+	if sim_id in metadata["sim_id"].values:
+		raise ValueError(f"Sim id {sim_id} already in use")
 
-except (ValueError, KeyError):
-    sim_id = 0  # empty or missing column
+except IndexError:
+	last_entry = 0 # first simulation
+	sim_id = 0
 
 "create new metadata based on input"
-new_metadata = [sim_id, N, Niter, density, integration_type, size_distribution,
-                grain_size_0, grain_size_std, size_distribution, pore_size_0,
-                pore_size_std, alpha_distribution, alpha_1, misc]
+new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
+metadata.loc[last_entry+1] = new_metadata
+metadata.to_csv(metadata_file, index = False)
 
-new_row = pd.DataFrame([new_metadata], columns=metadata.columns)
-metadata = pd.concat([metadata, new_row], ignore_index=True)
-metadata.to_csv(metadata_file, index=False)
 
 "results file evolution data"
 evolution_dir = result_dir + "/evolution_of_averages"
