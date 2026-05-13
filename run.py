@@ -12,9 +12,9 @@ alpha_values = [2.87784966e-01, 4.80054256e-02, 8.00778762e-03, 1.33577948e-03,
 # alpha_values = [2.22821447e-11, 3.71688576e-12, 6.20013914e-13]
 
 # For experimental data
-alphas_dataset = [1.18e-5, 1.18e-4]
+alphas_dataset = np.logspace(-2, -5, 10)
 
-niter_old = 25000
+niter_old = 5000
 niter_new = 42000
 
 for i, alpha in enumerate(alphas_dataset):
