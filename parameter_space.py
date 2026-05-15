@@ -23,7 +23,7 @@ D_v = 2.0e-5 # m^2/s
 d_0 = 9.7e-10 #m
 G = 50 #K/m
 phi = .3
-v_D_prefactor = D_v/rho_i*drho_dT 
+v_D_prefactor = drho_dT*D_v/(rho_i*k_v)
 
 
 k_eff1D = k_v*k_i/(k_v*(1-phi)+k_i*phi)

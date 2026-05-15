@@ -21,8 +21,8 @@ class SnowCell():
 
 		
 		self.pore_size = pore_size
-		self.pore_position = self.cell_position + .5*self.pore_size
 		self.grain_size = grain_size
+		self.grain_position = self.cell_position + .5*self.grain_size
 		self.attach_coef = attach_coef
 		self.neighbors = neighbors
 		self.velocity = velocity
@@ -38,14 +38,14 @@ class SnowCell():
 		factor = ps.D_v/ps.v_kin*(self.attach_coef + float(attach_coef_nb1))/(self.attach_coef*float(attach_coef_nb1))/self.pore_size
 		self.velocity =v_D_i/(1+factor)
 		#self.velocity =v_D_i #test
+		#self.velocity =ps.v_D/(1+factor)
 		
 
 	"Update growth rate, due to change in velocity of this cell, or the first neighbor"
 	def update_growth_rate(self, velocity_nb2):
 
 
-		#self.growth_rate = self.velocity -velocity_nb2
-		self.growth_rate = velocity_nb2 - self.velocity
+		self.growth_rate = self.velocity -velocity_nb2 # correct for grain-first index convention
 
 	"Update survival_time due to changing grain size."
 	def update_survival_time(self):

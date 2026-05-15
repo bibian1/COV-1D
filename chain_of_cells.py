@@ -29,31 +29,21 @@ class Chain():
 
 		"initiate snowcell positions "
 		position_x0 = [0]
-		position_x1 = [.5*self.pore_size_distribution[0]]
-		position_x2 = [self.pore_size_distribution[0]+.5*self.grain_size_distribution[0]]
+		position_x1 = [.5*self.grain_size_distribution[0]] # start with grain
+		position_x2 = [self.grain_size_distribution[0]+.5*self.pore_size_distribution[0]]
 
 		for i in self.index_list[1:]:
 			cell_size = self.pore_size_distribution[i-1]+self.grain_size_distribution[i-1]
 			position_x0.append(position_x0[i-1] + cell_size)
-			position_x1.append(position_x0[i-1] + cell_size + .5*self.pore_size_distribution[i])
-			position_x2.append(position_x0[i-1] + cell_size + self.pore_size_distribution[i]+.5*self.grain_size_distribution[i])
+			position_x1.append(position_x0[i-1] + cell_size + .5*self.grain_size_distribution[i])
+			position_x2.append(position_x0[i-1] + cell_size + self.grain_size_distribution[i]+.5*self.pore_size_distribution[i])
 		
 		self.cell_positions = position_x0
-		self.pore_positions = position_x1
-		self.grain_positions = position_x2
+		self.grain_positions = position_x1
+		self.pore_positions = position_x2
 
 		self.total_size = sum(self.pore_size_distribution)+sum(self.grain_size_distribution)
 		
-		# "initiate snow cells neighbors "
-
-		# neighbor_1 = (self.index_list+1)%self.chain_length
-		# neighbor_2 = (self.index_list-1)%self.chain_length
-		# neighbor_3 = (self.index_list-2)%self.chain_length
-
-		# self.neighbors = []
-
-		# for i in self.index_list:
-		# 	self.neighbors.append([neighbor_1[i],neighbor_2[i],neighbor_3[i]])
 
 		"initiate snow cells neighbors "
 
@@ -74,21 +64,19 @@ class Chain():
 
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
-			# nb2 = i.neighbors[1]
-			# nb1 = (i.index+1)%self.chain_length 
-			nb1 = (i.index-1)%self.chain_length 
+
+			nb1 = (i.index+1)%self.chain_length # correct for grain first
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
 			v_D_i = v_D_arr[i.index]
 			i.update_velocity(alpha_i_plus_1, v_D_i)
 
 
 	def compute_growth_rates( self ):
-		#ui = vi+1 - vi?
+
 		for i in self.snow_cells:
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
-			# nb1 = i.neighbors[2]
-			# nb2 = (i.index-1)%self.chain_length 
-			nb2 = (i.index+1)%self.chain_length 
+
+			nb2 = (i.index-1)%self.chain_length 
 			v_nb2 = self.snow_cells[nb2].velocity
 
 			i.update_growth_rate( v_nb2 )
@@ -108,10 +96,8 @@ class Chain():
 		for i in self.snow_cells:
 
 			
-			i.pore_position = i.cell_position + i.pore_size/2
-			i.grain_position = i.cell_position + i.pore_size + i.grain_size/2
-
-
+			i.grain_position = i.cell_position + i.grain_size/2
+			i.pore_position = i.cell_position + i.grain_size + i.pore_size/2
 
 			position_cells.append(i.cell_position)
 
@@ -161,9 +147,6 @@ class Chain():
 
 		"add pore size k to index k-1"
 		self.snow_cells[(k-1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k-1)%self.chain_length].pore_size 
-
-
-
 
 		"new cell attributes s assigned temporarily to snow cell k"
 
@@ -233,82 +216,8 @@ class Chain():
 
 
 
-
 		self.time = self.time+self.dt
 
-
-
-
-
-
-	def integration_mass_conserving(self):
-		"depracated!!! important: redundency is not build in"
-
-		"define the integration time by finding the smallest survival time of negative survival times."
-		survival_times = [o.survival_time for o in self.snow_cells]
-
-		"the growing grains have postive survival times and therefore are assigned 'nan', see snow_cells.update_survival_time()"
-		self.dt = abs(np.nanmax(survival_times))
-
-
-		"INTEGRATION OF GRAIN SIZE"
-
-		for i in self.snow_cells:
-			i.grain_size = i.grain_size+ i.growth_rate*self.dt
-
-
-
-		"define index k"
-		k = np.where(survival_times == -self.dt)[0][0]
-		"new cell insertion point"
-
-				
-
-		"add pore size k to index k+1"
-		self.snow_cells[(k+1)%self.chain_length].pore_size = self.snow_cells[k].pore_size + self.snow_cells[(k+1)%self.chain_length].pore_size 
-
-
-		"shift all indexes between k and N, and delete snowcell k "
-
-		for i in range((k+1)%self.chain_length , self.chain_length ):
-			self.snow_cells[i].index = self.snow_cells[i].index - 1 
-
-			
-		self.snow_cells.pop(k)
-
-		self.chain_length = len(self.snow_cells)
-		
-
-		"identify new neighbors"
-
-
-		# for i in self.snow_cells:
-		# 	j = i.index
-		# 	i.neighbors = [(j+1)%self.chain_length,(j-1)%self.chain_length,(j-2)%self.chain_length]
-
-		for i in self.snow_cells :
-			
-
-			if i.index == (k-1)%self.chain_length or (k)%self.chain_length or (k+1)%self.chain_length:
-
-				# nb2_i = int(i.neighbors[1])
-				nb2_i = (i.index-1)%self.chain_length
-
-
-
-				v2 = self.snow_cells[nb2_i].attach_coef
-				i.update_velocity(v2)
-
-				# nb1_i = int(i.neighbors[0])
-				nb1_i = (i.index+1)%self.chain_length
-
-				v1 = self.snow_cells[nb1_i].velocity
-
-				i.update_growth_rate(v1)
-
-			i.update_survival_time()
-
-		self.time = self.time+self.dt
 
 
 	def save_chain_attributes(self, iteration , path_to_file ):
@@ -422,63 +331,85 @@ class Chain():
 
 	def solve_heat_flux(self):
 		N = self.chain_length
-		M = lil_matrix((2*N, 2*N))
-		v = np.zeros(2*N)
+		M = lil_matrix((4*N, 4*N))
+		v = np.zeros(4*N)
 
-		l_g_j = [o.grain_size for o in self.snow_cells] 
-		l_p_j = [o.pore_size for o in self.snow_cells]
-		l_g = np.mean(l_g_j)
-		l_p = np.mean(l_p_j)
+		l_g = [o.grain_size for o in self.snow_cells] 
+		l_p = [o.pore_size for o in self.snow_cells]
+		L = np.sum(l_g) + np.sum(l_p)
+		phi = np.sum(l_g)/L
+		R_mf = L/(2*N) * (phi/ps.k_i + (1-phi)/ps.k_v)
+		c = 1/R_mf
+		T1 = ps.T_av
+		T2 = T1 + ps.G*L
 
-		grad = (ps.k_i - ps.k_v)*ps.G
-		a_av = ps.k_i/l_g
-		b_av = ps.k_v/l_p
+		# Resistors
+		def R_1(j):
+			if j%2 == 0: # even
+				R_1 = (1/2)*(l_g[j//2]/ps.k_i + l_p[j//2]/ps.k_v)
+			else: # odd
+				R_1 = (1/2)*(l_g[(j+1)//2]/ps.k_i + l_p[(j-1)//2]/ps.k_v)
+			return R_1
 
-		# Setting R_mf = inf does not recover original result but has t^-1/2
-		# a_av = 1e-11
-		# b_av = 1e-12
+		def R_2(j):
+			if j%2 == 0:
+				R_2 = l_g[j//2]/ps.k_i
+			else:
+				R_2 = l_p[j//2]/ps.k_v
+			return R_2
 
-		# Create the matrix M and vector v
-		for i in range(N):
-
-			# Periodic BC
-			im1 = (i-1)%N
-			tim2 = (2*i-2)%(2*N)
-			tim1 = (2*i-1)%(2*N)
-			tip1 = (2*i+1)%(2*N)
-			
+		# Create the matrix M
+		for i in range(1, 2*N-1):
 
 			# Define a, b
-			a_i = ps.k_i/l_g_j[i] 
-			b_i = ps.k_v/l_p_j[i]
-			a_im1 = ps.k_i/l_g_j[im1] #shifted for pore first indexing
+			a_im1 = 1/R_1(i-1)
+			a_i = 1/R_1(i)
+			b_i = 1/R_2(i)
 
-			# Insert matrix elements. 0-indexing, not 1-indexing as in thesis.
-			# eta_i^g has index 2i, eta_i^p has index 2i + 1
-			M[2*i, tim2] = a_av - a_im1 - b_i
-			M[2*i , tim1] = a_im1
-			M[2*i, tip1] = b_i
-			M[tip1, tim2] = b_i
-			M[tip1, 2*i] = a_i
-			M[tip1, tip1] = b_av - a_i - b_i
-			
+			# Insert matrix elements
+			M[2*i , 2*i-2] = a_im1
+			M[2*i, 2*i] = -a_im1 - a_i - b_i
+			M[2*i, 2*i+1] = b_i
+			M[2*i, 2*i+2] = a_i
+			M[2*i+1, 2*i-1] = c
+			M[2*i+1, 2*i] = b_i
+			M[2*i+1, 2*i+1] = -2*c-b_i
+			M[2*i+1, 2*i+3] = c
 
-			# Insert vector element
-			v[2*i] = grad
-			v[tip1] = -grad
-		
+		# Boundaries
+		for j in [0, 1]:           # T_0^(1) and T_0^(2) = T1
+			M[j, :] = 0
+			M[j, j] = 1
+		v[0], v[1] = T1, T1
+
+		for j in [4*N-2, 4*N-1]:  # T_{2N-1}^(1) and T_{2N-1}^(2) = T2
+			M[j, :] = 0
+			M[j, j] = 1
+		v[4*N-2], v[4*N-1] = T2, T2
+
 		# Solve matrix equation
-		eta = spsolve(M.tocsr(), v)
+		T = spsolve(M.tocsr(), v)
 
-		return eta
+		# Local temperatures
+		T_top = T[0::2] # temperatures of nodes in the chain
+		T_bot = T[1::2] # temperatures of mean field nodes
+
+		# Heat fluxes 
+		q_top  = np.array([(T_top[i+1] - T_top[i]) / R_1(i) for i in range(2*N - 1)])
+		#q_bot  = np.array([(T_bot[i+1] - T_bot[i]) / R_mf  for i in range(2*N - 1)])
+		#q_cross = np.array([(T_bot[i] - T_top[i]) / R_2(i) for i in range(2*N)])
+		#q = np.mean(q_top + q_bot) # total heat flux
+		#k_eff = q*L/(T2-T1)
+		TG_pores = q_top[0::2]/ps.k_v
+		
+		return TG_pores
 	
 	def compute_v_D(self):
-		self.temperature_fluctuations = self.solve_heat_flux()
-		#print(self.temperature_fluctuations[0:3])
+		TG_pores = self.solve_heat_flux()
 		v_D_arr = np.zeros(self.chain_length)
 
 		for i in range(self.chain_length):
-			v_D_arr[i] = ps.v_D_prefactor * ((self.temperature_fluctuations[(2*i+1)%(2*self.chain_length)] - self.temperature_fluctuations[(2*i-2)%(2*self.chain_length)])/self.snow_cells[i].pore_size + ps.G)
+			v_D_arr[i] = ps.v_D_prefactor * TG_pores[i]
 		
 		return v_D_arr
 
