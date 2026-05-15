@@ -16,6 +16,8 @@ def solve_heat_flux(N, l_g, l_p):
     M = lil_matrix((2*N, 2*N))
     v = np.zeros(2*N)
     grad = (k_i - k_v)*G
+    a_av = k_i/np.mean(l_g)
+    b_av = k_v/np.mean(l_p)
 
     # Create the matrix M and vector v
     for i in range(N):
@@ -30,8 +32,6 @@ def solve_heat_flux(N, l_g, l_p):
         a_i = k_i/l_g[i]
         b_i = k_v/l_p[i]
         b_im1 = k_v/l_p[im1]
-        a_av = k_i/np.mean(l_g)
-        b_av = k_v/np.mean(l_p)
 
         # Insert matrix elements. 0-indexing, not 1-indexing as in thesis.
         # eta_i^g has index 2i, eta_i^p has index 2i + 1
@@ -46,9 +46,6 @@ def solve_heat_flux(N, l_g, l_p):
         v[2*i] = grad
         v[tip1] = -grad
     
-    # M[-1, :] = 1.0
-    # v[-1]    = 0.0
-    #print(M)
 
     # Solve matrix equation
     eta = spsolve(M.tocsr(), v)

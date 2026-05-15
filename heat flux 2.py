@@ -74,14 +74,16 @@ def solve_heat_flux(N, l_g, l_p, T1, T2):
     q_top  = np.array([(T_top[i+1] - T_top[i]) / R_1(i) for i in range(2*N - 1)])
     q_bot  = np.array([(T_bot[i+1] - T_bot[i]) / R_mf  for i in range(2*N - 1)])
     q_cross = np.array([(T_bot[i] - T_top[i]) / R_2(i) for i in range(2*N)])
-    q = np.mean(q_top + q_bot)
+    q = np.mean(q_top + q_bot) # total heat flux
     k_eff = q*L/(T2-T1)
+    TG_grains = q_top[1::2]/k_i
+    TG_pores = q_top[0::2]/k_v
 
-    return T_top, T_bot, q_top, q_bot, q_cross, q, k_eff
+    return T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores
 
 
 #--------------------
-N = 10
+N = 30
 
 # Create pores and grains
 meanx_g = 1.8e-4
@@ -103,12 +105,17 @@ T1 = 263
 T2 = T1 + G*L # This is not a good approx for long chains... 
 
 
-T_top, T_bot, q_top, q_bot, q_cross, q, k_eff = solve_heat_flux(N, l_g, l_p, T1, T2)
+T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = solve_heat_flux(N, l_g, l_p, T1, T2)
 
 print(f"Total heat flux, new: {q}")
 print(f"Total heat flux, old: {G*k_eff1D}")
 print(f"Effective conductivity, new: {k_eff}")
 print(f"Effective conductivity, old: {k_eff1D}")
+print(f"Mean pore temperature gradient, new: {np.mean(TG_pores)}")
+print(f"Pore temperature gradient, old: {G*k_eff/k_v}")
+print(f"Mean grain temperature gradient, new: {np.mean(TG_grains)}")
+print(f"Grain temperature gradient, old: {G*k_eff/k_i}")
+
 
 plt.figure() #even nodes are grains
 plt.plot(np.arange(0, len(q_cross), 2), q_cross[0::2], "o", color="red", label="grain")
@@ -120,8 +127,15 @@ plt.legend()
 plt.title(f"Flux into the chain from the mean field, N = {N}")
 
 plt.figure()
+plt.title(r"q = $q_i^{(1)} + q_i^{(2)}$, should be constant")
+plt.xlabel("Node position")
+plt.ylabel("q, total heat flux")
+plt.plot(np.arange(len(q_top)), q_top+q_bot)
+
+plt.figure()
 plt.plot(np.arange(len(T_top)), T_top)
 plt.xlabel("Node position")
 plt.ylabel("Temperature [K]")
 plt.title(f"N = {N}")
+
 plt.show()
