@@ -81,8 +81,9 @@ def solve_heat_flux(N, l_g, l_p, T1, T2):
 
 
 #--------------------
-N = 50
+N = 10
 
+# Create pores and grains
 meanx_g = 1.8e-4
 var_g = 1.3266e-4**2
 mu_g = np.log(meanx_g**2/np.sqrt(var_g+meanx_g**2))
@@ -93,10 +94,11 @@ var_p = 3.3630e-4**2
 mu_p = np.log(meanx_p**2/np.sqrt(var_p+meanx_p**2))
 sigma_p = np.sqrt(np.log(1+var_p/meanx_p**2))
 l_p = np.random.lognormal(mu_p, sigma_p, N)
+
+
 L = np.sum(l_g) + np.sum(l_p)
 phi = np.sum(l_g)/L
 k_eff1D = k_v*k_i/(k_v*(1-phi)+k_i*phi)
-
 T1 = 263
 T2 = T1 + G*L # This is not a good approx for long chains... 
 
@@ -109,8 +111,8 @@ print(f"Effective conductivity, new: {k_eff}")
 print(f"Effective conductivity, old: {k_eff1D}")
 
 plt.figure() #even nodes are grains
-plt.plot(np.arange(len(q_cross)/2), q_cross[0::2], "o", color="red", label="grain")
-plt.plot(np.arange(len(q_cross)/2), q_cross[1::2], "o", color="blue", label="pore")
+plt.plot(np.arange(0, len(q_cross), 2), q_cross[0::2], "o", color="red", label="grain")
+plt.plot(np.arange(1, len(q_cross)+1, 2), q_cross[1::2], "o", color="blue", label="pore")
 plt.xlabel("Node position")
 plt.ylabel("q^(3) [J]")
 plt.grid()
