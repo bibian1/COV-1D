@@ -26,7 +26,7 @@ phi = .3
 
 
 
-k_eff1D = k_v*k_i/(k_v*(1-phi)+k_i*phi)
+k_eff1D = k_v*k_i/(k_i*(1-phi)+k_v*phi)
 "for 1D the local temperature is only depending on density and is the same at each pore"
 v_D = k_eff1D/k_v*G*D_v/rho_i*drho_dT 
 
