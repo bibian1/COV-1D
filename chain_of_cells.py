@@ -33,26 +33,15 @@ class Chain():
 		for i in self.index_list[1:]:
 			cell_size = self.pore_size_distribution[i-1]+self.grain_size_distribution[i-1]
 			position_x0.append(position_x0[i-1] + cell_size)
-			position_x1.append(position_x0[i-1] + cell_size + .5*self.pore_size_distribution[i])
-			position_x2.append(position_x0[i-1] + cell_size + self.pore_size_distribution[i]+.5*self.grain_size_distribution[i])
+			position_x1.append(position_x0[i-1] + cell_size + .5*self.grain_size_distribution[i])
+			position_x2.append(position_x0[i-1] + cell_size + self.grain_size_distribution[i]+.5*self.pore_size_distribution[i])
 		
 		self.cell_positions = position_x0
-		self.pore_positions = position_x1
-		self.grain_positions = position_x2
+		self.grain_positions = position_x1
+		self.pore_positions = position_x2
 
 		self.total_size = sum(self.pore_size_distribution)+sum(self.grain_size_distribution)
 		
-		# "initiate snow cells neighbors "
-
-		# neighbor_1 = (self.index_list+1)%self.chain_length
-		# neighbor_2 = (self.index_list-1)%self.chain_length
-		# neighbor_3 = (self.index_list-2)%self.chain_length
-
-		# self.neighbors = []
-
-		# for i in self.index_list:
-		# 	self.neighbors.append([neighbor_1[i],neighbor_2[i],neighbor_3[i]])
-
 		"initiate snow cells neighbors "
 
 		self.snow_cells = []
@@ -69,10 +58,7 @@ class Chain():
 	def compute_velocities( self ):
 
 		for i in self.snow_cells:
-            #important! velocity is defined by the attachement coefficient from nb 2
-			# nb2 = i.neighbors[1]
-			#nb1 = (i.index+1)%self.
-			nb1 = (i.index-1)%self.chain_length
+			nb1 = (i.index+1)%self.chain_length
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
 			i.update_velocity( alpha_i_plus_1 )
 
@@ -80,10 +66,7 @@ class Chain():
 	def compute_growth_rates( self ):
 
 		for i in self.snow_cells:
-			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
-			# nb1 = i.neighbors[2]
-			#nb2 = (i.index-1)%self.chain_length
-			nb2 = (i.index+1)%self.chain_length
+			nb2 = (i.index-1)%self.chain_length
 			v_nb2 = self.snow_cells[nb2].velocity
 
 			i.update_growth_rate( v_nb2 )
@@ -103,8 +86,8 @@ class Chain():
 		for i in self.snow_cells:
 
 			
-			i.pore_position = i.cell_position + i.pore_size/2
-			i.grain_position = i.cell_position + i.pore_size + i.grain_size/2
+			i.grain_position = i.cell_position + i.grain_size/2
+			i.pore_position = i.cell_position + i.grain_size + i.pore_size/2
 
 
 
