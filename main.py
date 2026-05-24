@@ -44,10 +44,10 @@ parser.add_argument('--pore_size_std', type=float)
 parser.add_argument('--alpha_distribution', type=str)
 parser.add_argument('--alpha_1', type=float)
 parser.add_argument('--alpha_2', type=float)
+parser.add_argument('--R_mf_factor', type=float)
 #parser.add_argument('--misc', type=str)
 args = parser.parse_args()
 
-misc = "parameterspace"
 cfg = {}
 if args.config:
     with open(args.config) as f:
@@ -59,12 +59,13 @@ for key, value in vars(args).items():
         cfg[key] = value
 
 locals().update(cfg)
+misc = "R_mf: " + str(R_mf_factor)
 #--------------
 
 "building the chain of snow cells"
 my_chain =modelChain(N)
 # my_chain.some_random_function()
-my_chain.setParameters(grain_size_0, grain_size_std, pore_size_0, pore_size_std ,size_distribution )
+my_chain.setParameters(grain_size_0, grain_size_std, pore_size_0, pore_size_std ,size_distribution, R_mf_factor )
 my_chain.setKinetics(alpha_distribution, alpha_1, alpha_2)
 
 print("alphas reset" )

@@ -17,12 +17,21 @@ alphas_dataset = np.logspace(-2, -5, 10)
 niter_old = 5000
 niter_new = 42000
 
-for i, alpha in enumerate(alphas_dataset):
+# for i, alpha in enumerate(alphas_dataset):
+#     subprocess.run([
+#         "python", "main.py",
+#         "--config", "MMT017.json",
+#         "--Niter", str(niter_old),
+#         "--alpha_1", str(alpha),
+#         # "--grain_size_std", str(1e-4),
+#         # "--pore_size_std", str(1e-4),
+#     ])
+
+factors = np.logspace(-3, 3, 7)
+
+for i, f in enumerate(factors):
     subprocess.run([
         "python", "main.py",
         "--config", "MMT017.json",
-        "--Niter", str(niter_old),
-        "--alpha_1", str(alpha),
-        # "--grain_size_std", str(1e-4),
-        # "--pore_size_std", str(1e-4),
+        "--R_mf_factor", str(f)
     ])

@@ -338,7 +338,7 @@ class Chain():
 		l_p = [o.pore_size for o in self.snow_cells]
 		L = np.sum(l_g) + np.sum(l_p)
 		phi = np.sum(l_g)/L
-		R_mf = L/(2*N) * (phi/ps.k_i + (1-phi)/ps.k_v)
+		R_mf = (L/(2*N) * (phi/ps.k_i + (1-phi)/ps.k_v)) * self.R_mf_factor
 		c = 1/R_mf
 		T1 = ps.T_av
 		T2 = T1 + ps.G*L
@@ -428,7 +428,7 @@ class modelChain(Chain):
 
 		self.chain_length  = chain_length
 
-	def setParameters(self, grain_size_0 = 1.0e-5 , grain_size_std = 1.0e-6, pore_size_0 = 3.0e-5, pore_size_std = 3.0e-6  ,size_distribution_type = ['lognormal']):
+	def setParameters(self, grain_size_0 = 1.0e-5 , grain_size_std = 1.0e-6, pore_size_0 = 3.0e-5, pore_size_std = 3.0e-6  ,size_distribution_type = ['lognormal'], R_mf_factor = 1):
 
 		self.lg_av = grain_size_0
 		self.lg_std = grain_size_std
@@ -442,6 +442,8 @@ class modelChain(Chain):
 
 		self.index_list = np.array([*range(self.chain_length)]) 
 		self.size_distribution_type = size_distribution_type
+
+		self.R_mf_factor = R_mf_factor
 
 		self.initiate_model_size_distributions()
 
