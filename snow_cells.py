@@ -36,8 +36,8 @@ class SnowCell():
 
 
 		factor = ps.D_v/ps.v_kin*(self.attach_coef + float(attach_coef_nb1))/(self.attach_coef*float(attach_coef_nb1))/self.pore_size
-		self.velocity =v_D_i/(1+factor)
-		#self.velocity =v_D_i #test
+		#self.velocity =v_D_i/(1+factor)
+		self.velocity =v_D_i #test
 		#self.velocity =ps.v_D/(1+factor)
 		
 
