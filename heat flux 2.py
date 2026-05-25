@@ -11,12 +11,12 @@ drho_dT = 1.74e-4
 D_v = 2.0e-5 # m^2/s
 v_D_prefactor = D_v/rho_i*drho_dT 
 
-def solve_heat_flux(N, l_g, l_p, T1, T2):
+def solve_heat_flux(N, l_g, l_p, T1, T2, factor = 1):
     M = lil_matrix((4*N, 4*N))
     v = np.zeros(4*N)
     L = np.sum(l_g) + np.sum(l_p)
     phi = np.sum(l_g)/L
-    R_mf = L/(2*N) * (phi/k_i + (1-phi)/k_v)
+    R_mf = (L/(2*N) * (phi/k_i + (1-phi)/k_v))*factor
     c = 1/R_mf
 
     # Resistors
@@ -81,9 +81,17 @@ def solve_heat_flux(N, l_g, l_p, T1, T2):
 
     return T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores
 
+def compute_v_D(TG_pores):
+    N = len(TG_pores)
+    v_D_arr = np.zeros(N)
+
+    for i in range(N):
+        v_D_arr[i] = v_D_prefactor * TG_pores[i]
+    
+    return v_D_arr
 
 #--------------------
-N = 30
+N = 1000
 
 # Create pores and grains
 meanx_g = 1.8e-4
@@ -100,51 +108,194 @@ l_p = np.random.lognormal(mu_p, sigma_p, N)
 
 L = np.sum(l_g) + np.sum(l_p)
 phi = np.sum(l_g)/L
-k_eff1D = k_v*k_i/(k_v*(1-phi)+k_i*phi)
+k_eff1D = k_v*k_i/(k_i*(1-phi)+k_v*phi)
 T1 = 263
 T2 = T1 + G*L # This is not a good approx for long chains... 
 
 
-T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = solve_heat_flux(N, l_g, l_p, T1, T2)
+########################################################################################################
+# T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = solve_heat_flux(N, l_g, l_p, T1, T2)
 
-print(f"Total heat flux, new: {q}")
-print(f"Total heat flux, old: {G*k_eff1D}")
-print(f"Effective conductivity, new: {k_eff}")
-print(f"Effective conductivity, old: {k_eff1D}")
-print(f"Mean pore temperature gradient, new: {np.mean(TG_pores)}")
-print(f"Pore temperature gradient, old: {G*k_eff/k_v}")
-print(f"Mean grain temperature gradient, new: {np.mean(TG_grains)}")
-print(f"Grain temperature gradient, old: {G*k_eff/k_i}")
-print(f"Mean flux through through top rail: {np.mean(q_top)}")
-print(f"Mean flux through bottom rail: {np.mean(q_bot)}")
+# print(f"Total heat flux, new: {q}")
+# print(f"Total heat flux, old: {G*k_eff1D}")
+# print(f"Effective conductivity, new: {k_eff}")
+# print(f"Effective conductivity, old: {k_eff1D}")
+# print(f"Mean pore temperature gradient, new: {np.mean(TG_pores)}")
+# print(f"Pore temperature gradient, old: {G*k_eff/k_v}")
+# print(f"Mean grain temperature gradient, new: {np.mean(TG_grains)}")
+# print(f"Grain temperature gradient, old: {G*k_eff/k_i}")
+# print(f"Mean flux through through top rail: {np.mean(q_top)}")
+# print(f"Mean flux through bottom rail: {np.mean(q_bot)}")
 
-plt.figure() #even nodes are grains
-plt.plot(np.arange(0, len(q_cross), 2), q_cross[0::2], "o", color="red", label="grain")
-plt.plot(np.arange(1, len(q_cross)+1, 2), q_cross[1::2], "o", color="blue", label="pore")
-plt.xlabel("Node position")
-plt.ylabel("q^(3) [W/m^2]")
-plt.grid()
-plt.legend()
-plt.title(f"Flux into the chain from the mean field, N = {N}")
+# plt.figure() #even nodes are grains
+# plt.plot(np.arange(0, len(q_cross), 2), q_cross[0::2], "o", color="red", label="grain")
+# plt.plot(np.arange(1, len(q_cross)+1, 2), q_cross[1::2], "o", color="blue", label="pore")
+# plt.xlabel("Node position")
+# plt.ylabel("q^(3) [W/m^2]")
+# plt.grid()
+# plt.legend()
+# plt.title(f"Flux into the chain from the mean field, N = {N}")
 
-plt.figure()
-plt.title(r"q = $q_i^{(1)} + q_i^{(2)}$, should be constant")
-plt.xlabel("Node position")
-plt.ylabel("q, total heat flux")
-plt.plot(np.arange(len(q_top)), q_top+q_bot)
+# plt.figure()
+# plt.title(r"q = $q_i^{(1)} + q_i^{(2)}$, should be constant")
+# plt.xlabel("Node position")
+# plt.ylabel("q, total heat flux")
+# plt.plot(np.arange(len(q_top)), q_top+q_bot)
 
-plt.figure()
-plt.plot(np.arange(len(T_top)), T_top)
-plt.xlabel("Node position")
-plt.ylabel("Temperature [K]")
-plt.title(f"N = {N}")
+# plt.figure()
+# plt.plot(np.arange(len(T_top)), T_top)
+# plt.xlabel("Node position")
+# plt.ylabel("Temperature [K]")
+# plt.title(f"N = {N}")
 
-plt.figure()
-plt.plot(np.arange(len(q_top)), q_top, label="top rail (chain)")
-plt.plot(np.arange(len(q_bot)), q_bot, label = "bottom rail (mean field)")
-plt.xlabel("Node position")
-plt.ylabel("q")
-plt.title("Heat fluxes q_i^(1) and q_i^(2)")
-plt.legend()
+# plt.figure()
+# plt.plot(np.arange(len(q_top)), q_top, label="top rail (chain)")
+# plt.plot(np.arange(len(q_bot)), q_bot, label = "bottom rail (mean field)")
+# plt.xlabel("Node position")
+# plt.ylabel("q")
+# plt.title("Heat fluxes q_i^(1) and q_i^(2)")
+# plt.legend()
+
+# plt.show()
+########################################################################################################
+
+factors = np.logspace(-5, 5, 11)
+
+# --- Data collection ---
+results = {
+    'q':               np.zeros(len(factors)),
+    'k_eff':           np.zeros(len(factors)),
+    'TG_pore_mean':    np.zeros(len(factors)),
+    'TG_pore_std':     np.zeros(len(factors)),
+    'TG_grain_mean':   np.zeros(len(factors)),
+    'TG_grain_std':    np.zeros(len(factors)),
+    'q_top_mean':      np.zeros(len(factors)),
+    'q_top_std':       np.zeros(len(factors)),
+    'q_bot_mean':      np.zeros(len(factors)),
+    'q_bot_std':       np.zeros(len(factors)),
+    'q_cross_mean':    np.zeros(len(factors)),
+    'q_cross_std':     np.zeros(len(factors)),
+    'vD_mean':         np.zeros(len(factors)),
+    'vD_std':          np.zeros(len(factors)),
+}
+
+for i, factor in enumerate(factors):
+    T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = \
+        solve_heat_flux(N, l_g, l_p, T1, T2, factor=factor)
+    vD_arr = compute_v_D(TG_pores)
+
+    results['q'][i]             = q
+    results['k_eff'][i]         = k_eff
+    results['TG_pore_mean'][i]  = np.mean(TG_pores)
+    results['TG_pore_std'][i]   = np.std(TG_pores)
+    results['TG_grain_mean'][i] = np.mean(TG_grains)
+    results['TG_grain_std'][i]  = np.std(TG_grains)
+    results['q_top_mean'][i]    = np.mean(q_top)
+    results['q_top_std'][i]     = np.std(q_top)
+    results['q_bot_mean'][i]    = np.mean(q_bot)
+    results['q_bot_std'][i]     = np.std(q_bot)
+    results['q_cross_mean'][i]  = np.mean(np.abs(q_cross))
+    results['q_cross_std'][i]   = np.std(np.abs(q_cross))
+    results['vD_mean'][i]       = np.mean(vD_arr)
+    results['vD_std'][i]        = np.std(vD_arr)
+
+# 1D reference values
+q_old        = G * k_eff1D
+TG_pore_old  = G * k_eff1D / k_v
+TG_grain_old = G * k_eff1D / k_i
+v_D_old = k_eff1D/k_v*G*D_v/rho_i*drho_dT 
+
+# --- Colors ---
+BLUE   = 'steelblue'
+PURPLE = 'mediumpurple'
+GREEN  = 'seagreen'
+RED    = 'tomato'
+
+XLABEL = r'$f$, where $R_\mathrm{mf} = f \cdot R_\mathrm{mean}$'
+FS = 14  # base fontsize
+
+def base_style(ax, ylabel, title, ref=None, ref_label=None, log_y=False):
+    if ref is not None:
+        ax.axhline(ref, color=RED, linestyle='--', linewidth=1.8, label=ref_label, zorder=3)
+    ax.set_xscale('log')
+    ax.invert_xaxis()
+    if log_y:
+        ax.set_yscale('log')
+    ax.set_xlabel(XLABEL, fontsize=FS)
+    ax.set_ylabel(ylabel, fontsize=FS)
+    ax.set_title(title, fontsize=FS + 1)
+    ax.grid(True, which='both', linestyle='--', linewidth=0.5, alpha=0.6)
+    ax.legend(fontsize=FS - 1)
+    ax.tick_params(labelsize=FS - 1)
+
+def fill_plot(ax, color, mean, std, label):
+    ax.plot(factors, mean, 'o-', color=color, linewidth=2, markersize=5, label=label, zorder=4)
+    ax.fill_between(factors, mean - std, mean + std, alpha=0.25, color=color)
+
+FIGSIZE = (6, 4)
+TITLE = f'N = {N}'
+
+# ── Figure 1: Total heat flux ──────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, BLUE, results['q'], np.zeros(len(factors)), '$q$ (new)')  # q is scalar per run, no spatial std
+ax.plot(factors, results['q'], 'o-', color=BLUE, linewidth=2, markersize=5, label='$q$ (new)')
+base_style(ax, 'Heat flux [W/m²]', 'Total heat flux', log_y=True,
+           ref=q_old, ref_label=r'$Gk_\mathrm{eff}^\mathrm{1D}$')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 2: Effective conductivity ──────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+ax.plot(factors, results['k_eff'], 'o-', color=BLUE, linewidth=2, markersize=5, label=r'$k_\mathrm{eff}$ (new)')
+base_style(ax, '[W/mK]', 'Effective conductivity', log_y=True,
+           ref=k_eff1D, ref_label=r'$k_\mathrm{eff}^\mathrm{1D}$')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 3: Pore ∇T ─────────────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, BLUE, results['TG_pore_mean'], results['TG_pore_std'], r'Mean $\nabla T_p$')
+base_style(ax, '[K/m]', r'Pore $\nabla T$',
+           ref=TG_pore_old, ref_label='1D ref')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 4: Grain ∇T ────────────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, PURPLE, results['TG_grain_mean'], results['TG_grain_std'], r'Mean $\nabla T_g$')
+base_style(ax, '[K/m]', r'Grain $\nabla T$',
+           ref=TG_grain_old, ref_label='1D ref')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 5: Drift velocity ───────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, BLUE, results['vD_mean'], results['vD_std'], r'Mean $v_D$')
+base_style(ax, '[m/s]', r'$v_D$ as a function of mean field strength',
+           ref=v_D_old, ref_label=r'$v_D^\mathrm{old}$')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 6: q_top ───────────────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, BLUE, results['q_top_mean'], results['q_top_std'], r'$\langle q_\mathrm{top} \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Top rail flux $q_\mathrm{top}$',
+           ref=q_old, ref_label=r'$q_\mathrm{old}$')
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 7: q_bot (log y) ───────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, PURPLE, results['q_bot_mean'], results['q_bot_std'], r'$\langle q_\mathrm{bot} \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Bottom rail flux $q_\mathrm{bot}$', log_y=True)
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
+
+# ── Figure 8: q_cross (log y) ─────────────────────────────────────────────
+fig, ax = plt.subplots(figsize=FIGSIZE)
+fill_plot(ax, GREEN, results['q_cross_mean'], results['q_cross_std'], r'$\langle |q_\mathrm{cross}| \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Transversal flux $|q_\mathrm{cross}|$', log_y=True)
+fig.suptitle(TITLE, fontsize=FS)
+plt.tight_layout()
 
 plt.show()
