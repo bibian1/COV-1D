@@ -23,7 +23,7 @@ D_v = 2.0e-5 # m^2/s
 d_0 = 9.7e-10 #m
 G = 50 #K/m
 phi = .3
-v_D_prefactor = drho_dT*D_v/(rho_i*k_v)
+v_D_prefactor = drho_dT*D_v/rho_i # Do NOT divide by k_v!!
 
 
 k_eff1D = k_v*k_i/(k_v*phi+k_i*(1-phi)) # corrected
@@ -50,9 +50,9 @@ def set_density(a):
 	phi = a
 
 
-print(v_kin)
-l_star = (2*D_v)/(v_kin*1e-4)
-print(l_star)
-print(v_kin*rho_v_av/rho_i)
-print(v_D)
-print(k_eff1D)
+# print(v_kin)
+# l_star = (2*D_v)/(v_kin*1e-4)
+# print(l_star)
+# print(v_kin*rho_v_av/rho_i)
+# print(v_D)
+# print(k_eff1D)
