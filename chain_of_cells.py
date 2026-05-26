@@ -339,6 +339,7 @@ class Chain():
 		L = np.sum(l_g) + np.sum(l_p)
 		phi = np.sum(l_g)/L
 		R_mf = (L/(2*N) * (phi/ps.k_i + (1-phi)/ps.k_v)) * self.R_mf_factor
+		#R_mf = self.R_mf_factor
 		c = 1/R_mf
 		T1 = ps.T_av
 		T2 = T1 + ps.G*L
