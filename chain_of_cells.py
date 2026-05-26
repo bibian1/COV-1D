@@ -60,15 +60,16 @@ class Chain():
 
 	def compute_velocities( self ):
 		
-		v_D_arr = self.compute_v_D()
+		v_D_left_arr, v_D_right_arr = self.compute_v_D()
 
 		for i in self.snow_cells:
             #important! velocity is defined by the attachement coefficient from nb 2
 
 			nb1 = (i.index+1)%self.chain_length # correct for grain first
 			alpha_i_plus_1 = self.snow_cells[nb1].attach_coef
-			v_D_i = v_D_arr[i.index]
-			i.update_velocity(alpha_i_plus_1, v_D_i)
+			vleft = v_D_left_arr[i.index]
+			vright = v_D_right_arr[i.index]
+			i.update_velocity(alpha_i_plus_1, vleft, vright)
 
 
 	def compute_growth_rates( self ):
@@ -77,7 +78,7 @@ class Chain():
 			#important! growthrate is defined by the difference of velocity between the cell itself and nb 1
 
 			nb2 = (i.index-1)%self.chain_length 
-			v_nb2 = self.snow_cells[nb2].velocity
+			v_nb2 = self.snow_cells[nb2].vleft
 
 			i.update_growth_rate( v_nb2 )
 
@@ -229,13 +230,14 @@ class Chain():
 		with open(file_name, "w") as f:
 			f.write("# metadata, size distribution type: " + str(self.size_distribution_type) + ", alpha_distribution type: " + str(self.alpha_distribution_type) +"\n"  )
 
-		v =[o.velocity for o in self.snow_cells]  
+		v_left = [o.vleft for o in self.snow_cells] 
+		v_right = [o.vright for o in self.snow_cells] 
 		l_g = [o.grain_size for o in self.snow_cells]  
 		l_p = [o.pore_size for o in self.snow_cells] 
 		alpha = [o.attach_coef for o in self.snow_cells] 
 		u = [o.growth_rate for o in self.snow_cells] 
 
-		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity": v} )
+		df = pd.DataFrame({"grain_size": l_g , "pore_size": l_p, "alpha": alpha, "growth_rate": u, "velocity_left": v_left, "velocity_right": v_right} )
 		df.to_csv(file_name, mode = 'a' ) 
 
 
@@ -244,22 +246,25 @@ class Chain():
 
 		l_g_j = [o.grain_size for o in self.snow_cells] 
 		l_p_j = [o.pore_size for o in self.snow_cells] 
-		v_j = [o.velocity for o in self.snow_cells] 
+		v_left_j = [o.vleft for o in self.snow_cells] 
+		v_right_j = [o.vright for o in self.snow_cells] 
 		alpha_j = [o.attach_coef for o in self.snow_cells] 
 
 		#time, grain_size, pore_size, sigma_gs, sigma_ps, alpha_av, alpha_std, v, sigma_v
 
 		l_g = np.mean(l_g_j)
 		l_p = np.mean(l_p_j)
-		v = np.mean(v_j)
+		v_left = np.mean(v_left_j)
+		v_right = np.mean(v_right_j)
 		alpha = np.mean(alpha_j)
 
 		l_g_std = np.std(l_g_j)
 		l_p_std = np.std(l_p_j)
-		v_std = np.std(v_j)
+		v_left_std = np.std(v_left_j)
+		v_right_std = np.std(v_right_j)
 		alpha_std = np.std(alpha_j)
 
-		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v, v_std]
+		result_list = [self.time, self.dt, l_g, l_g_std, l_p, l_p_std, alpha, alpha_std, v_left, v_right, v_left_std, v_right_std]
 		#print(result_list)
 
 		with open(path_to_file, "a") as file:
@@ -407,13 +412,15 @@ class Chain():
 	
 	def compute_v_D(self):
 		TG_pores = self.solve_heat_flux()
-		v_D_arr = np.zeros(self.chain_length)
+		v_D_left_arr = np.zeros(self.chain_length)
+		v_D_right_arr = np.zeros(self.chain_length)
 
 		for i in range(self.chain_length):
-			v_D_arr[i] = ps.v_D_prefactor * TG_pores[i]
+			v_D_left_arr[i] = ps.v_D_prefactor * TG_pores[i]
+			v_D_right_arr[i] = ps.v_D_prefactor * TG_pores[(i+1)%self.chain_length]
 		
-		return v_D_arr
-
+		return v_D_left_arr, v_D_right_arr
+	
 	def __del__(self):
 
 		""" DESTRUCKTOR!!! """
