@@ -91,7 +91,7 @@ def compute_v_D(TG_pores):
     return v_D_arr
 
 #--------------------
-N = 2000
+N = 10000
 
 # Create pores and grains
 meanx_g = 1.8e-4
@@ -163,8 +163,22 @@ T2 = T1 + G*L # This is not a good approx for long chains...
 
 # plt.show()
 ########################################################################################################
+g_min = (k_i*k_v*phi*(1-phi))/(k_v*phi + k_i*(1-phi))**2
+g_max = (k_v*phi + k_i*(1-phi))**2/(k_i*k_v*phi*(1-phi))
+R_min = L/(2*N)*(phi*(1-phi)/(k_v*phi + k_i*(1-phi)))
 
-factors = np.logspace(-5, 5, 11)
+# print(g_min)
+# print(g_max)
+# print(R_mf)
+# print(R_min)
+# print(g_min*R_mf)
+# print(g_max*R_min)
+
+#factors = np.logspace(np.log10(g_min), 0, 20)
+# print(factors)
+factors = np.linspace(g_min, 1, 50)
+# print(factors)
+
 
 # --- Data collection ---
 results = {
@@ -204,6 +218,7 @@ for i, factor in enumerate(factors):
     results['vD_mean'][i]       = np.mean(vD_arr)
     results['vD_std'][i]        = np.std(vD_arr)
 
+print(np.std(vD_arr))
 # 1D reference values
 q_old        = G * k_eff1D
 TG_pore_old  = G * k_eff1D / k_v
@@ -216,14 +231,13 @@ PURPLE = 'mediumpurple'
 GREEN  = 'seagreen'
 RED    = 'tomato'
 
-XLABEL = r'$f$, where $R_\mathrm{mf} = f \cdot R_\mathrm{mean}$'
+XLABEL = r'$g$, where $R_\mathrm{mf} = g \cdot R_\mathrm{max}$'
 FS = 14  # base fontsize
 
 def base_style(ax, ylabel, title, ref=None, ref_label=None, log_y=False):
     if ref is not None:
         ax.axhline(ref, color=RED, linestyle='--', linewidth=1.8, label=ref_label, zorder=3)
-    ax.set_xscale('log')
-    ax.invert_xaxis()
+    #ax.set_xscale('log')
     if log_y:
         ax.set_yscale('log')
     ax.set_xlabel(XLABEL, fontsize=FS)
@@ -235,23 +249,22 @@ def base_style(ax, ylabel, title, ref=None, ref_label=None, log_y=False):
 
 def fill_plot(ax, color, mean, std, label):
     ax.plot(factors, mean, 'o-', color=color, linewidth=2, markersize=5, label=label, zorder=4)
-    ax.fill_between(factors, mean - std, mean + std, alpha=0.25, color=color)
+    ax.fill_between(factors, mean - std, mean + std, alpha=0.25, color=color, label = r"$\pm1$ std")
 
 FIGSIZE = (6, 4)
 TITLE = f'N = {N}'
 
 # ── Figure 1: Total heat flux ──────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, BLUE, results['q'], np.zeros(len(factors)), '$q$ (new)')  # q is scalar per run, no spatial std
-ax.plot(factors, results['q'], 'o-', color=BLUE, linewidth=2, markersize=5, label='$q$ (new)')
+ax.plot(factors, results['q'], 'o-', color=BLUE, linewidth=2, markersize=5, label='$q$')
 base_style(ax, 'Heat flux [W/m²]', 'Total heat flux', log_y=True,
-           ref=q_old, ref_label=r'$Gk_\mathrm{eff}^\mathrm{1D}$')
+           ref=q_old, ref_label=r'$q_{1D}$')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 2: Effective conductivity ──────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-ax.plot(factors, results['k_eff'], 'o-', color=BLUE, linewidth=2, markersize=5, label=r'$k_\mathrm{eff}$ (new)')
+ax.plot(factors, results['k_eff'], 'o-', color=BLUE, linewidth=2, markersize=5, label=r'$k_\mathrm{eff}$')
 base_style(ax, '[W/mK]', 'Effective conductivity', log_y=True,
            ref=k_eff1D, ref_label=r'$k_\mathrm{eff}^\mathrm{1D}$')
 fig.suptitle(TITLE, fontsize=FS)
@@ -259,47 +272,47 @@ plt.tight_layout()
 
 # ── Figure 3: Pore ∇T ─────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, BLUE, results['TG_pore_mean'], results['TG_pore_std'], r'Mean $\nabla T_p$')
-base_style(ax, '[K/m]', r'Pore $\nabla T$',
+fill_plot(ax, BLUE, results['TG_pore_mean'], results['TG_pore_std'], r'$ \langle \nabla T_p \rangle $')
+base_style(ax, '[K/m]', r'Mean pore temperature gradient',
            ref=TG_pore_old, ref_label='1D ref')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 4: Grain ∇T ────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, PURPLE, results['TG_grain_mean'], results['TG_grain_std'], r'Mean $\nabla T_g$')
-base_style(ax, '[K/m]', r'Grain $\nabla T$',
+fill_plot(ax, PURPLE, results['TG_grain_mean'], results['TG_grain_std'], r'$ \langle \nabla T_g \rangle $')
+base_style(ax, '[K/m]', r'Mean grain temperature gradient',
            ref=TG_grain_old, ref_label='1D ref')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 5: Drift velocity ───────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, BLUE, results['vD_mean'], results['vD_std'], r'Mean $v_D$')
+fill_plot(ax, BLUE, results['vD_mean'], results['vD_std'], r'$\langle v_{D, i} \rangle $')
 base_style(ax, '[m/s]', r'$v_D$ as a function of mean field strength',
-           ref=v_D_old, ref_label=r'$v_D^\mathrm{old}$')
+           ref=v_D_old, ref_label=r'$v_D^\mathrm{1D}$')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 6: q_top ───────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, BLUE, results['q_top_mean'], results['q_top_std'], r'$\langle q_\mathrm{top} \rangle$')
-base_style(ax, 'Heat flux [W/m²]', r'Top rail flux $q_\mathrm{top}$',
-           ref=q_old, ref_label=r'$q_\mathrm{old}$')
+fill_plot(ax, BLUE, results['q_top_mean'], results['q_top_std'], r'$\langle q_\mathrm{i}^{(1)} \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Average flux through the chain',
+           ref=q_old, ref_label=r'$q_{1D}$')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 7: q_bot (log y) ───────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, PURPLE, results['q_bot_mean'], results['q_bot_std'], r'$\langle q_\mathrm{bot} \rangle$')
-base_style(ax, 'Heat flux [W/m²]', r'Bottom rail flux $q_\mathrm{bot}$', log_y=True)
+fill_plot(ax, PURPLE, results['q_bot_mean'], results['q_bot_std'], r'$\langle q_\mathrm{i}^{(2)} \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Average flux through the mean field', log_y=True)
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
 # ── Figure 8: q_cross (log y) ─────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=FIGSIZE)
-fill_plot(ax, GREEN, results['q_cross_mean'], results['q_cross_std'], r'$\langle |q_\mathrm{cross}| \rangle$')
-base_style(ax, 'Heat flux [W/m²]', r'Transversal flux $|q_\mathrm{cross}|$', log_y=True)
+fill_plot(ax, GREEN, results['q_cross_mean'], results['q_cross_std'], r'$\langle |q_\mathrm{i}^{(3)}| \rangle$')
+base_style(ax, 'Heat flux [W/m²]', r'Transversal flux $|q^{(3)}|$', log_y=False)
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
@@ -309,14 +322,14 @@ R_eff_1D  = L / k_eff1D
 
 fig, ax = plt.subplots(figsize=FIGSIZE)
 ax.plot(factors, R_eff, 'o-', color=BLUE, linewidth=2, markersize=5,
-        label=r'$L/k_\mathrm{eff}$ (new)')
+        label=r'$L/k_\mathrm{eff}$')
 base_style(ax,
-           ylabel=r'$L\,/\,k_\mathrm{eff}$  [m²K/W]',
-           title=r'Total thermal resistance $L/k_\mathrm{eff}$',
+           ylabel=r'$R_{eff}$  [m²K/W]',
+           title=r'Total thermal resistance $R_{eff}$',
            log_y=True,
            ref=R_eff_1D,
            ref_label=r'$L/k_\mathrm{eff}^\mathrm{1D}$')
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
-plt.show()
+#plt.show()
