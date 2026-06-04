@@ -24,24 +24,24 @@ k_v = 2.4e-2
 g_min = (k_i*k_v*phi*(1-phi))/(k_v*phi + k_i*(1-phi))**2
 
 # factors = np.logspace(np.log10(g_min), 0, 7)
-# factors = np.linspace(g_min, 1, 5)
+factors = np.linspace(g_min, 1, 5)
 
 
-for i, alpha in enumerate(alphas_dataset):
-    subprocess.run([
-        "python", "main.py",
-        "--config", "MMT017.json",
-        #"--Niter", str(niter_old),
-        "--alpha_1", str(alpha),
-        "--R_mf_factor", str(g_min),
-        # "--grain_size_std", str(1e-4),
-        # "--pore_size_std", str(1e-4),
-    ])
-
-
-# for i, f in enumerate(factors):
+# for i, alpha in enumerate(alphas_dataset):
 #     subprocess.run([
 #         "python", "main.py",
 #         "--config", "MMT017.json",
-#         "--R_mf_factor", str(f)
+#         #"--Niter", str(niter_old),
+#         "--alpha_1", str(alpha),
+#         "--R_mf_factor", str(g_min),
+#         # "--grain_size_std", str(1e-4),
+#         # "--pore_size_std", str(1e-4),
 #     ])
+
+
+for i, f in enumerate(factors):
+    subprocess.run([
+        "python", "main.py",
+        "--config", "MMT017.json",
+        "--R_mf_factor", str(f)
+    ])

@@ -11,7 +11,7 @@ drho_dT = 1.74e-4
 D_v = 2.0e-5 # m^2/s
 v_D_prefactor = D_v/rho_i*drho_dT 
 
-def solve_heat_flux(N, l_g, l_p, T1, T2, factor = 1):
+def solve_heat_flux(N, l_g, l_p, T1, T2, factor = 1, r2_factor=1):
     M = lil_matrix((4*N, 4*N))
     v = np.zeros(4*N)
     L = np.sum(l_g) + np.sum(l_p)
@@ -29,9 +29,9 @@ def solve_heat_flux(N, l_g, l_p, T1, T2, factor = 1):
 
     def R_2(j):
         if j%2 == 0:
-            R_2 = l_g[j//2]/k_i
+            R_2 = r2_factor*l_g[j//2]/k_i
         else:
-            R_2 = l_p[j//2]/k_v
+            R_2 = r2_factor*l_p[j//2]/k_v
         return R_2
 
     # Create the matrix M
@@ -91,9 +91,9 @@ def compute_v_D(TG_pores):
     return v_D_arr
 
 #--------------------
-N = 10000
+N = 30
 
-# Create pores and grains
+# Create a lognormal distribution pores and grains
 meanx_g = 1.8e-4
 var_g = 1.3266e-4**2
 mu_g = np.log(meanx_g**2/np.sqrt(var_g+meanx_g**2))
@@ -106,8 +106,8 @@ sigma_p = np.sqrt(np.log(1+var_p/meanx_p**2))
 l_p = np.random.lognormal(mu_p, sigma_p, N)
 
 
-L = np.sum(l_g) + np.sum(l_p)
-phi = np.sum(l_g)/L
+L = np.sum(l_g) + np.sum(l_p) # Total chain length
+phi = np.sum(l_g)/L # 
 k_eff1D = k_v*k_i/(k_i*(1-phi)+k_v*phi)
 R_mf = L/(2*N) * (phi/k_i + (1-phi)/k_v)
 v_D_old = k_eff1D/k_v*G*D_v/rho_i*drho_dT
@@ -116,7 +116,8 @@ T2 = T1 + G*L # This is not a good approx for long chains...
 
 
 ########################################################################################################
-# T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = solve_heat_flux(N, l_g, l_p, T1, T2)
+# g= 0.1
+# T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = solve_heat_flux(N, l_g, l_p, T1, T2, g)
 # v_D_arr = compute_v_D(TG_pores)
 
 # print(f"Total heat flux, new: {q}")
@@ -136,7 +137,7 @@ T2 = T1 + G*L # This is not a good approx for long chains...
 # plt.plot(np.arange(0, len(q_cross), 2), q_cross[0::2], "o", color="red", label="grain")
 # plt.plot(np.arange(1, len(q_cross)+1, 2), q_cross[1::2], "o", color="blue", label="pore")
 # plt.xlabel("Node position")
-# plt.ylabel("q^(3) [W/m^2]")
+# plt.ylabel(r"$|q^{(3)}|$ [W/m^2]")
 # plt.grid()
 # plt.legend()
 # plt.title(f"Flux into the chain from the mean field, N = {N}")
@@ -154,11 +155,11 @@ T2 = T1 + G*L # This is not a good approx for long chains...
 # plt.title(f"N = {N}")
 
 # plt.figure()
-# plt.plot(np.arange(len(q_top)), q_top, label="top rail (chain)")
-# plt.plot(np.arange(len(q_bot)), q_bot, label = "bottom rail (mean field)")
+# plt.plot(np.arange(len(q_top)), q_top, label="chain")
+# plt.plot(np.arange(len(q_bot)), q_bot, label = "mean field")
 # plt.xlabel("Node position")
 # plt.ylabel("q")
-# plt.title("Heat fluxes q_i^(1) and q_i^(2)")
+# plt.title(r"Heat fluxes $q_i^{(1)}$ and $q_i^{(2)},$" + f" g = {g}")
 # plt.legend()
 
 # plt.show()
@@ -176,7 +177,7 @@ R_min = L/(2*N)*(phi*(1-phi)/(k_v*phi + k_i*(1-phi)))
 
 #factors = np.logspace(np.log10(g_min), 0, 20)
 # print(factors)
-factors = np.linspace(g_min, 1, 50)
+factors = np.logspace(-4, 2, 30)
 # print(factors)
 
 
@@ -200,7 +201,7 @@ results = {
 
 for i, factor in enumerate(factors):
     T_top, T_bot, q_top, q_bot, q_cross, q, k_eff, TG_grains, TG_pores = \
-        solve_heat_flux(N, l_g, l_p, T1, T2, factor=factor)
+        solve_heat_flux(N, l_g, l_p, T1, T2, r2_factor=factor)
     vD_arr = compute_v_D(TG_pores)
 
     results['q'][i]             = q
@@ -237,7 +238,12 @@ FS = 14  # base fontsize
 def base_style(ax, ylabel, title, ref=None, ref_label=None, log_y=False):
     if ref is not None:
         ax.axhline(ref, color=RED, linestyle='--', linewidth=1.8, label=ref_label, zorder=3)
-    #ax.set_xscale('log')
+    # mark the physical interval g_min ... 1
+    ax.axvline(g_min, color='#2f4b6e',    linestyle='--', linewidth=1.5, zorder=2,
+               label=r'$g_\mathrm{min}$')
+    ax.axvline(1.0,   color='#6e2f2f', linestyle='--', linewidth=1.5, zorder=2,
+               label=r'$g=1$')
+    ax.set_xscale('log')                      # g now spans many orders of magnitude
     if log_y:
         ax.set_yscale('log')
     ax.set_xlabel(XLABEL, fontsize=FS)
@@ -332,4 +338,4 @@ base_style(ax,
 fig.suptitle(TITLE, fontsize=FS)
 plt.tight_layout()
 
-#plt.show()
+plt.show()
