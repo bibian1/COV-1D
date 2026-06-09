@@ -39,9 +39,25 @@ factors = np.linspace(g_min, 1, 5)
 #     ])
 
 
-for i, f in enumerate(factors):
+# for i, f in enumerate(factors):
+#     subprocess.run([
+#         "python", "main.py",
+#         "--config", "MMT017.json",
+#         "--R_mf_factor", str(f)
+#     ])
+
+# Binary alpha
+
+alpha_2 = [0.1, 0.01, 0.001, 0.0001]
+
+for i, alpha in enumerate(alpha_2):
     subprocess.run([
         "python", "main.py",
         "--config", "MMT017.json",
-        "--R_mf_factor", str(f)
+        "--N", str(2000), 
+        "--Niter", str(30000),
+        "--alpha_2", str(1e-5),
+        "--alpha_1", str(alpha),
+        "--alpha_distribution", "binary",
+        "--R_mf_factor", str(g_min)
     ])
