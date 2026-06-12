@@ -27,16 +27,18 @@ g_min = (k_i*k_v*phi*(1-phi))/(k_v*phi + k_i*(1-phi))**2
 factors = np.linspace(g_min, 1, 5)
 
 
-# for i, alpha in enumerate(alphas_dataset):
-#     subprocess.run([
-#         "python", "main.py",
-#         "--config", "MMT017.json",
-#         #"--Niter", str(niter_old),
-#         "--alpha_1", str(alpha),
-#         "--R_mf_factor", str(g_min),
-#         # "--grain_size_std", str(1e-4),
-#         # "--pore_size_std", str(1e-4),
-#     ])
+for i, alpha in enumerate(alphas_dataset):
+    subprocess.run([
+        "python", "main.py",
+        "--config", "MMT017.json",
+        #"--Niter", str(niter_old),
+        "--alpha_1", str(alpha),
+        "--R_mf_factor", str(1),
+        # "--grain_size_std", str(1e-4),
+        # "--pore_size_std", str(1e-4),
+        "--N", str(100),
+        "--Niter", str(1500),
+    ])
 
 
 # for i, f in enumerate(factors):
@@ -48,16 +50,16 @@ factors = np.linspace(g_min, 1, 5)
 
 # Binary alpha
 
-alpha_2 = [0.1, 0.01, 0.001, 0.0001]
+# alpha_2 = [0.1, 0.01, 0.001, 0.0001]
 
-for i, alpha in enumerate(alpha_2):
-    subprocess.run([
-        "python", "main.py",
-        "--config", "MMT017.json",
-        "--N", str(2000), 
-        "--Niter", str(30000),
-        "--alpha_2", str(1e-5),
-        "--alpha_1", str(alpha),
-        "--alpha_distribution", "binary",
-        "--R_mf_factor", str(g_min)
-    ])
+# for i, alpha in enumerate(alpha_2):
+#     subprocess.run([
+#         "python", "main.py",
+#         "--config", "MMT017.json",
+#         "--N", str(2000), 
+#         "--Niter", str(30000),
+#         "--alpha_2", str(1e-5),
+#         "--alpha_1", str(alpha),
+#         "--alpha_distribution", "binary",
+#         "--R_mf_factor", str(g_min)
+#     ])
