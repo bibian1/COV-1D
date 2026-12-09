@@ -21,7 +21,7 @@ def run(**changes):
     subprocess.run([sys.executable, "main.py", "--config", dataset, *args])
 
 
-alpha_values = np.logspace(-7, -1, 13)
+alpha_values = np.logspace(-7, -2, 11)
 
 # For the same mu as in theory
 # alpha_values = [2.87784966e-01, 4.80054256e-02, 8.00778762e-03, 1.33577948e-03,

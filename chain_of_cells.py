@@ -89,12 +89,22 @@ class Chain():
 
 		"new cell attributes s assigned temporarily to snow cell k"
 
-		#five random indexes
-		p1,p2,q1,q2,r1 = np.random.randint(0, self.chain_length, size = 5)
+		# #five random indexes
+		# p1,p2,q1,q2,r1 = np.random.randint(0, self.chain_length, size = 5)
+
+		# #sample from present attributes distributions
+		# self.snow_cells[k].pore_size =  .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
+		# self.snow_cells[k].grain_size = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
+		# self.snow_cells[k].attach_coef = self.snow_cells[r1].attach_coef
+
+		# three random indices
+		p1,q1,r1 = np.random.randint(0, self.chain_length, size = 3)
+		while q1 == k or p1 == k: # dont sample the cell to be deleted
+			p1,q1,r1 = np.random.randint(0, self.chain_length, size = 3)
 
 		#sample from present attributes distributions
-		self.snow_cells[k].pore_size =  .5*(self.snow_cells[p1].pore_size+self.snow_cells[p2].pore_size)
-		self.snow_cells[k].grain_size = .5*(self.snow_cells[q1].grain_size+self.snow_cells[q2].grain_size)
+		self.snow_cells[k].pore_size =  self.snow_cells[p1].pore_size
+		self.snow_cells[k].grain_size = self.snow_cells[q1].grain_size
 		self.snow_cells[k].attach_coef = self.snow_cells[r1].attach_coef
 
 
