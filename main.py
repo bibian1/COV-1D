@@ -27,7 +27,8 @@ parser.add_argument('--g', type=float)
 parser.add_argument('--model', type=str, choices=['A', 'B'])
 args = parser.parse_args()
 
-cfg = {'model': 'B', 'g': None, 'alpha_2': None, 'integration_type': 'N'}
+# run settings are given by run.py, the dataset json files only contain the dataset specific values
+cfg = {'g': None, 'alpha_2': None, 'integration_type': 'N'}
 if args.config:
     with open(args.config) as f:
         cfg.update(json.load(f))
@@ -62,7 +63,7 @@ pore_size_std = my_chain.lp_std
 
 "supply metadata for bookkeeping"
 
-result_dir = "../simulation_output/"
+result_dir = "simulation_output/"
 os.makedirs(result_dir, exist_ok=True)
 
 
@@ -88,7 +89,7 @@ print(f"New sim ID will be {sim_id}")
 
 "create new metadata based on input"
 new_metadata = [sim_id, N, Niter,density,integration_type,size_distribution,grain_size_0,grain_size_std,size_distribution, pore_size_0,pore_size_std, alpha_distribution, alpha_1, misc]
-metadata.loc[len(metadata)] = new_metadata
+metadata = pd.concat([metadata, pd.DataFrame([new_metadata], columns = metadata.columns)])
 metadata.to_csv(metadata_file, index = False)
 
 

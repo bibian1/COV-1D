@@ -7,11 +7,15 @@ Two models can be run (see chapter 4 of the thesis):
 
 ## Running
 
+Simulations are started from `run.py`:
+- `dataset`: the dataset file (`MMT017.json`, `MMT020.json`), which only contains the measured sizes and density.
+- `settings`: the run settings (model, N, Niter, alpha distribution, ...).
+- the sweeps at the bottom call `run(...)` with the values that change, e.g. `run(model = 'A', alpha_1 = 1e-3)`.
+
 ```
-python main.py --config MMT017.json --model A
-python main.py --config MMT017.json --model B --g 1
+python run.py
 ```
 
-Any value in the config file can be overridden from the command line (see `python main.py --help`). `model` defaults to `B` and `g` to g_min (eq. 5.7), computed from the initial ice volume fraction of the chain.
+`g` defaults to g_min (eq. 5.7), computed from the initial ice volume fraction of the chain, and is not used by model A. `alpha_2` is only needed for `alpha_distribution = 'binary'`.
 
-`run.py` runs a parameter sweep. Results are written to `../simulation_output/`, and `delete_simulations.py` removes simulations by id.
+`run.py` calls `main.py`, which can also be run directly if all settings are given (see `python main.py --help`). Results are written to `../simulation_output/`, and `delete_simulations.py` removes simulations by id.

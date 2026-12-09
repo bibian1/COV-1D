@@ -140,3 +140,4 @@ dmypy.json
 *.bbl
 *.blg
 *.synctex.gz
+simulation_output/

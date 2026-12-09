@@ -4,7 +4,7 @@ import pandas as pd
 import shutil
 import sys
 
-result_dir = "../simulation_output"
+result_dir = "simulation_output"
 metadata_file = result_dir + "/init_conditions_simulations.csv"
 evolution_dir = result_dir + "/evolution_of_averages"
 results_dir_distribution = result_dir + "/distributions_size_dynamics"
