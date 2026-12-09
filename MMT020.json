@@ -12,6 +12,5 @@
     "pore_size_0": 4.3e-4,
     "pore_size_std": 4.3023e-4,
     "alpha_1": 1,
-    "alpha_2": 1,
     "alpha_distribution": "uniform"
 }

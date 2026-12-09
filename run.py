@@ -33,7 +33,7 @@ for i, alpha in enumerate(alphas_dataset):
         "--config", "MMT017.json",
         #"--Niter", str(niter_old),
         "--alpha_1", str(alpha),
-        "--R_mf_factor", str(1),
+        "--g", str(1),
         # "--grain_size_std", str(1e-4),
         # "--pore_size_std", str(1e-4),
         "--N", str(100),
@@ -45,7 +45,7 @@ for i, alpha in enumerate(alphas_dataset):
 #     subprocess.run([
 #         "python", "main.py",
 #         "--config", "MMT017.json",
-#         "--R_mf_factor", str(f)
+#         "--g", str(f)
 #     ])
 
 # Binary alpha
@@ -61,5 +61,5 @@ for i, alpha in enumerate(alphas_dataset):
 #         "--alpha_2", str(1e-5),
 #         "--alpha_1", str(alpha),
 #         "--alpha_distribution", "binary",
-#         "--R_mf_factor", str(g_min)
+#         "--g", str(g_min)
 #     ])
